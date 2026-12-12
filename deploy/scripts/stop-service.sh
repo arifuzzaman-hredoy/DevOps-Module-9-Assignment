@@ -36,6 +36,10 @@ if [ -n "${TG_ARN:-}" ] && [ "$TG_ARN" != "None" ]; then
   echo "Deregistering $INSTANCE_ID from $TG_ARN"
   aws elbv2 deregister-targets --region "$REGION" --target-group-arn "$TG_ARN" \
     --targets Id="$INSTANCE_ID" >/dev/null || true
+  # Let the deregistration propagate to all ALB nodes and in-flight
+  # connections drain (TG deregistration_delay=30s) while this instance
+  # is still serving - stops the ~1-3s routing race seen in attempt 4.
+  sleep 5
   for _try in $(seq 1 12); do
     STATE=$(aws elbv2 describe-target-health --region "$REGION" --target-group-arn "$TG_ARN" \
       --targets Id="$INSTANCE_ID" --query 'TargetHealthDescriptions[0].TargetHealth.State' \

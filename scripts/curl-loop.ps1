@@ -26,7 +26,8 @@ while ((Get-Date) -lt $deadline) {
   $raw = & curl.exe -s -m 10 -w "`n%{http_code}" $Url 2>$null
   $lines = $raw -split "`n"
   $code = $lines[-1].Trim()
-  $body = ($lines[0..($lines.Count - 2)] -join '') | ConvertFrom-Json -ErrorAction SilentlyContinue
+  $body = $null
+  try { $body = (($lines[0..($lines.Count - 2)] -join '') | ConvertFrom-Json) } catch { $body = $null }
   $ver = if ($body -and $body.version) { $body.version } else { '-' }
   $iid = if ($body -and $body.instance_id) { $body.instance_id } else { '-' }
   if ($code -eq '200') {
@@ -40,6 +41,7 @@ while ((Get-Date) -lt $deadline) {
 }
 
 $end = Get-Date
-$summary = "SUMMARY total=$total failed=$failed succeeded=$($total - $failed) versions=$($versions.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" } -join ',') start=$($start.ToString('o')) end=$($end.ToString('o'))"
+$verStr = (@($versions.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join ',')
+$summary = "SUMMARY total=$total failed=$failed succeeded=$($total - $failed) versions=$verStr start=$($start.ToString('o')) end=$($end.ToString('o'))"
 $summary | Tee-Object -Append -FilePath $OutFile
 if ($failed -gt 0) { exit 2 } else { exit 0 }

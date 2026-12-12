@@ -206,7 +206,7 @@ resource "aws_iam_role_policy_attachment" "codedeploy_ec2" {
   count = local.cicd_mode ? 1 : 0
 
   role       = aws_iam_role.codedeploy[0].name
-  policy_arn = "arn:aws:iam::aws:policy/AWSCodeDeployRoleForEC2WithOnPremises"
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole"
 }
 
 data "aws_iam_policy_document" "codedeploy_extra" {

@@ -10,7 +10,7 @@ use serde::Deserialize;
 
 /// BazarBD API version served by this build. Task 7 bumps this v1 -> v2
 /// to prove a zero-downtime rolling deployment through CodePipeline.
-pub const APP_VERSION: &str = "v1";
+pub const APP_VERSION: &str = "v2";
 
 #[derive(Deserialize)]
 pub struct StressQuery {

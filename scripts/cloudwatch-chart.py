@@ -37,8 +37,37 @@ def metric(namespace, metric_name, dimensions, stat="Average"):
 
 cpu_ts, cpu = metric("AWS/EC2", "CPUUtilization",
                      [{"Name": "AutoScalingGroupName", "Value": asg_name}])
-sz_ts, size = metric("AWS/AutoScaling", "GroupDesiredCapacity",
-                     [{"Name": "AutoScalingGroupName", "Value": asg_name}], stat="Maximum")
+from datetime import datetime as _dt
+
+order = sorted(range(len(cpu_ts)), key=lambda i: cpu_ts[i])
+cpu_ts = [(_dt.fromisoformat(cpu_ts[i].replace("Z", "+00:00")) if isinstance(cpu_ts[i], str) else cpu_ts[i]).astimezone(timezone.utc).replace(tzinfo=None) for i in order]
+cpu = [cpu[i] for i in order]
+
+# Desired-capacity timeline from ASG scaling activities (the GroupDesiredCapacity
+# CloudWatch metric is only published when ASG group metrics collection is on;
+# activities are the authoritative record and parse cleanly).
+import re as _re
+import subprocess as _sp
+from datetime import datetime as _dt
+
+_act = json.loads(_sp.run(
+    ["aws", "autoscaling", "describe-scaling-activities", "--region", region,
+     "--auto-scaling-group-name", asg_name, "--max-records", "50", "--output", "json"],
+    capture_output=True, text=True, check=True).stdout)
+sz_ts, size = [], []
+for a in sorted(_act.get("Activities", []), key=lambda x: x["StartTime"]):
+    m = _re.search(r"changing the desired capacity from (\d+) to (\d+)", a.get("Cause") or "")
+    t = _dt.fromisoformat(a["StartTime"].replace("Z", "+00:00")).replace(tzinfo=None)
+    if m and start.replace(tzinfo=None) <= t <= end.replace(tzinfo=None):
+        sz_ts.append(t)
+        size.append(int(m.group(2)))
+    elif "instance was launched" in (a.get("Cause") or "") and sz_ts:
+        pass  # launch without desired change (self-healing) - not a target change
+if sz_ts:
+    sz_ts = [start.replace(tzinfo=None)] + sz_ts
+    size = [size[0]] + size
+    sz_ts.append(end.replace(tzinfo=None))
+    size.append(size[-1])
 
 fig, ax1 = plt.subplots(figsize=(14, 6), dpi=150)
 ax1.plot(cpu_ts, cpu, marker="o", color="#c0392b", label="ASG average CPU %")

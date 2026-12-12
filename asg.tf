@@ -25,7 +25,8 @@ resource "aws_launch_template" "backend" {
   block_device_mappings {
     device_name = "/dev/xvda"
     ebs {
-      volume_size           = 20
+      # Must be >= Golden AMI snapshot size (builder root is 30GiB).
+      volume_size           = 30
       volume_type           = "gp3"
       encrypted             = true
       delete_on_termination = true

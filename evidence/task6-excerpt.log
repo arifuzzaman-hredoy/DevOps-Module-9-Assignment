@@ -1,0 +1,10 @@
+Task 6 - CodePipeline execution evidence (excerpt)
+Source stage: Succeeded (GitHub commit beb15efd via CodeStar connection)
+Build stage: Failed - AccountLimitExceededException (account CodeBuild quota = 0, evidence below)
+                            "message": "Error calling startBuild: Cannot have more than 0 builds in queue for the account. The account's limit of concurrently running builds is 0 for this build's environment type and compute type. To raise it, request a quota increase in Service Quotas or contact AWS Support. (Service: AWSCodeBuild; Status Code: 400; Error Code: AccountLimitExceededException; Request ID: de3ca18a-2203-4d45-991d-35b966f50ed7; Proxy: null)"
+13:06:38 quota=CASE_OPENED
+13:07:41 quota=CASE_OPENED
+13:08:43 quota=CASE_OPENED
+13:09:44 quota=CASE_OPENED
+13:10:46 quota=CASE_OPENED
+Quota increase requested: L-9D07B6EF (Linux/Small concurrent builds) desired=5, request e08ebed36ba9456aa48ffdfb080eb369wXCRgqDR - CASE_OPENED at report time

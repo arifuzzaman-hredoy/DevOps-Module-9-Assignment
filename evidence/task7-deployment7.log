@@ -1,0 +1,22 @@
+{
+    "deploymentId": "d-NFL84VUAM"
+}
+15:17:41 deployment=d-NFL84VUAM status=InProgress
+15:18:08 deployment=d-NFL84VUAM status=InProgress
+15:18:34 deployment=d-NFL84VUAM status=InProgress
+15:19:01 deployment=d-NFL84VUAM status=InProgress
+15:19:29 deployment=d-NFL84VUAM status=InProgress
+15:19:56 deployment=d-NFL84VUAM status=InProgress
+15:20:23 deployment=d-NFL84VUAM status=Succeeded
+{
+    "Status": "Succeeded",
+    "Overview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 2,
+        "Failed": 0,
+        "Skipped": 0,
+        "Ready": 0
+    },
+    "Error": null
+}

@@ -1,0 +1,1968 @@
+module.rds.random_password.db: Refreshing state... [id=none]
+tls_private_key.builder[0]: Refreshing state... [id=16c94c8a698ada6df7273c5c96317576d1419e6e]
+local_file.builder_key[0]: Refreshing state... [id=f3b39870485efcd937bdc6c61c141641d44e21b5]
+data.aws_iam_policy_document.instance_assume: Reading...
+data.aws_ssm_parameter.al2023: Reading...
+data.aws_iam_policy_document.pipeline_assume: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_region.current: Reading...
+aws_key_pair.builder[0]: Refreshing state... [id=bazarbd-module9-builder-key]
+module.vpc.aws_eip.nat["ap-southeast-2a"]: Refreshing state... [id=eipalloc-02c6e97ab2d2ef05d]
+module.vpc.aws_eip.nat["ap-southeast-2b"]: Refreshing state... [id=eipalloc-04c92c74914f62666]
+module.rds.aws_ssm_parameter.db_password: Refreshing state... [id=/bazarbd-module9/db/password]
+data.aws_iam_policy_document.pipeline_assume: Read complete after 0s [id=2245101310]
+data.aws_iam_policy_document.instance_assume: Read complete after 0s [id=2851119427]
+data.aws_region.current: Read complete after 0s [id=ap-southeast-2]
+aws_codestarconnections_connection.github: Refreshing state... [id=arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327]
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-09f1cdd942ba14f3f]
+data.aws_iam_policy_document.codebuild_assume: Reading...
+data.aws_iam_policy_document.codedeploy_assume: Reading...
+data.aws_iam_policy_document.codebuild_assume: Read complete after 0s [id=1229436035]
+data.aws_iam_policy_document.codedeploy_assume: Read complete after 0s [id=4250039221]
+aws_iam_role.instance: Refreshing state... [id=bazarbd-module9-ec2-role]
+data.aws_caller_identity.current: Read complete after 0s [id=210041263845]
+data.aws_ssm_parameter.al2023: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-x86_64]
+data.aws_iam_policy_document.instance: Reading...
+data.aws_iam_policy_document.instance: Read complete after 0s [id=709087874]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-07e50f7f024811aab]
+module.vpc.aws_subnet.app["ap-southeast-2a"]: Refreshing state... [id=subnet-07e27561e61e0ac57]
+module.vpc.aws_subnet.app["ap-southeast-2b"]: Refreshing state... [id=subnet-0e1df42e0fd23af50]
+module.vpc.aws_subnet.db["ap-southeast-2b"]: Refreshing state... [id=subnet-01613ab369191d894]
+module.vpc.aws_route_table.db: Refreshing state... [id=rtb-08c02baa52df4880d]
+module.vpc.aws_subnet.db["ap-southeast-2a"]: Refreshing state... [id=subnet-03b4ea28aaedbb836]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-03135f4ea6b1e5c97]
+module.alb.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b]
+module.security.aws_security_group.app: Refreshing state... [id=sg-0948afd255c73b965]
+aws_security_group.builder[0]: Refreshing state... [id=sg-0a4be9cd0c21bef99]
+module.vpc.aws_subnet.public["ap-southeast-2a"]: Refreshing state... [id=subnet-054ab4388d93c9607]
+module.vpc.aws_subnet.public["ap-southeast-2b"]: Refreshing state... [id=subnet-07406b839f165a209]
+module.security.aws_security_group.bastion: Refreshing state... [id=sg-03a876b548c14fab7]
+module.security.aws_security_group.db: Refreshing state... [id=sg-032129dd722d6624f]
+aws_iam_role_policy_attachment.ssm_core: Refreshing state... [id=bazarbd-module9-ec2-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_instance_profile.instance: Refreshing state... [id=bazarbd-module9-ec2-profile]
+aws_iam_role_policy.instance: Refreshing state... [id=bazarbd-module9-ec2-role:bazarbd-module9-ec2-inline]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-05d58d7e041a0200c]
+module.security.aws_vpc_security_group_ingress_rule.alb_https: Refreshing state... [id=sgr-0aceaebe9c3a030eb]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-0a2e76877e3b78723]
+module.vpc.aws_route_table_association.db["ap-southeast-2b"]: Refreshing state... [id=rtbassoc-01ea8e14e07777f48]
+module.vpc.aws_route_table_association.db["ap-southeast-2a"]: Refreshing state... [id=rtbassoc-01d7975bd3ce8c3eb]
+module.security.aws_vpc_security_group_egress_rule.app_http: Refreshing state... [id=sgr-009e88cc0c489ebdc]
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-0f4be2bf19864f800]
+module.security.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-04c394bbd5de6c0ed]
+module.security.aws_vpc_security_group_egress_rule.app_dns_tcp: Refreshing state... [id=sgr-0d833a6f266544cdb]
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-0545601e239048031]
+module.security.aws_vpc_security_group_egress_rule.app_dns_udp: Refreshing state... [id=sgr-04bbc7c27b64ad5bc]
+aws_vpc_security_group_ingress_rule.builder_app[0]: Refreshing state... [id=sgr-005ef137d0ae17e07]
+aws_vpc_security_group_egress_rule.builder_all[0]: Refreshing state... [id=sgr-008c2e09ccc5a677f]
+aws_vpc_security_group_ingress_rule.builder_ssh[0]: Refreshing state... [id=sgr-07b5ec7ab8f8cd921]
+module.security.aws_vpc_security_group_egress_rule.bastion_http: Refreshing state... [id=sgr-0ed82118345cc8f9b]
+module.security.aws_vpc_security_group_egress_rule.bastion_dns_udp: Refreshing state... [id=sgr-04698240a7b9b73b8]
+module.security.aws_vpc_security_group_ingress_rule.app_ssh_from_bastion: Refreshing state... [id=sgr-0e2eff97aa5b0f420]
+module.security.aws_vpc_security_group_egress_rule.bastion_dns_tcp: Refreshing state... [id=sgr-0d38c99943bca7635]
+module.security.aws_vpc_security_group_egress_rule.bastion_https: Refreshing state... [id=sgr-0c8ccde34660b1423]
+module.security.aws_vpc_security_group_egress_rule.bastion_ssh_to_app: Refreshing state... [id=sgr-07f0d0243dcfca28a]
+module.security.aws_vpc_security_group_ingress_rule.bastion_ssh: Refreshing state... [id=sgr-0668e1a7784672034]
+module.vpc.aws_nat_gateway.this["ap-southeast-2b"]: Refreshing state... [id=nat-04ea7ae513c2ffb07]
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Refreshing state... [id=nat-07f4ee52efbb78f44]
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-095ecd90128b51a6c]
+module.security.aws_vpc_security_group_egress_rule.db_no_egress: Refreshing state... [id=sgr-0ea63b5cd5931ed6a]
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-0304b1693f8fbe8a8]
+module.vpc.aws_route_table_association.public["ap-southeast-2a"]: Refreshing state... [id=rtbassoc-058435a691445daf4]
+module.vpc.aws_route_table_association.public["ap-southeast-2b"]: Refreshing state... [id=rtbassoc-0e1d2b403261bbb17]
+aws_vpc_security_group_ingress_rule.db_from_builder[0]: Refreshing state... [id=sgr-0ed5b8d8b05a1e4ff]
+module.rds.aws_db_subnet_group.this: Refreshing state... [id=bazarbd-module9-db-subnets]
+module.alb.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:loadbalancer/app/bazarbd-module9/a314797b28f28f4e]
+module.vpc.aws_route_table.app["ap-southeast-2b"]: Refreshing state... [id=rtb-0548abfe14ec52784]
+module.vpc.aws_route_table.app["ap-southeast-2a"]: Refreshing state... [id=rtb-028b268c2479473e2]
+module.vpc.aws_route_table_association.app["ap-southeast-2b"]: Refreshing state... [id=rtbassoc-060b6222da60ec051]
+module.vpc.aws_route_table_association.app["ap-southeast-2a"]: Refreshing state... [id=rtbassoc-086dd3d7f08a0979f]
+module.rds.aws_db_instance.this: Refreshing state... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU]
+module.alb.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:listener/app/bazarbd-module9/a314797b28f28f4e/84dad663b8c7ece7]
+aws_instance.builder[0]: Refreshing state... [id=i-0c3b91a0428485977]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  - destroy
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.aws_iam_policy_document.codebuild[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "codebuild" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "s3:GetObject",
+              + "s3:GetObjectVersion",
+              + "s3:PutObject",
+            ]
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "ArtifactBucket"
+        }
+      + statement {
+          + actions   = [
+              + "logs:CreateLogGroup",
+              + "logs:CreateLogStream",
+              + "logs:PutLogEvents",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "Logs"
+        }
+      + statement {
+          + actions   = [
+              + "codebuild:BatchPutCodeCoverages",
+              + "codebuild:BatchPutTestCases",
+              + "codebuild:CreateReport",
+              + "codebuild:CreateReportGroup",
+              + "codebuild:UpdateReport",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "CodeBuildReports"
+        }
+    }
+
+  # data.aws_iam_policy_document.codedeploy_extra[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "codedeploy_extra" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "s3:GetObject",
+              + "s3:GetObjectVersion",
+              + "s3:ListBucket",
+            ]
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "PipelineArtifacts"
+        }
+      + statement {
+          + actions   = [
+              + "autoscaling:CompleteLifecycleAction",
+              + "autoscaling:DeleteLifecycleHook",
+              + "autoscaling:DescribeAutoScalingGroups",
+              + "autoscaling:DescribeLifecycleHooks",
+              + "autoscaling:PutLifecycleHook",
+              + "ec2:DescribeInstanceStatus",
+              + "ec2:DescribeInstances",
+              + "tag:GetResources",
+              + "tag:TagResources",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "AsgLifecycle"
+        }
+    }
+
+  # data.aws_iam_policy_document.pipeline[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "pipeline" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "s3:GetBucketVersioning",
+              + "s3:GetObject",
+              + "s3:GetObjectVersion",
+              + "s3:PutObject",
+              + "s3:PutObjectAcl",
+            ]
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "ArtifactBucket"
+        }
+      + statement {
+          + actions   = [
+              + "codeconnections:UseConnection",
+              + "codestar-connections:UseConnection",
+            ]
+          + resources = [
+              + "arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327",
+            ]
+          + sid       = "GitHubConnection"
+        }
+      + statement {
+          + actions   = [
+              + "codebuild:BatchGetBuilds",
+              + "codebuild:StartBuild",
+              + "codedeploy:CreateDeployment",
+              + "codedeploy:GetApplication",
+              + "codedeploy:GetDeployment",
+              + "codedeploy:GetDeploymentGroup",
+              + "codedeploy:RegisterApplicationRevision",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "StartBuildAndDeploy"
+        }
+    }
+
+  # aws_autoscaling_attachment.backend[0] will be created
+  + resource "aws_autoscaling_attachment" "backend" {
+      + autoscaling_group_name = (known after apply)
+      + id                     = (known after apply)
+      + lb_target_group_arn    = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b"
+      + region                 = "ap-southeast-2"
+    }
+
+  # aws_autoscaling_group.backend[0] will be created
+  + resource "aws_autoscaling_group" "backend" {
+      + arn                              = (known after apply)
+      + availability_zones               = (known after apply)
+      + default_cooldown                 = 60
+      + desired_capacity                 = 2
+      + force_delete                     = false
+      + force_delete_warm_pool           = false
+      + health_check_grace_period        = 300
+      + health_check_type                = "ELB"
+      + id                               = (known after apply)
+      + ignore_failed_scaling_activities = false
+      + load_balancers                   = (known after apply)
+      + max_size                         = 4
+      + metrics_granularity              = "1Minute"
+      + min_size                         = 2
+      + name                             = "bazarbd-module9-backend-asg"
+      + name_prefix                      = (known after apply)
+      + predicted_capacity               = (known after apply)
+      + protect_from_scale_in            = false
+      + region                           = "ap-southeast-2"
+      + service_linked_role_arn          = (known after apply)
+      + target_group_arns                = (known after apply)
+      + termination_policies             = [
+          + "OldestLaunchTemplate",
+          + "Default",
+        ]
+      + vpc_zone_identifier              = [
+          + "subnet-07e27561e61e0ac57",
+          + "subnet-0e1df42e0fd23af50",
+        ]
+      + wait_for_capacity_timeout        = "10m"
+      + warm_pool_size                   = (known after apply)
+
+      + availability_zone_distribution (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + instance_lifecycle_policy (known after apply)
+
+      + launch_template {
+          + id      = (known after apply)
+          + name    = (known after apply)
+          + version = (known after apply)
+        }
+
+      + mixed_instances_policy (known after apply)
+
+      + tag {
+          + key                 = "Assignment"
+          + propagate_at_launch = true
+          + value               = "Ostad-Module-9"
+        }
+      + tag {
+          + key                 = "Environment"
+          + propagate_at_launch = true
+          + value               = "module9"
+        }
+      + tag {
+          + key                 = "ManagedBy"
+          + propagate_at_launch = true
+          + value               = "Terraform"
+        }
+      + tag {
+          + key                 = "Name"
+          + propagate_at_launch = true
+          + value               = "bazarbd-module9-backend"
+        }
+      + tag {
+          + key                 = "Owner"
+          + propagate_at_launch = true
+          + value               = "arifuzzaman-hredoy"
+        }
+      + tag {
+          + key                 = "Project"
+          + propagate_at_launch = true
+          + value               = "bazarbd"
+        }
+      + tag {
+          + key                 = "Repository"
+          + propagate_at_launch = true
+          + value               = "DevOps-Module-9-Assignment"
+        }
+      + tag {
+          + key                 = "Tier"
+          + propagate_at_launch = true
+          + value               = "app"
+        }
+
+      + traffic_source (known after apply)
+    }
+
+  # aws_autoscaling_policy.cpu_target_tracking[0] will be created
+  + resource "aws_autoscaling_policy" "cpu_target_tracking" {
+      + arn                       = (known after apply)
+      + autoscaling_group_name    = "bazarbd-module9-backend-asg"
+      + enabled                   = true
+      + estimated_instance_warmup = 120
+      + id                        = (known after apply)
+      + metric_aggregation_type   = (known after apply)
+      + name                      = "bazarbd-module9-cpu-target-tracking"
+      + policy_type               = "TargetTrackingScaling"
+      + region                    = "ap-southeast-2"
+
+      + target_tracking_configuration {
+          + disable_scale_in = false
+          + target_value     = 50
+
+          + predefined_metric_specification {
+              + predefined_metric_type = "ASGAverageCPUUtilization"
+            }
+        }
+    }
+
+  # aws_codebuild_project.backend[0] will be created
+  + resource "aws_codebuild_project" "backend" {
+      + arn                  = (known after apply)
+      + auto_retry_limit     = (known after apply)
+      + badge_enabled        = false
+      + badge_url            = (known after apply)
+      + build_timeout        = 60
+      + description          = "Builds the Module 4/9 Rust backend (cargo build --release) for CodeDeploy"
+      + encryption_key       = (known after apply)
+      + id                   = (known after apply)
+      + name                 = "bazarbd-module9-build"
+      + project_visibility   = "PRIVATE"
+      + public_project_alias = (known after apply)
+      + queued_timeout       = 480
+      + region               = "ap-southeast-2"
+      + service_role         = (known after apply)
+      + tags                 = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all             = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+
+      + artifacts {
+          + encryption_disabled    = false
+          + override_artifact_name = false
+          + type                   = "CODEPIPELINE"
+        }
+
+      + cache {
+          + type = "NO_CACHE"
+        }
+
+      + environment {
+          + compute_type                = "BUILD_GENERAL1_SMALL"
+          + host_kernel                 = (known after apply)
+          + image                       = "rust:1-slim-bookworm"
+          + image_pull_credentials_type = "SERVICE_ROLE"
+          + privileged_mode             = false
+          + type                        = "LINUX_CONTAINER"
+        }
+
+      + logs_config {
+          + cloudwatch_logs {
+              + group_name  = "bazarbd-module9-build"
+              + status      = "ENABLED"
+              + stream_name = "build"
+            }
+        }
+
+      + source {
+          + buildspec = "buildspec.yml"
+          + type      = "CODEPIPELINE"
+        }
+    }
+
+  # aws_codedeploy_app.backend[0] will be created
+  + resource "aws_codedeploy_app" "backend" {
+      + application_id      = (known after apply)
+      + arn                 = (known after apply)
+      + compute_platform    = "Server"
+      + github_account_name = (known after apply)
+      + id                  = (known after apply)
+      + linked_to_github    = (known after apply)
+      + name                = "bazarbd-module9-backend"
+      + region              = "ap-southeast-2"
+      + tags                = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all            = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+    }
+
+  # aws_codedeploy_deployment_group.backend[0] will be created
+  + resource "aws_codedeploy_deployment_group" "backend" {
+      + app_name                    = "bazarbd-module9-backend"
+      + arn                         = (known after apply)
+      + autoscaling_groups          = [
+          + "bazarbd-module9-backend-asg",
+        ]
+      + compute_platform            = (known after apply)
+      + deployment_config_name      = "CodeDeployDefault.OneAtATime"
+      + deployment_group_id         = (known after apply)
+      + deployment_group_name       = "bazarbd-module9-backend-asg-dg"
+      + id                          = (known after apply)
+      + outdated_instances_strategy = "UPDATE"
+      + region                      = "ap-southeast-2"
+      + service_role_arn            = (known after apply)
+      + tags_all                    = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + termination_hook_enabled    = false
+
+      + auto_rollback_configuration {
+          + enabled = true
+          + events  = [
+              + "DEPLOYMENT_FAILURE",
+            ]
+        }
+
+      + blue_green_deployment_config (known after apply)
+
+      + deployment_style {
+          + deployment_option = "WITHOUT_TRAFFIC_CONTROL"
+          + deployment_type   = "IN_PLACE"
+        }
+    }
+
+  # aws_codepipeline.bazarbd[0] will be created
+  + resource "aws_codepipeline" "bazarbd" {
+      + arn            = (known after apply)
+      + execution_mode = "SUPERSEDED"
+      + id             = (known after apply)
+      + name           = "bazarbd-module9-pipeline"
+      + pipeline_type  = "V1"
+      + region         = "ap-southeast-2"
+      + role_arn       = (known after apply)
+      + tags           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all       = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + trigger_all    = (known after apply)
+
+      + artifact_store {
+          + location = (known after apply)
+          + type     = "S3"
+            # (1 unchanged attribute hidden)
+        }
+
+      + stage {
+          + name = "Source"
+
+          + action {
+              + category         = "Source"
+              + configuration    = {
+                  + "BranchName"           = "main"
+                  + "ConnectionArn"        = "arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327"
+                  + "DetectChanges"        = "true"
+                  + "FullRepositoryId"     = "arifuzzaman-hredoy/DevOps-Module-9-Assignment"
+                  + "OutputArtifactFormat" = "CODE_ZIP"
+                }
+              + name             = "GitHub_Source"
+              + output_artifacts = [
+                  + "SourceOutput",
+                ]
+              + owner            = "AWS"
+              + provider         = "CodeStarSourceConnection"
+              + region           = (known after apply)
+              + run_order        = (known after apply)
+              + version          = "1"
+            }
+        }
+      + stage {
+          + name = "Build"
+
+          + action {
+              + category         = "Build"
+              + configuration    = {
+                  + "ProjectName" = "bazarbd-module9-build"
+                }
+              + input_artifacts  = [
+                  + "SourceOutput",
+                ]
+              + name             = "CodeBuild_Backend"
+              + output_artifacts = [
+                  + "BuildOutput",
+                ]
+              + owner            = "AWS"
+              + provider         = "CodeBuild"
+              + region           = (known after apply)
+              + run_order        = (known after apply)
+              + version          = "1"
+            }
+        }
+      + stage {
+          + name = "Deploy"
+
+          + action {
+              + category        = "Deploy"
+              + configuration   = {
+                  + "ApplicationName"     = "bazarbd-module9-backend"
+                  + "DeploymentGroupName" = "bazarbd-module9-backend-asg-dg"
+                }
+              + input_artifacts = [
+                  + "BuildOutput",
+                ]
+              + name            = "CodeDeploy_ASG"
+              + owner           = "AWS"
+              + provider        = "CodeDeploy"
+              + region          = (known after apply)
+              + run_order       = (known after apply)
+              + version         = "1"
+            }
+        }
+    }
+
+  # aws_iam_role.codebuild[0] will be created
+  + resource "aws_iam_role" "codebuild" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "codebuild.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "bazarbd-module9-codebuild-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all              = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role.codedeploy[0] will be created
+  + resource "aws_iam_role" "codedeploy" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "codedeploy.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "bazarbd-module9-codedeploy-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all              = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role.pipeline[0] will be created
+  + resource "aws_iam_role" "pipeline" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "codepipeline.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "bazarbd-module9-codepipeline-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all              = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role_policy.codebuild[0] will be created
+  + resource "aws_iam_role_policy" "codebuild" {
+      + id          = (known after apply)
+      + name        = "bazarbd-module9-codebuild-inline"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_iam_role_policy.codedeploy_extra[0] will be created
+  + resource "aws_iam_role_policy" "codedeploy_extra" {
+      + id          = (known after apply)
+      + name        = "bazarbd-module9-codedeploy-inline"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_iam_role_policy.pipeline[0] will be created
+  + resource "aws_iam_role_policy" "pipeline" {
+      + id          = (known after apply)
+      + name        = "bazarbd-module9-codepipeline-inline"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_iam_role_policy_attachment.codedeploy_ec2[0] will be created
+  + resource "aws_iam_role_policy_attachment" "codedeploy_ec2" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AWSCodeDeployRoleForEC2WithOnPremises"
+      + role       = "bazarbd-module9-codedeploy-role"
+    }
+
+  # aws_instance.builder[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "aws_instance" "builder" {
+      - ami                                  = (sensitive value) -> null
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:210041263845:instance/i-0c3b91a0428485977" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "ap-southeast-2a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "bazarbd-module9-ec2-profile" -> null
+      - id                                   = "i-0c3b91a0428485977" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.small" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - key_name                             = "bazarbd-module9-builder-key" -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0e4b7f8bad8ebeea0" -> null
+      - private_dns                          = "ip-10-90-0-63.ap-southeast-2.compute.internal" -> null
+      - private_ip                           = "10.90.0.63" -> null
+      - public_dns                           = "ec2-3-27-193-93.ap-southeast-2.compute.amazonaws.com" -> null
+      - public_ip                            = "3.27.193.93" -> null
+      - region                               = "ap-southeast-2" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-054ab4388d93c9607" -> null
+      - tags                                 = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "bazarbd-module9-golden-builder"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Purpose"     = "golden-ami-builder"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                             = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "bazarbd-module9-golden-builder"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Purpose"     = "golden-ami-builder"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #!/bin/bash
+            # Golden-AMI builder bootstrap (Module 9, Task 2).
+            # Builds the Module 4 Rust backend, installs it as a systemd service with
+            # the CodeDeploy agent, and verifies /health. Secrets (DB password) are
+            # fetched from SSM at boot and are REMOVED again by
+            # scripts/prepare-golden-ami.sh before the AMI snapshot is taken.
+            set -euxo pipefail
+            # cloud-init scripts-user runs without HOME set; rustup/cargo need it.
+            export HOME="${HOME:-/root}"
+            export REGION="ap-southeast-2"
+            
+            log() { echo "[bazarbd-builder] $*"; }
+            
+            # --- OS packages (gcc/cc are needed by the ring crate via sqlx rustls) ---
+            dnf install -y git gcc gcc-c++ make pkgconf-pkg-config openssl-devel tar jq ruby wget unzip
+            
+            # --- AWS CLI v2 (present on AL2023 images, install defensively) ---
+            if ! command -v aws >/dev/null 2>&1; then
+              curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip
+              unzip -q /tmp/awscliv2.zip -d /tmp/awscli-install
+              /tmp/awscli-install/aws/install --bin-dir /usr/local/bin --install-dir /usr/local/aws-cli
+            fi
+            
+            # --- App user + dirs ---
+            id bazarbd >/dev/null 2>&1 || useradd --system --home-dir /opt/bazarbd --shell /sbin/nologin bazarbd
+            install -d -m 0755 /opt/bazarbd /etc/bazarbd
+            
+            # --- Instance identity (IMDSv2, retried: metadata can lag very early boot) ---
+            TOKEN=""
+            for _try in 1 2 3 4 5 6 7 8; do
+              TOKEN=$(curl -s -X PUT -H "X-aws-ec2-metadata-token-ttl-seconds: 21600" http://169.254.169.254/latest/api/token || true)
+              [ -n "$TOKEN" ] && break
+              sleep 3
+            done
+            [ -n "$TOKEN" ] || { log "FATAL: IMDSv2 token unavailable"; exit 1; }
+            INSTANCE_ID=$(curl -fs -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)
+            AZ=$(curl -fs -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/placement/availability-zone)
+            
+            # --- Runtime env file (SECRET: DB password from SSM SecureString) ---
+            DB_PASSWORD=""
+            for _try in $(seq 1 12); do
+              DB_PASSWORD=$(aws ssm get-parameter --region "$REGION" --name "/bazarbd-module9/db/password" --with-decryption --query "Parameter.Value" --output text 2>/dev/null || true)
+              [ -n "$DB_PASSWORD" ] && break
+              sleep 5
+            done
+            [ -n "$DB_PASSWORD" ] || { log "FATAL: could not read DB password from SSM"; exit 1; }
+            umask 077
+            cat > /etc/bazarbd/backend.env <<ENVEOF
+            DB_HOST=bazarbd-module9-postgres.c7qquswkihzb.ap-southeast-2.rds.amazonaws.com
+            DB_PORT=5432
+            DB_NAME=bazarbd
+            DB_USER=bazarapp
+            DB_PASSWORD=$DB_PASSWORD
+            DB_SSL_MODE=prefer
+            APP_ENV=production
+            SESSION_COOKIE_NAME=nexora_session
+            SESSION_COOKIE_SECURE=true
+            SESSION_TTL_HOURS=24
+            TRUST_PROXY_HEADERS=true
+            INSTANCE_ID=$INSTANCE_ID
+            AWS_AZ=$AZ
+            ENVEOF
+            chmod 600 /etc/bazarbd/backend.env
+            unset DB_PASSWORD
+            
+            # --- CodeDeploy agent (baked into the Golden AMI) ---
+            cd /tmp
+            wget -q "https://aws-codedeploy-$REGION.s3.$REGION.amazonaws.com/latest/install" -O codedeploy-install
+            chmod +x codedeploy-install
+            ./codedeploy-install auto
+            systemctl enable codedeploy-agent || true
+            
+            # --- Rust toolchain (minimal profile, stable) ---
+            if ! command -v cargo >/dev/null 2>&1; then
+              curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --profile minimal
+            fi
+            export PATH="$HOME/.cargo/bin:$PATH"
+            
+            # --- Swap (builder is free-tier t3.micro/1GiB: release build needs headroom) ---
+            if [ ! -f /swapfile ]; then
+              fallocate -l 4G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=4096
+              chmod 600 /swapfile
+              mkswap /swapfile
+              swapon /swapfile
+              echo "/swapfile none swap sw 0 0" >> /etc/fstab
+            fi
+            free -h || true
+            # Limit parallel rustc jobs so the 1GiB RAM (+swap) is not OOM-killed.
+            export CARGO_BUILD_JOBS=2
+            
+            # --- Source (public repo) + release build ---
+            rm -rf /opt/bazarbd/src
+            git clone --depth 1 --branch "main" "https://github.com/arifuzzaman-hredoy/DevOps-Module-9-Assignment.git" /opt/bazarbd/src
+            cargo build --release --manifest-path /opt/bazarbd/src/app/backend/Cargo.toml
+            install -m 0755 /opt/bazarbd/src/app/backend/target/release/backend /opt/bazarbd/bazarbd-backend
+            chown -R bazarbd:bazarbd /opt/bazarbd
+            
+            # --- systemd unit (same unit CodeDeploy lifecycle scripts install) ---
+            cat > /etc/systemd/system/bazarbd-backend.service <<'UNITEOF'
+            [Unit]
+            Description=BazarBD backend API (Module 4 Nexora/Rust, extended for Module 9)
+            After=network.target
+            
+            [Service]
+            Type=simple
+            User=bazarbd
+            WorkingDirectory=/opt/bazarbd
+            EnvironmentFile=/etc/bazarbd/backend.env
+            ExecStart=/opt/bazarbd/bazarbd-backend
+            Restart=always
+            RestartSec=5
+            SyslogIdentifier=bazarbd-backend
+            
+            [Install]
+            WantedBy=multi-user.target
+            UNITEOF
+            
+            systemctl daemon-reload
+            systemctl enable --now bazarbd-backend codedeploy-agent || systemctl enable bazarbd-backend
+            systemctl restart bazarbd-backend || true
+            
+            # --- Verify ---
+            for i in $(seq 1 60); do
+              if curl -fs http://127.0.0.1:3000/health >/dev/null; then
+                log "health OK after $i tries"
+                break
+              fi
+              sleep 3
+              if [ "$i" = "60" ]; then
+                log "HEALTH CHECK FAILED - service status:"
+                systemctl status bazarbd-backend --no-pager || true
+                journalctl -u bazarbd-backend -n 100 --no-pager || true
+                exit 1
+              fi
+            done
+            curl -fs http://127.0.0.1:3000/api/version || true
+            echo "BUILDER_READY instance=$INSTANCE_ID az=$AZ" | tee /tmp/bazarbd-builder-ready
+        EOT -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-0a4be9cd0c21bef99",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-0e4b7f8bad8ebeea0" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:ap-southeast-2:210041263845:key/94de285e-1110-4958-ab2a-533e5fbbe824" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "Assignment"  = "Ostad-Module-9"
+              - "Environment" = "module9"
+              - "ManagedBy"   = "Terraform"
+              - "Owner"       = "arifuzzaman-hredoy"
+              - "Project"     = "bazarbd"
+              - "Repository"  = "DevOps-Module-9-Assignment"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0b45f97bc6ffa1420" -> null
+          - volume_size           = 30 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # aws_key_pair.builder[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "aws_key_pair" "builder" {
+      - arn             = "arn:aws:ec2:ap-southeast-2:210041263845:key-pair/bazarbd-module9-builder-key" -> null
+      - fingerprint     = "18:0b:64:92:7a:0d:1c:b7:ff:0c:93:5a:5d:1e:18:71" -> null
+      - id              = "bazarbd-module9-builder-key" -> null
+      - key_name        = "bazarbd-module9-builder-key" -> null
+      - key_pair_id     = "key-00510b3faa7cbbc0d" -> null
+      - key_type        = "rsa" -> null
+      - public_key      = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC2y9WLchoQrCpE4V/piCXTyoTLasmXCC6emwdKzj1BzU3r0SMxqqwmiY7rrv3b1QM3mZld8hR2Xp1hbXrq9HX7YsHqKoA3db1DzpKDSsLzYs3mcmxvYRh3J2zGi++isJ1yzBRNbiUf+ALplxw18rwrHOu89JdkHX8kgPQoLtg05e8KrSFalAeF24maMEs52ke77mE1Rpty2ee4EOA+lzbXdM+juD2lH3U6+et+3COU53IVN5eahBnMyFPgLHjNIJYoziaOQ9WQt1zuk9LBAchJm8ifzZ/se2MtiiP0zlwOvKievP6nVsYc3ib7RUo4uKa5JxIy6yaUgFXS9X790WM490BJEr0HiAjAvRYVo1RBKnTh0wtt7eiJtuXq+knTg7PIdxrNZKql4LfHky03jHNFrdDdP/R5xnlwVQ+oQrL7RV5ePGMBZuTUCIrlSiAWYA1RK3OEmk9y9T/3CYReRLexslDyIAl0aBMRX9oFD3f4wV18FXPYsZeJg9csv07HQKaTCQVCiiBENPhBW5n0LYtTY1k2TdCVH5BYm5rTdwH3jKdw/zlByvEawWmziAH14nC6HpQ5axplfckfJwy6KiV3hJEO9HdCwiYXzxgjdnYanYRcUj1PwHF7LNATpQPC5Bb3LCQGdOyuEH5LVprykFYacWKqRi5phrCfu1z2US/yNw==" -> null
+      - region          = "ap-southeast-2" -> null
+      - tags            = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all        = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_launch_template.backend[0] will be created
+  + resource "aws_launch_template" "backend" {
+      + arn                    = (known after apply)
+      + default_version        = (known after apply)
+      + description            = "BazarBD backend from Golden AMI ami-0f275cb2ec7e0f8fe (Module 9 Task 3)"
+      + id                     = (known after apply)
+      + image_id               = "ami-0f275cb2ec7e0f8fe"
+      + instance_type          = "t3.small"
+      + latest_version         = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "bazarbd-module9-backend-"
+      + region                 = "ap-southeast-2"
+      + tags                   = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + user_data              = "IyEvYmluL2Jhc2gKIyBBU0cgaW5zdGFuY2UgZmlyc3QtYm9vdCAocnVucyBmcm9tIHRoZSBMYXVuY2ggVGVtcGxhdGUgdXNlcl9kYXRhKS4KIyBUaGUgR29sZGVuIEFNSSBkZWxpYmVyYXRlbHkgY29udGFpbnMgTk8gc2VjcmV0cyAoc2VlCiMgc2NyaXB0cy9wcmVwYXJlLWdvbGRlbi1hbWkuc2gpLCBzbyB0aGlzIHNjcmlwdCByZWJ1aWxkcyB0aGUgcnVudGltZSBlbnYKIyBmaWxlIGZvciBUSElTIGluc3RhbmNlOiBEQiBwYXNzd29yZCBmcm9tIFNTTSArIElNRFMgaWRlbnRpdHksIHRoZW4KIyBlbmFibGVzL3N0YXJ0cyB0aGUgYmFrZWQtaW4gc3lzdGVtZCBzZXJ2aWNlIGFuZCBDb2RlRGVwbG95IGFnZW50LgpzZXQgLWV1eG8gcGlwZWZhaWwKZXhwb3J0IFJFR0lPTj0iYXAtc291dGhlYXN0LTIiCgpUT0tFTj0iIgpmb3IgX3RyeSBpbiAxIDIgMyA0IDUgNiA3IDg7IGRvCiAgVE9LRU49JChjdXJsIC1zIC1YIFBVVCAtSCAiWC1hd3MtZWMyLW1ldGFkYXRhLXRva2VuLXR0bC1zZWNvbmRzOiAyMTYwMCIgaHR0cDovLzE2OS4yNTQuMTY5LjI1NC9sYXRlc3QvYXBpL3Rva2VuIHx8IHRydWUpCiAgWyAtbiAiJFRPS0VOIiBdICYmIGJyZWFrCiAgc2xlZXAgMwpkb25lClsgLW4gIiRUT0tFTiIgXSB8fCB7IGVjaG8gIkZBVEFMOiBJTURTdjIgdG9rZW4gdW5hdmFpbGFibGUiID4mMjsgZXhpdCAxOyB9CklOU1RBTkNFX0lEPSQoY3VybCAtZnMgLUggIlgtYXdzLWVjMi1tZXRhZGF0YS10b2tlbjogJFRPS0VOIiBodHRwOi8vMTY5LjI1NC4xNjkuMjU0L2xhdGVzdC9tZXRhLWRhdGEvaW5zdGFuY2UtaWQpCkFaPSQoY3VybCAtZnMgLUggIlgtYXdzLWVjMi1tZXRhZGF0YS10b2tlbjogJFRPS0VOIiBodHRwOi8vMTY5LjI1NC4xNjkuMjU0L2xhdGVzdC9tZXRhLWRhdGEvcGxhY2VtZW50L2F2YWlsYWJpbGl0eS16b25lKQoKREJfUEFTU1dPUkQ9IiIKZm9yIF90cnkgaW4gJChzZXEgMSAxMik7IGRvCiAgREJfUEFTU1dPUkQ9JChhd3Mgc3NtIGdldC1wYXJhbWV0ZXIgLS1yZWdpb24gIiRSRUdJT04iIC0tbmFtZSAiL2JhemFyYmQtbW9kdWxlOS9kYi9wYXNzd29yZCIgLS13aXRoLWRlY3J5cHRpb24gLS1xdWVyeSAiUGFyYW1ldGVyLlZhbHVlIiAtLW91dHB1dCB0ZXh0IDI+L2Rldi9udWxsIHx8IHRydWUpCiAgWyAtbiAiJERCX1BBU1NXT1JEIiBdICYmIGJyZWFrCiAgc2xlZXAgNQpkb25lClsgLW4gIiREQl9QQVNTV09SRCIgXSB8fCB7IGVjaG8gIkZBVEFMOiBjb3VsZCBub3QgcmVhZCBEQiBwYXNzd29yZCBmcm9tIFNTTSIgPiYyOyBleGl0IDE7IH0KaW5zdGFsbCAtZCAtbSAwNzAwIC9ldGMvYmF6YXJiZAp1bWFzayAwNzcKY2F0ID4gL2V0Yy9iYXphcmJkL2JhY2tlbmQuZW52IDw8RU5WRU9GCkRCX0hPU1Q9YmF6YXJiZC1tb2R1bGU5LXBvc3RncmVzLmM3cXF1c3draWh6Yi5hcC1zb3V0aGVhc3QtMi5yZHMuYW1hem9uYXdzLmNvbQpEQl9QT1JUPTU0MzIKREJfTkFNRT1iYXphcmJkCkRCX1VTRVI9YmF6YXJhcHAKREJfUEFTU1dPUkQ9JERCX1BBU1NXT1JECkRCX1NTTF9NT0RFPXByZWZlcgpBUFBfRU5WPXByb2R1Y3Rpb24KU0VTU0lPTl9DT09LSUVfTkFNRT1uZXhvcmFfc2Vzc2lvbgpTRVNTSU9OX0NPT0tJRV9TRUNVUkU9dHJ1ZQpTRVNTSU9OX1RUTF9IT1VSUz0yNApUUlVTVF9QUk9YWV9IRUFERVJTPXRydWUKSU5TVEFOQ0VfSUQ9JElOU1RBTkNFX0lECkFXU19BWj0kQVoKRU5WRU9GCmNobW9kIDYwMCAvZXRjL2JhemFyYmQvYmFja2VuZC5lbnYKdW5zZXQgREJfUEFTU1dPUkQKCnN5c3RlbWN0bCBkYWVtb24tcmVsb2FkCnN5c3RlbWN0bCBlbmFibGUgLS1ub3cgY29kZWRlcGxveS1hZ2VudCB8fCB0cnVlCnN5c3RlbWN0bCBlbmFibGUgYmF6YXJiZC1iYWNrZW5kCnN5c3RlbWN0bCByZXN0YXJ0IGJhemFyYmQtYmFja2VuZAoKZm9yIGkgaW4gJChzZXEgMSA2MCk7IGRvCiAgaWYgY3VybCAtZnMgaHR0cDovLzEyNy4wLjAuMTozMDAwL2hlYWx0aCA+L2Rldi9udWxsOyB0aGVuCiAgICBlY2hvICJIRUFMVEhZIGluc3RhbmNlPSRJTlNUQU5DRV9JRCBhej0kQVogdHJ5PSRpIgogICAgZXhpdCAwCiAgZmkKICBzbGVlcCAzCmRvbmUKZWNobyAiSEVBTFRIIENIRUNLIEZBSUxFRCBpbnN0YW5jZT0kSU5TVEFOQ0VfSUQiID4mMgpqb3VybmFsY3RsIC11IGJhemFyYmQtYmFja2VuZCAtbiAxMDAgLS1uby1wYWdlciB8fCB0cnVlCmV4aXQgMQo="
+      + vpc_security_group_ids = [
+          + "sg-0948afd255c73b965",
+        ]
+
+      + block_device_mappings {
+          + device_name = "/dev/xvda"
+
+          + ebs {
+              + delete_on_termination      = "true"
+              + encrypted                  = "true"
+              + iops                       = (known after apply)
+              + throughput                 = (known after apply)
+              + volume_initialization_rate = (known after apply)
+              + volume_size                = 20
+              + volume_type                = "gp3"
+            }
+        }
+
+      + iam_instance_profile {
+          + name = "bazarbd-module9-ec2-profile"
+        }
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = (known after apply)
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + tag_specifications {
+          + resource_type = "instance"
+          + tags          = {
+              + "Assignment"  = "Ostad-Module-9"
+              + "Environment" = "module9"
+              + "ManagedBy"   = "Terraform"
+              + "Name"        = "bazarbd-module9-backend"
+              + "Owner"       = "arifuzzaman-hredoy"
+              + "Project"     = "bazarbd"
+              + "Repository"  = "DevOps-Module-9-Assignment"
+              + "Tier"        = "app"
+            }
+        }
+      + tag_specifications {
+          + resource_type = "volume"
+          + tags          = {
+              + "Assignment"  = "Ostad-Module-9"
+              + "Environment" = "module9"
+              + "ManagedBy"   = "Terraform"
+              + "Name"        = "bazarbd-module9-backend"
+              + "Owner"       = "arifuzzaman-hredoy"
+              + "Project"     = "bazarbd"
+              + "Repository"  = "DevOps-Module-9-Assignment"
+              + "Tier"        = "app"
+            }
+        }
+    }
+
+  # aws_s3_bucket.pipeline_artifacts[0] will be created
+  + resource "aws_s3_bucket" "pipeline_artifacts" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = (known after apply)
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "ap-southeast-2"
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all                    = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_s3_bucket_public_access_block.pipeline_artifacts[0] will be created
+  + resource "aws_s3_bucket_public_access_block" "pipeline_artifacts" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "ap-southeast-2"
+      + restrict_public_buckets = true
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.pipeline_artifacts[0] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "pipeline_artifacts" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "ap-southeast-2"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.pipeline_artifacts[0] will be created
+  + resource "aws_s3_bucket_versioning" "pipeline_artifacts" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "ap-southeast-2"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # aws_security_group.builder[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "aws_security_group" "builder" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group/sg-0a4be9cd0c21bef99" -> null
+      - description            = "Golden-AMI builder: SSH + app port from operator IP only" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Package/source downloads and AWS APIs"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-0a4be9cd0c21bef99" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "223.25.252.144/28",
+                ]
+              - description      = "Direct API verification from operator public IP only"
+              - from_port        = 3000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 3000
+            },
+          - {
+              - cidr_blocks      = [
+                  - "223.25.252.144/28",
+                ]
+              - description      = "SSH from operator public IP only"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+        ] -> null
+      - name                   = "bazarbd-module9-builder-sg" -> null
+      - owner_id               = "210041263845" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "bazarbd-module9-builder-sg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "bazarbd-module9-builder-sg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - vpc_id                 = "vpc-09f1cdd942ba14f3f" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_vpc_security_group_egress_rule.builder_all[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "aws_vpc_security_group_egress_rule" "builder_all" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-008c2e09ccc5a677f" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Package/source downloads and AWS APIs" -> null
+      - from_port              = -1 -> null
+      - id                     = "sgr-008c2e09ccc5a677f" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-0a4be9cd0c21bef99" -> null
+      - security_group_rule_id = "sgr-008c2e09ccc5a677f" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = -1 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.builder_app[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "aws_vpc_security_group_ingress_rule" "builder_app" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-005ef137d0ae17e07" -> null
+      - cidr_ipv4              = "223.25.252.144/28" -> null
+      - description            = "Direct API verification from operator public IP only" -> null
+      - from_port              = 3000 -> null
+      - id                     = "sgr-005ef137d0ae17e07" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-0a4be9cd0c21bef99" -> null
+      - security_group_rule_id = "sgr-005ef137d0ae17e07" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 3000 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.builder_ssh[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "aws_vpc_security_group_ingress_rule" "builder_ssh" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-07b5ec7ab8f8cd921" -> null
+      - cidr_ipv4              = "223.25.252.144/28" -> null
+      - description            = "SSH from operator public IP only" -> null
+      - from_port              = 22 -> null
+      - id                     = "sgr-07b5ec7ab8f8cd921" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-0a4be9cd0c21bef99" -> null
+      - security_group_rule_id = "sgr-07b5ec7ab8f8cd921" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 22 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.db_from_builder[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "aws_vpc_security_group_ingress_rule" "db_from_builder" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0ed5b8d8b05a1e4ff" -> null
+      - description                  = "PostgreSQL from the Golden-AMI builder (builder mode only)" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-0ed5b8d8b05a1e4ff" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0a4be9cd0c21bef99" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-032129dd722d6624f" -> null
+      - security_group_rule_id       = "sgr-0ed5b8d8b05a1e4ff" -> null
+      - tags_all                     = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # local_file.builder_key[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "local_file" "builder_key" {
+      - content              = (sensitive value) -> null
+      - content_base64sha256 = "aRPw02b+C9RfyfXs8oRZSiyDica7iNjuFrgpeg7t4kY=" -> null
+      - content_base64sha512 = "IJpzUOuNoqmejs8KPlFxPkh26PoqUoZrTCp1Zr7FgjH7CvYRD70VK6a59k2/VLEDhyXRPrZ3OOy09Y6KMuZp/g==" -> null
+      - content_md5          = "66f6516646a332b1432734921d8da902" -> null
+      - content_sha1         = "f3b39870485efcd937bdc6c61c141641d44e21b5" -> null
+      - content_sha256       = "6913f0d366fe0bd45fc9f5ecf284594a2c8389c6bb88d8ee16b8297a0eede246" -> null
+      - content_sha512       = "209a7350eb8da2a99e8ecf0a3e51713e4876e8fa2a52866b4c2a7566bec58231fb0af6110fbd152ba6b9f64dbf54b1038725d13eb67738ecb4f58e8a32e669fe" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0600" -> null
+      - filename             = "./keys/bazarbd-builder.pem" -> null
+      - id                   = "f3b39870485efcd937bdc6c61c141641d44e21b5" -> null
+    }
+
+  # random_id.pipeline_bucket[0] will be created
+  + resource "random_id" "pipeline_bucket" {
+      + b64_std     = (known after apply)
+      + b64_url     = (known after apply)
+      + byte_length = 4
+      + dec         = (known after apply)
+      + hex         = (known after apply)
+      + id          = (known after apply)
+    }
+
+  # tls_private_key.builder[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "tls_private_key" "builder" {
+      - algorithm                     = "RSA" -> null
+      - ecdsa_curve                   = "P224" -> null
+      - id                            = "16c94c8a698ada6df7273c5c96317576d1419e6e" -> null
+      - private_key_openssh           = (sensitive value) -> null
+      - private_key_pem               = (sensitive value) -> null
+      - private_key_pem_pkcs8         = (sensitive value) -> null
+      - public_key_fingerprint_md5    = "1b:50:fe:7d:14:e8:12:1a:0e:85:3f:97:8e:6a:ce:ae" -> null
+      - public_key_fingerprint_sha256 = "SHA256:0OGDxqsVBWM1yeACb6eHe1myUlrQ4VQc5a11wi3eqKc" -> null
+      - public_key_openssh            = <<-EOT
+            ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC2y9WLchoQrCpE4V/piCXTyoTLasmXCC6emwdKzj1BzU3r0SMxqqwmiY7rrv3b1QM3mZld8hR2Xp1hbXrq9HX7YsHqKoA3db1DzpKDSsLzYs3mcmxvYRh3J2zGi++isJ1yzBRNbiUf+ALplxw18rwrHOu89JdkHX8kgPQoLtg05e8KrSFalAeF24maMEs52ke77mE1Rpty2ee4EOA+lzbXdM+juD2lH3U6+et+3COU53IVN5eahBnMyFPgLHjNIJYoziaOQ9WQt1zuk9LBAchJm8ifzZ/se2MtiiP0zlwOvKievP6nVsYc3ib7RUo4uKa5JxIy6yaUgFXS9X790WM490BJEr0HiAjAvRYVo1RBKnTh0wtt7eiJtuXq+knTg7PIdxrNZKql4LfHky03jHNFrdDdP/R5xnlwVQ+oQrL7RV5ePGMBZuTUCIrlSiAWYA1RK3OEmk9y9T/3CYReRLexslDyIAl0aBMRX9oFD3f4wV18FXPYsZeJg9csv07HQKaTCQVCiiBENPhBW5n0LYtTY1k2TdCVH5BYm5rTdwH3jKdw/zlByvEawWmziAH14nC6HpQ5axplfckfJwy6KiV3hJEO9HdCwiYXzxgjdnYanYRcUj1PwHF7LNATpQPC5Bb3LCQGdOyuEH5LVprykFYacWKqRi5phrCfu1z2US/yNw==
+        EOT -> null
+      - public_key_pem                = <<-EOT
+            -----BEGIN PUBLIC KEY-----
+            MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAtsvVi3IaEKwqROFf6Ygl
+            08qEy2rJlwgunpsHSs49Qc1N69EjMaqsJomO667929UDN5mZXfIUdl6dYW166vR1
+            +2LB6iqAN3W9Q86Sg0rC82LN5nJsb2EYdydsxovvorCdcswUTW4lH/gC6ZccNfK8
+            KxzrvPSXZB1/JID0KC7YNOXvCq0hWpQHhduJmjBLOdpHu+5hNUabctnnuBDgPpc2
+            13TPo7g9pR91OvnrftwjlOdyFTeXmoQZzMhT4Cx4zSCWKM4mjkPVkLdc7pPSwQHI
+            SZvIn82f7HtjLYoj9M5cDryonrz+p1bGHN4m+0VKOLimuScSMusmlIBV0vV+/dFj
+            OPdASRK9B4gIwL0WFaNUQSp04dMLbe3oibbl6vpJ04OzyHcazWSqpeC3x5MtN4xz
+            Ra3Q3T/0ecZ5cFUPqEKy+0VeXjxjAWbk1AiK5UogFmANUStzhJpPcvU/9wmEXkS3
+            sbJQ8iAJdGgTEV/aBQ93+MFdfBVz2LGXiYPXLL9Ox0CmkwkFQoogRDT4QVuZ9C2L
+            U2NZNk3QlR+QWJua03cB94yncP85QcrxGsFps4gB9eJwuh6UOWsaZX3JHycMuiol
+            d4SRDvR3QsImF88YI3Z2Gp2EXFI9T8BxeyzQE6UDwuQW9ywkBnTsrhB+S1aa8pBW
+            GnFiqkYuaYawn7tc9lEv8jcCAwEAAQ==
+            -----END PUBLIC KEY-----
+        EOT -> null
+      - rsa_bits                      = 4096 -> null
+    }
+
+Plan: 20 to add, 0 to change, 9 to destroy.
+
+Changes to Outputs:
+  + asg_name                 = "bazarbd-module9-backend-asg"
+  - builder_instance_id      = "i-0c3b91a0428485977" -> null
+  - builder_public_ip        = "3.27.193.93" -> null
+  - builder_ssh_command      = "ssh -i keys/bazarbd-builder.pem ec2-user@3.27.193.93" -> null
+  + golden_ami_id_in_use     = "ami-0f275cb2ec7e0f8fe"
+  + pipeline_name            = "bazarbd-module9-pipeline"
+local_file.builder_key[0]: Destroying... [id=f3b39870485efcd937bdc6c61c141641d44e21b5]
+local_file.builder_key[0]: Destruction complete after 0s
+random_id.pipeline_bucket[0]: Creating...
+random_id.pipeline_bucket[0]: Creation complete after 0s [id=_a9g_w]
+aws_vpc_security_group_ingress_rule.db_from_builder[0]: Destroying... [id=sgr-0ed5b8d8b05a1e4ff]
+aws_vpc_security_group_egress_rule.builder_all[0]: Destroying... [id=sgr-008c2e09ccc5a677f]
+aws_vpc_security_group_ingress_rule.builder_ssh[0]: Destroying... [id=sgr-07b5ec7ab8f8cd921]
+aws_vpc_security_group_ingress_rule.builder_app[0]: Destroying... [id=sgr-005ef137d0ae17e07]
+aws_codedeploy_app.backend[0]: Creating...
+aws_instance.builder[0]: Destroying... [id=i-0c3b91a0428485977]
+aws_iam_role.codebuild[0]: Creating...
+aws_iam_role.codedeploy[0]: Creating...
+aws_iam_role.pipeline[0]: Creating...
+aws_s3_bucket.pipeline_artifacts[0]: Creating...
+aws_vpc_security_group_ingress_rule.db_from_builder[0]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.builder_ssh[0]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.builder_app[0]: Destruction complete after 1s
+aws_vpc_security_group_egress_rule.builder_all[0]: Destruction complete after 1s
+aws_launch_template.backend[0]: Creating...
+aws_codedeploy_app.backend[0]: Creation complete after 2s [id=959d795a-4500-40cb-8cdc-3dbf309b5d6b:bazarbd-module9-backend]
+aws_iam_role.codebuild[0]: Creation complete after 2s [id=bazarbd-module9-codebuild-role]
+aws_iam_role.pipeline[0]: Creation complete after 2s [id=bazarbd-module9-codepipeline-role]
+aws_iam_role.codedeploy[0]: Creation complete after 2s [id=bazarbd-module9-codedeploy-role]
+aws_codebuild_project.backend[0]: Creating...
+aws_iam_role_policy_attachment.codedeploy_ec2[0]: Creating...
+aws_s3_bucket.pipeline_artifacts[0]: Creation complete after 5s [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+data.aws_iam_policy_document.codedeploy_extra[0]: Reading...
+data.aws_iam_policy_document.codebuild[0]: Reading...
+data.aws_iam_policy_document.pipeline[0]: Reading...
+aws_s3_bucket_public_access_block.pipeline_artifacts[0]: Creating...
+aws_s3_bucket_versioning.pipeline_artifacts[0]: Creating...
+aws_s3_bucket_server_side_encryption_configuration.pipeline_artifacts[0]: Creating...
+data.aws_iam_policy_document.codedeploy_extra[0]: Read complete after 0s [id=281546]
+data.aws_iam_policy_document.codebuild[0]: Read complete after 0s [id=1336038695]
+data.aws_iam_policy_document.pipeline[0]: Read complete after 0s [id=3461069785]
+aws_iam_role_policy.codedeploy_extra[0]: Creating...
+aws_iam_role_policy.codebuild[0]: Creating...
+aws_iam_role_policy.pipeline[0]: Creating...
+aws_s3_bucket_public_access_block.pipeline_artifacts[0]: Creation complete after 1s [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+aws_iam_role_policy.codedeploy_extra[0]: Creation complete after 1s [id=bazarbd-module9-codedeploy-role:bazarbd-module9-codedeploy-inline]
+aws_iam_role_policy.pipeline[0]: Creation complete after 1s [id=bazarbd-module9-codepipeline-role:bazarbd-module9-codepipeline-inline]
+aws_iam_role_policy.codebuild[0]: Creation complete after 1s [id=bazarbd-module9-codebuild-role:bazarbd-module9-codebuild-inline]
+aws_s3_bucket_server_side_encryption_configuration.pipeline_artifacts[0]: Creation complete after 2s [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+aws_launch_template.backend[0]: Creation complete after 6s [id=lt-00e76292769663674]
+aws_autoscaling_group.backend[0]: Creating...
+aws_s3_bucket_versioning.pipeline_artifacts[0]: Creation complete after 3s [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+aws_instance.builder[0]: Still destroying... [id=i-0c3b91a0428485977, 00m10s elapsed]
+aws_codebuild_project.backend[0]: Still creating... [00m10s elapsed]
+aws_codebuild_project.backend[0]: Creation complete after 11s [id=arn:aws:codebuild:ap-southeast-2:210041263845:project/bazarbd-module9-build]
+aws_instance.builder[0]: Still destroying... [id=i-0c3b91a0428485977, 00m20s elapsed]
+aws_instance.builder[0]: Still destroying... [id=i-0c3b91a0428485977, 00m30s elapsed]
+aws_instance.builder[0]: Still destroying... [id=i-0c3b91a0428485977, 00m40s elapsed]
+aws_instance.builder[0]: Still destroying... [id=i-0c3b91a0428485977, 00m50s elapsed]
+aws_instance.builder[0]: Still destroying... [id=i-0c3b91a0428485977, 01m00s elapsed]
+aws_instance.builder[0]: Still destroying... [id=i-0c3b91a0428485977, 01m10s elapsed]
+aws_instance.builder[0]: Still destroying... [id=i-0c3b91a0428485977, 01m20s elapsed]
+aws_instance.builder[0]: Still destroying... [id=i-0c3b91a0428485977, 01m30s elapsed]
+aws_instance.builder[0]: Still destroying... [id=i-0c3b91a0428485977, 01m40s elapsed]
+aws_instance.builder[0]: Destruction complete after 1m43s
+aws_key_pair.builder[0]: Destroying... [id=bazarbd-module9-builder-key]
+aws_security_group.builder[0]: Destroying... [id=sg-0a4be9cd0c21bef99]
+aws_key_pair.builder[0]: Destruction complete after 0s
+tls_private_key.builder[0]: Destroying... [id=16c94c8a698ada6df7273c5c96317576d1419e6e]
+tls_private_key.builder[0]: Destruction complete after 0s
+aws_security_group.builder[0]: Destruction complete after 1s
+
+Error: creating Auto Scaling Group (bazarbd-module9-backend-asg): operation error Auto Scaling: CreateAutoScalingGroup, https response error StatusCode: 400, RequestID: 88831d91-b71b-4a32-8b53-149b9dfc26d4, api error ValidationError: You must use a valid fully-formed launch template. Volume of size 20GB is smaller than snapshot 'snap-04eac3eb46100b0b0', expect size >= 30GB
+
+  with aws_autoscaling_group.backend[0],
+  on asg.tf line 65, in resource "aws_autoscaling_group" "backend":
+  65: resource "aws_autoscaling_group" "backend" {
+
+
+Error: attaching IAM Policy (arn:aws:iam::aws:policy/AWSCodeDeployRoleForEC2WithOnPremises) to IAM Role (bazarbd-module9-codedeploy-role): operation error IAM: AttachRolePolicy, https response error StatusCode: 404, RequestID: d329b134-d5b1-4453-8e18-1e4a494dbe22, NoSuchEntity: Policy arn:aws:iam::aws:policy/AWSCodeDeployRoleForEC2WithOnPremises does not exist or is not attachable.
+
+  with aws_iam_role_policy_attachment.codedeploy_ec2[0],
+  on cicd.tf line 205, in resource "aws_iam_role_policy_attachment" "codedeploy_ec2":
+ 205: resource "aws_iam_role_policy_attachment" "codedeploy_ec2" {
+
+random_id.pipeline_bucket[0]: Refreshing state... [id=_a9g_w]
+module.rds.random_password.db: Refreshing state... [id=none]
+data.aws_iam_policy_document.codebuild_assume: Reading...
+data.aws_region.current: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_iam_policy_document.pipeline_assume: Reading...
+data.aws_iam_policy_document.instance_assume: Reading...
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-09f1cdd942ba14f3f]
+aws_codestarconnections_connection.github: Refreshing state... [id=arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327]
+module.vpc.aws_eip.nat["ap-southeast-2b"]: Refreshing state... [id=eipalloc-04c92c74914f62666]
+aws_codedeploy_app.backend[0]: Refreshing state... [id=959d795a-4500-40cb-8cdc-3dbf309b5d6b:bazarbd-module9-backend]
+aws_s3_bucket.pipeline_artifacts[0]: Refreshing state... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+data.aws_iam_policy_document.codebuild_assume: Read complete after 0s [id=1229436035]
+data.aws_iam_policy_document.instance_assume: Read complete after 0s [id=2851119427]
+data.aws_iam_policy_document.pipeline_assume: Read complete after 0s [id=2245101310]
+data.aws_region.current: Read complete after 0s [id=ap-southeast-2]
+data.aws_ssm_parameter.al2023: Reading...
+data.aws_iam_policy_document.codedeploy_assume: Reading...
+module.vpc.aws_eip.nat["ap-southeast-2a"]: Refreshing state... [id=eipalloc-02c6e97ab2d2ef05d]
+module.rds.aws_ssm_parameter.db_password: Refreshing state... [id=/bazarbd-module9/db/password]
+data.aws_iam_policy_document.codedeploy_assume: Read complete after 0s [id=4250039221]
+aws_iam_role.instance: Refreshing state... [id=bazarbd-module9-ec2-role]
+data.aws_caller_identity.current: Read complete after 0s [id=210041263845]
+aws_iam_role.codebuild[0]: Refreshing state... [id=bazarbd-module9-codebuild-role]
+aws_iam_role.pipeline[0]: Refreshing state... [id=bazarbd-module9-codepipeline-role]
+data.aws_ssm_parameter.al2023: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-x86_64]
+aws_iam_role.codedeploy[0]: Refreshing state... [id=bazarbd-module9-codedeploy-role]
+data.aws_iam_policy_document.instance: Reading...
+data.aws_iam_policy_document.instance: Read complete after 0s [id=709087874]
+aws_iam_role_policy_attachment.ssm_core: Refreshing state... [id=bazarbd-module9-ec2-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_role_policy.instance: Refreshing state... [id=bazarbd-module9-ec2-role:bazarbd-module9-ec2-inline]
+aws_iam_instance_profile.instance: Refreshing state... [id=bazarbd-module9-ec2-profile]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-07e50f7f024811aab]
+module.vpc.aws_route_table.db: Refreshing state... [id=rtb-08c02baa52df4880d]
+module.vpc.aws_subnet.app["ap-southeast-2b"]: Refreshing state... [id=subnet-0e1df42e0fd23af50]
+module.vpc.aws_subnet.app["ap-southeast-2a"]: Refreshing state... [id=subnet-07e27561e61e0ac57]
+module.vpc.aws_subnet.public["ap-southeast-2a"]: Refreshing state... [id=subnet-054ab4388d93c9607]
+module.vpc.aws_subnet.public["ap-southeast-2b"]: Refreshing state... [id=subnet-07406b839f165a209]
+module.vpc.aws_subnet.db["ap-southeast-2a"]: Refreshing state... [id=subnet-03b4ea28aaedbb836]
+module.vpc.aws_subnet.db["ap-southeast-2b"]: Refreshing state... [id=subnet-01613ab369191d894]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-05d58d7e041a0200c]
+aws_codebuild_project.backend[0]: Refreshing state... [id=arn:aws:codebuild:ap-southeast-2:210041263845:project/bazarbd-module9-build]
+module.security.aws_security_group.bastion: Refreshing state... [id=sg-03a876b548c14fab7]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-03135f4ea6b1e5c97]
+module.security.aws_security_group.db: Refreshing state... [id=sg-032129dd722d6624f]
+module.security.aws_security_group.app: Refreshing state... [id=sg-0948afd255c73b965]
+module.alb.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b]
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Refreshing state... [id=nat-07f4ee52efbb78f44]
+module.vpc.aws_nat_gateway.this["ap-southeast-2b"]: Refreshing state... [id=nat-04ea7ae513c2ffb07]
+module.vpc.aws_route_table_association.public["ap-southeast-2b"]: Refreshing state... [id=rtbassoc-0e1d2b403261bbb17]
+module.vpc.aws_route_table_association.public["ap-southeast-2a"]: Refreshing state... [id=rtbassoc-058435a691445daf4]
+module.vpc.aws_route_table_association.db["ap-southeast-2b"]: Refreshing state... [id=rtbassoc-01ea8e14e07777f48]
+module.vpc.aws_route_table_association.db["ap-southeast-2a"]: Refreshing state... [id=rtbassoc-01d7975bd3ce8c3eb]
+module.security.aws_vpc_security_group_egress_rule.bastion_http: Refreshing state... [id=sgr-0ed82118345cc8f9b]
+module.security.aws_vpc_security_group_egress_rule.bastion_dns_tcp: Refreshing state... [id=sgr-0d38c99943bca7635]
+module.security.aws_vpc_security_group_ingress_rule.bastion_ssh: Refreshing state... [id=sgr-0668e1a7784672034]
+module.security.aws_vpc_security_group_egress_rule.bastion_https: Refreshing state... [id=sgr-0c8ccde34660b1423]
+module.security.aws_vpc_security_group_egress_rule.bastion_dns_udp: Refreshing state... [id=sgr-04698240a7b9b73b8]
+module.security.aws_vpc_security_group_egress_rule.db_no_egress: Refreshing state... [id=sgr-0ea63b5cd5931ed6a]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-0a2e76877e3b78723]
+module.security.aws_vpc_security_group_ingress_rule.alb_https: Refreshing state... [id=sgr-0aceaebe9c3a030eb]
+module.vpc.aws_route_table.app["ap-southeast-2b"]: Refreshing state... [id=rtb-0548abfe14ec52784]
+module.security.aws_vpc_security_group_egress_rule.app_http: Refreshing state... [id=sgr-009e88cc0c489ebdc]
+module.vpc.aws_route_table.app["ap-southeast-2a"]: Refreshing state... [id=rtb-028b268c2479473e2]
+module.security.aws_vpc_security_group_ingress_rule.app_ssh_from_bastion: Refreshing state... [id=sgr-0e2eff97aa5b0f420]
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-0304b1693f8fbe8a8]
+module.security.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-04c394bbd5de6c0ed]
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-0545601e239048031]
+module.security.aws_vpc_security_group_egress_rule.bastion_ssh_to_app: Refreshing state... [id=sgr-07f0d0243dcfca28a]
+module.security.aws_vpc_security_group_egress_rule.app_dns_udp: Refreshing state... [id=sgr-04bbc7c27b64ad5bc]
+module.security.aws_vpc_security_group_egress_rule.app_dns_tcp: Refreshing state... [id=sgr-0d833a6f266544cdb]
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-095ecd90128b51a6c]
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-0f4be2bf19864f800]
+module.vpc.aws_route_table_association.app["ap-southeast-2a"]: Refreshing state... [id=rtbassoc-086dd3d7f08a0979f]
+module.vpc.aws_route_table_association.app["ap-southeast-2b"]: Refreshing state... [id=rtbassoc-060b6222da60ec051]
+module.rds.aws_db_subnet_group.this: Refreshing state... [id=bazarbd-module9-db-subnets]
+module.alb.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:loadbalancer/app/bazarbd-module9/a314797b28f28f4e]
+aws_s3_bucket_public_access_block.pipeline_artifacts[0]: Refreshing state... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+aws_s3_bucket_server_side_encryption_configuration.pipeline_artifacts[0]: Refreshing state... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+data.aws_iam_policy_document.codebuild[0]: Reading...
+aws_s3_bucket_versioning.pipeline_artifacts[0]: Refreshing state... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+data.aws_iam_policy_document.codedeploy_extra[0]: Reading...
+data.aws_iam_policy_document.pipeline[0]: Reading...
+data.aws_iam_policy_document.codebuild[0]: Read complete after 0s [id=1336038695]
+data.aws_iam_policy_document.codedeploy_extra[0]: Read complete after 0s [id=281546]
+data.aws_iam_policy_document.pipeline[0]: Read complete after 0s [id=3461069785]
+aws_iam_role_policy.codedeploy_extra[0]: Refreshing state... [id=bazarbd-module9-codedeploy-role:bazarbd-module9-codedeploy-inline]
+aws_iam_role_policy.codebuild[0]: Refreshing state... [id=bazarbd-module9-codebuild-role:bazarbd-module9-codebuild-inline]
+aws_iam_role_policy.pipeline[0]: Refreshing state... [id=bazarbd-module9-codepipeline-role:bazarbd-module9-codepipeline-inline]
+module.alb.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:listener/app/bazarbd-module9/a314797b28f28f4e/84dad663b8c7ece7]
+module.rds.aws_db_instance.this: Refreshing state... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU]
+aws_launch_template.backend[0]: Refreshing state... [id=lt-00e76292769663674]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_autoscaling_attachment.backend[0] will be created
+  + resource "aws_autoscaling_attachment" "backend" {
+      + autoscaling_group_name = (known after apply)
+      + id                     = (known after apply)
+      + lb_target_group_arn    = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b"
+      + region                 = "ap-southeast-2"
+    }
+
+  # aws_autoscaling_group.backend[0] will be created
+  + resource "aws_autoscaling_group" "backend" {
+      + arn                              = (known after apply)
+      + availability_zones               = (known after apply)
+      + default_cooldown                 = 60
+      + desired_capacity                 = 2
+      + force_delete                     = false
+      + force_delete_warm_pool           = false
+      + health_check_grace_period        = 300
+      + health_check_type                = "ELB"
+      + id                               = (known after apply)
+      + ignore_failed_scaling_activities = false
+      + load_balancers                   = (known after apply)
+      + max_size                         = 4
+      + metrics_granularity              = "1Minute"
+      + min_size                         = 2
+      + name                             = "bazarbd-module9-backend-asg"
+      + name_prefix                      = (known after apply)
+      + predicted_capacity               = (known after apply)
+      + protect_from_scale_in            = false
+      + region                           = "ap-southeast-2"
+      + service_linked_role_arn          = (known after apply)
+      + target_group_arns                = (known after apply)
+      + termination_policies             = [
+          + "OldestLaunchTemplate",
+          + "Default",
+        ]
+      + vpc_zone_identifier              = [
+          + "subnet-07e27561e61e0ac57",
+          + "subnet-0e1df42e0fd23af50",
+        ]
+      + wait_for_capacity_timeout        = "10m"
+      + warm_pool_size                   = (known after apply)
+
+      + availability_zone_distribution (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + instance_lifecycle_policy (known after apply)
+
+      + launch_template {
+          + id      = "lt-00e76292769663674"
+          + name    = (known after apply)
+          + version = (known after apply)
+        }
+
+      + mixed_instances_policy (known after apply)
+
+      + tag {
+          + key                 = "Assignment"
+          + propagate_at_launch = true
+          + value               = "Ostad-Module-9"
+        }
+      + tag {
+          + key                 = "Environment"
+          + propagate_at_launch = true
+          + value               = "module9"
+        }
+      + tag {
+          + key                 = "ManagedBy"
+          + propagate_at_launch = true
+          + value               = "Terraform"
+        }
+      + tag {
+          + key                 = "Name"
+          + propagate_at_launch = true
+          + value               = "bazarbd-module9-backend"
+        }
+      + tag {
+          + key                 = "Owner"
+          + propagate_at_launch = true
+          + value               = "arifuzzaman-hredoy"
+        }
+      + tag {
+          + key                 = "Project"
+          + propagate_at_launch = true
+          + value               = "bazarbd"
+        }
+      + tag {
+          + key                 = "Repository"
+          + propagate_at_launch = true
+          + value               = "DevOps-Module-9-Assignment"
+        }
+      + tag {
+          + key                 = "Tier"
+          + propagate_at_launch = true
+          + value               = "app"
+        }
+
+      + traffic_source (known after apply)
+    }
+
+  # aws_autoscaling_policy.cpu_target_tracking[0] will be created
+  + resource "aws_autoscaling_policy" "cpu_target_tracking" {
+      + arn                       = (known after apply)
+      + autoscaling_group_name    = "bazarbd-module9-backend-asg"
+      + enabled                   = true
+      + estimated_instance_warmup = 120
+      + id                        = (known after apply)
+      + metric_aggregation_type   = (known after apply)
+      + name                      = "bazarbd-module9-cpu-target-tracking"
+      + policy_type               = "TargetTrackingScaling"
+      + region                    = "ap-southeast-2"
+
+      + target_tracking_configuration {
+          + disable_scale_in = false
+          + target_value     = 50
+
+          + predefined_metric_specification {
+              + predefined_metric_type = "ASGAverageCPUUtilization"
+            }
+        }
+    }
+
+  # aws_codedeploy_deployment_group.backend[0] will be created
+  + resource "aws_codedeploy_deployment_group" "backend" {
+      + app_name                    = "bazarbd-module9-backend"
+      + arn                         = (known after apply)
+      + autoscaling_groups          = [
+          + "bazarbd-module9-backend-asg",
+        ]
+      + compute_platform            = (known after apply)
+      + deployment_config_name      = "CodeDeployDefault.OneAtATime"
+      + deployment_group_id         = (known after apply)
+      + deployment_group_name       = "bazarbd-module9-backend-asg-dg"
+      + id                          = (known after apply)
+      + outdated_instances_strategy = "UPDATE"
+      + region                      = "ap-southeast-2"
+      + service_role_arn            = "arn:aws:iam::210041263845:role/bazarbd-module9-codedeploy-role"
+      + tags_all                    = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + termination_hook_enabled    = false
+
+      + auto_rollback_configuration {
+          + enabled = true
+          + events  = [
+              + "DEPLOYMENT_FAILURE",
+            ]
+        }
+
+      + blue_green_deployment_config (known after apply)
+
+      + deployment_style {
+          + deployment_option = "WITHOUT_TRAFFIC_CONTROL"
+          + deployment_type   = "IN_PLACE"
+        }
+    }
+
+  # aws_codepipeline.bazarbd[0] will be created
+  + resource "aws_codepipeline" "bazarbd" {
+      + arn            = (known after apply)
+      + execution_mode = "SUPERSEDED"
+      + id             = (known after apply)
+      + name           = "bazarbd-module9-pipeline"
+      + pipeline_type  = "V1"
+      + region         = "ap-southeast-2"
+      + role_arn       = "arn:aws:iam::210041263845:role/bazarbd-module9-codepipeline-role"
+      + tags           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all       = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + trigger_all    = (known after apply)
+
+      + artifact_store {
+          + location = "bazarbd-module9-pipeline-artifacts-fdaf60ff"
+          + type     = "S3"
+            # (1 unchanged attribute hidden)
+        }
+
+      + stage {
+          + name = "Source"
+
+          + action {
+              + category         = "Source"
+              + configuration    = {
+                  + "BranchName"           = "main"
+                  + "ConnectionArn"        = "arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327"
+                  + "DetectChanges"        = "true"
+                  + "FullRepositoryId"     = "arifuzzaman-hredoy/DevOps-Module-9-Assignment"
+                  + "OutputArtifactFormat" = "CODE_ZIP"
+                }
+              + name             = "GitHub_Source"
+              + output_artifacts = [
+                  + "SourceOutput",
+                ]
+              + owner            = "AWS"
+              + provider         = "CodeStarSourceConnection"
+              + region           = (known after apply)
+              + run_order        = (known after apply)
+              + version          = "1"
+            }
+        }
+      + stage {
+          + name = "Build"
+
+          + action {
+              + category         = "Build"
+              + configuration    = {
+                  + "ProjectName" = "bazarbd-module9-build"
+                }
+              + input_artifacts  = [
+                  + "SourceOutput",
+                ]
+              + name             = "CodeBuild_Backend"
+              + output_artifacts = [
+                  + "BuildOutput",
+                ]
+              + owner            = "AWS"
+              + provider         = "CodeBuild"
+              + region           = (known after apply)
+              + run_order        = (known after apply)
+              + version          = "1"
+            }
+        }
+      + stage {
+          + name = "Deploy"
+
+          + action {
+              + category        = "Deploy"
+              + configuration   = {
+                  + "ApplicationName"     = "bazarbd-module9-backend"
+                  + "DeploymentGroupName" = "bazarbd-module9-backend-asg-dg"
+                }
+              + input_artifacts = [
+                  + "BuildOutput",
+                ]
+              + name            = "CodeDeploy_ASG"
+              + owner           = "AWS"
+              + provider        = "CodeDeploy"
+              + region          = (known after apply)
+              + run_order       = (known after apply)
+              + version         = "1"
+            }
+        }
+    }
+
+  # aws_iam_role_policy_attachment.codedeploy_ec2[0] will be created
+  + resource "aws_iam_role_policy_attachment" "codedeploy_ec2" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole"
+      + role       = "bazarbd-module9-codedeploy-role"
+    }
+
+  # aws_launch_template.backend[0] will be updated in-place
+  ~ resource "aws_launch_template" "backend" {
+        id                                   = "lt-00e76292769663674"
+      ~ latest_version                       = 1 -> (known after apply)
+        name                                 = "bazarbd-module9-backend-ace38cb45db59d36e070eeaad2"
+        tags                                 = {
+            "Assignment"  = "Ostad-Module-9"
+            "Environment" = "module9"
+            "ManagedBy"   = "Terraform"
+            "Owner"       = "arifuzzaman-hredoy"
+            "Project"     = "bazarbd"
+            "Repository"  = "DevOps-Module-9-Assignment"
+        }
+        # (18 unchanged attributes hidden)
+
+      ~ block_device_mappings {
+            # (3 unchanged attributes hidden)
+
+          ~ ebs {
+              ~ volume_size                = 20 -> 30
+                # (8 unchanged attributes hidden)
+            }
+        }
+
+        # (4 unchanged blocks hidden)
+    }
+
+Plan: 6 to add, 1 to change, 0 to destroy.
+aws_iam_role_policy_attachment.codedeploy_ec2[0]: Creating...
+aws_launch_template.backend[0]: Modifying... [id=lt-00e76292769663674]
+aws_iam_role_policy_attachment.codedeploy_ec2[0]: Creation complete after 1s [id=bazarbd-module9-codedeploy-role/arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole]
+aws_launch_template.backend[0]: Modifications complete after 7s [id=lt-00e76292769663674]
+aws_autoscaling_group.backend[0]: Creating...
+aws_autoscaling_group.backend[0]: Still creating... [00m10s elapsed]
+aws_autoscaling_group.backend[0]: Creation complete after 18s [id=bazarbd-module9-backend-asg]
+aws_autoscaling_attachment.backend[0]: Creating...
+aws_autoscaling_policy.cpu_target_tracking[0]: Creating...
+aws_autoscaling_attachment.backend[0]: Creation complete after 1s [id=bazarbd-module9-backend-asg-20261212065323549700000001]
+aws_codedeploy_deployment_group.backend[0]: Creating...
+aws_autoscaling_policy.cpu_target_tracking[0]: Creation complete after 1s [id=bazarbd-module9-cpu-target-tracking]
+aws_codedeploy_deployment_group.backend[0]: Creation complete after 3s [id=d4452647-1705-4e94-9eef-5ee435a5a700]
+aws_codepipeline.bazarbd[0]: Creating...
+aws_codepipeline.bazarbd[0]: Creation complete after 2s [id=bazarbd-module9-pipeline]
+
+Apply complete! Resources: 6 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns_name = "bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com"
+alb_url = "http://bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com"
+api_version_url = "http://bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com/api/version"
+asg_name = "bazarbd-module9-backend-asg"
+db_address = "bazarbd-module9-postgres.c7qquswkihzb.ap-southeast-2.rds.amazonaws.com"
+db_secret_parameter_name = "/bazarbd-module9/db/password"
+github_connection_arn = "arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327"
+github_connection_status = "see aws codestar-connections list-connections (PENDING until authorised in console)"
+golden_ami_id_in_use = "ami-0f275cb2ec7e0f8fe"
+health_url = "http://bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com/health"
+pipeline_name = "bazarbd-module9-pipeline"
+target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b"
+vpc_id = "vpc-09f1cdd942ba14f3f"

@@ -1,0 +1,25 @@
+{
+    "deploymentId": "d-RJYZBCVAM"
+}
+15:00:06 deployment=d-RJYZBCVAM status=InProgress
+15:00:33 deployment=d-RJYZBCVAM status=InProgress
+15:00:59 deployment=d-RJYZBCVAM status=InProgress
+15:01:26 deployment=d-RJYZBCVAM status=InProgress
+15:01:52 deployment=d-RJYZBCVAM status=InProgress
+15:02:19 deployment=d-RJYZBCVAM status=InProgress
+15:02:46 deployment=d-RJYZBCVAM status=Failed
+{
+    "Status": "Failed",
+    "Overview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 0,
+        "Failed": 1,
+        "Skipped": 1,
+        "Ready": 0
+    },
+    "Error": {
+        "code": "HEALTH_CONSTRAINTS",
+        "message": "The overall deployment failed because too many individual instances failed deployment, too few healthy instances are available for deployment, or some instances in your deployment group are experiencing problems."
+    }
+}

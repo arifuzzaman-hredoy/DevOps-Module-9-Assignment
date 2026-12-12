@@ -1,0 +1,51 @@
+Task 3 - Launch Template + ASG evidence ALB=http://bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com
+{
+    "ASG": "bazarbd-module9-backend-asg",
+    "Min": 2,
+    "Desired": 2,
+    "Max": 4,
+    "HealthType": "ELB",
+    "Grace": 300,
+    "AZs": [
+        "ap-southeast-2b",
+        "ap-southeast-2a"
+    ],
+    "Instances": [
+        {
+            "Id": "i-07cb9bfd7d12cab85",
+            "AZ": "ap-southeast-2a",
+            "Health": "Healthy"
+        },
+        {
+            "Id": "i-0917a61e4d3a19a5e",
+            "AZ": "ap-southeast-2b",
+            "Health": "Healthy"
+        }
+    ]
+}
+[
+    {
+        "Name": "bazarbd-module9-cpu-target-tracking",
+        "Type": "TargetTrackingScaling",
+        "Target": 50.0,
+        "Metric": "ASGAverageCPUUtilization"
+    }
+]
+[
+    {
+        "Id": "i-07cb9bfd7d12cab85",
+        "Port": 3000,
+        "State": "healthy"
+    },
+    {
+        "Id": "i-0917a61e4d3a19a5e",
+        "Port": 3000,
+        "State": "healthy"
+    }
+]
+{"az":"ap-southeast-2a","instance_id":"i-07cb9bfd7d12cab85","service":"bazarbd-backend","status":"ok","version":"v1"}
+{"az":"ap-southeast-2b","instance_id":"i-0917a61e4d3a19a5e","service":"bazarbd-backend","status":"ok","version":"v1"}
+{"az":"ap-southeast-2a","instance_id":"i-07cb9bfd7d12cab85","service":"bazarbd-backend","status":"ok","version":"v1"}
+{"az":"ap-southeast-2b","instance_id":"i-0917a61e4d3a19a5e","service":"bazarbd-backend","status":"ok","version":"v1"}
+{"az":"ap-southeast-2a","instance_id":"i-07cb9bfd7d12cab85","service":"bazarbd-backend","status":"ok","version":"v1"}
+{"az":"ap-southeast-2b","instance_id":"i-0917a61e4d3a19a5e","service":"bazarbd-backend","status":"ok","version":"v1"}

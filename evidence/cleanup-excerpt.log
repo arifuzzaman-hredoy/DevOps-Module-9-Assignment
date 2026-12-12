@@ -1,0 +1,28 @@
+Cleanup - terraform destroy (76 resources destroyed)
+Destroy complete! Resources: 76 destroyed.
+    "ImageId": "ami-0f275cb2ec7e0f8fe"
+    "Id": "ami-0f275cb2ec7e0f8fe",
+    "Snapshot": "snap-04eac3eb46100b0b0"
+Golden AMI ami-0f275cb2ec7e0f8fe deregistered; snapshot snap-04eac3eb46100b0b0 deleted
+---VERIFY---
+[]
+[]
+
+aws: [ERROR]: An error occurred (LoadBalancerNotFound) when calling the DescribeLoadBalancers operation: Load balancers '[bazarbd-module9]' not found
+
+aws: [ERROR]: An error occurred (DBInstanceNotFound) when calling the DescribeDBInstances operation: DBInstance bazarbd-module9-postgres not found.
+
+aws: [ERROR]: An error occurred (PipelineNotFoundException) when calling the GetPipeline operation: Account '210041263845' does not have a pipeline with name 'bazarbd-module9-pipeline'
+[
+    [
+        {
+            "Id": "i-022147a57338e9383",
+            "Name": "taskflow-production-server",
+            "Type": "t3.small"
+        }
+    ],
+    [],
+    [],
+    [],
+    []
+]

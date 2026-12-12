@@ -1,0 +1,3427 @@
+module.rds.random_password.db: Refreshing state... [id=none]
+random_id.pipeline_bucket[0]: Refreshing state... [id=_a9g_w]
+data.aws_ssm_parameter.al2023: Reading...
+data.aws_iam_policy_document.codebuild_assume: Reading...
+data.aws_iam_policy_document.codedeploy_assume: Reading...
+data.aws_iam_policy_document.instance_assume: Reading...
+data.aws_iam_policy_document.pipeline_assume: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_region.current: Reading...
+aws_codestarconnections_connection.github: Refreshing state... [id=arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327]
+module.rds.aws_ssm_parameter.db_password: Refreshing state... [id=/bazarbd-module9/db/password]
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-09f1cdd942ba14f3f]
+data.aws_iam_policy_document.pipeline_assume: Read complete after 0s [id=2245101310]
+data.aws_iam_policy_document.instance_assume: Read complete after 0s [id=2851119427]
+data.aws_iam_policy_document.codebuild_assume: Read complete after 0s [id=1229436035]
+data.aws_iam_policy_document.codedeploy_assume: Read complete after 0s [id=4250039221]
+data.aws_region.current: Read complete after 0s [id=ap-southeast-2]
+aws_codedeploy_app.backend[0]: Refreshing state... [id=959d795a-4500-40cb-8cdc-3dbf309b5d6b:bazarbd-module9-backend]
+module.vpc.aws_eip.nat["ap-southeast-2b"]: Refreshing state... [id=eipalloc-04c92c74914f62666]
+module.vpc.aws_eip.nat["ap-southeast-2a"]: Refreshing state... [id=eipalloc-02c6e97ab2d2ef05d]
+aws_s3_bucket.pipeline_artifacts[0]: Refreshing state... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+aws_iam_role.instance: Refreshing state... [id=bazarbd-module9-ec2-role]
+data.aws_caller_identity.current: Read complete after 1s [id=210041263845]
+aws_iam_role.codebuild[0]: Refreshing state... [id=bazarbd-module9-codebuild-role]
+data.aws_ssm_parameter.al2023: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-x86_64]
+aws_iam_role.pipeline[0]: Refreshing state... [id=bazarbd-module9-codepipeline-role]
+aws_iam_role.codedeploy[0]: Refreshing state... [id=bazarbd-module9-codedeploy-role]
+data.aws_iam_policy_document.instance: Reading...
+data.aws_iam_policy_document.instance: Read complete after 0s [id=868856573]
+aws_iam_role_policy_attachment.ssm_core: Refreshing state... [id=bazarbd-module9-ec2-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_role_policy.instance: Refreshing state... [id=bazarbd-module9-ec2-role:bazarbd-module9-ec2-inline]
+aws_iam_instance_profile.instance: Refreshing state... [id=bazarbd-module9-ec2-profile]
+aws_codebuild_project.backend[0]: Refreshing state... [id=arn:aws:codebuild:ap-southeast-2:210041263845:project/bazarbd-module9-build]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-07e50f7f024811aab]
+module.vpc.aws_route_table.db: Refreshing state... [id=rtb-08c02baa52df4880d]
+module.vpc.aws_subnet.db["ap-southeast-2b"]: Refreshing state... [id=subnet-01613ab369191d894]
+module.vpc.aws_subnet.db["ap-southeast-2a"]: Refreshing state... [id=subnet-03b4ea28aaedbb836]
+module.vpc.aws_subnet.app["ap-southeast-2b"]: Refreshing state... [id=subnet-0e1df42e0fd23af50]
+module.vpc.aws_subnet.app["ap-southeast-2a"]: Refreshing state... [id=subnet-07e27561e61e0ac57]
+module.vpc.aws_subnet.public["ap-southeast-2b"]: Refreshing state... [id=subnet-07406b839f165a209]
+module.vpc.aws_subnet.public["ap-southeast-2a"]: Refreshing state... [id=subnet-054ab4388d93c9607]
+aws_iam_role_policy_attachment.codedeploy_ec2[0]: Refreshing state... [id=bazarbd-module9-codedeploy-role/arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole]
+module.alb.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b]
+module.security.aws_security_group.bastion: Refreshing state... [id=sg-03a876b548c14fab7]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-03135f4ea6b1e5c97]
+module.security.aws_security_group.app: Refreshing state... [id=sg-0948afd255c73b965]
+module.security.aws_security_group.db: Refreshing state... [id=sg-032129dd722d6624f]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-05d58d7e041a0200c]
+module.vpc.aws_route_table_association.db["ap-southeast-2a"]: Refreshing state... [id=rtbassoc-01d7975bd3ce8c3eb]
+module.vpc.aws_route_table_association.db["ap-southeast-2b"]: Refreshing state... [id=rtbassoc-01ea8e14e07777f48]
+module.security.aws_vpc_security_group_egress_rule.bastion_https: Refreshing state... [id=sgr-0c8ccde34660b1423]
+module.security.aws_vpc_security_group_ingress_rule.bastion_ssh: Refreshing state... [id=sgr-0668e1a7784672034]
+module.security.aws_vpc_security_group_egress_rule.bastion_http: Refreshing state... [id=sgr-0ed82118345cc8f9b]
+module.security.aws_vpc_security_group_egress_rule.bastion_dns_tcp: Refreshing state... [id=sgr-0d38c99943bca7635]
+module.security.aws_vpc_security_group_egress_rule.bastion_dns_udp: Refreshing state... [id=sgr-04698240a7b9b73b8]
+data.aws_iam_policy_document.codedeploy_extra[0]: Reading...
+data.aws_iam_policy_document.codebuild[0]: Reading...
+data.aws_iam_policy_document.codedeploy_extra[0]: Read complete after 0s [id=281546]
+aws_s3_bucket_versioning.pipeline_artifacts[0]: Refreshing state... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+data.aws_iam_policy_document.codebuild[0]: Read complete after 0s [id=1336038695]
+aws_s3_bucket_server_side_encryption_configuration.pipeline_artifacts[0]: Refreshing state... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+aws_s3_bucket_public_access_block.pipeline_artifacts[0]: Refreshing state... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+data.aws_iam_policy_document.pipeline[0]: Reading...
+data.aws_iam_policy_document.pipeline[0]: Read complete after 0s [id=3461069785]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-0a2e76877e3b78723]
+module.security.aws_vpc_security_group_ingress_rule.alb_https: Refreshing state... [id=sgr-0aceaebe9c3a030eb]
+module.vpc.aws_nat_gateway.this["ap-southeast-2b"]: Refreshing state... [id=nat-04ea7ae513c2ffb07]
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Refreshing state... [id=nat-07f4ee52efbb78f44]
+module.security.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-04c394bbd5de6c0ed]
+module.security.aws_vpc_security_group_egress_rule.app_dns_tcp: Refreshing state... [id=sgr-0d833a6f266544cdb]
+module.security.aws_vpc_security_group_egress_rule.app_dns_udp: Refreshing state... [id=sgr-04bbc7c27b64ad5bc]
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-0545601e239048031]
+module.security.aws_vpc_security_group_egress_rule.app_http: Refreshing state... [id=sgr-009e88cc0c489ebdc]
+module.security.aws_vpc_security_group_ingress_rule.app_ssh_from_bastion: Refreshing state... [id=sgr-0e2eff97aa5b0f420]
+module.security.aws_vpc_security_group_egress_rule.bastion_ssh_to_app: Refreshing state... [id=sgr-07f0d0243dcfca28a]
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-0f4be2bf19864f800]
+module.rds.aws_db_subnet_group.this: Refreshing state... [id=bazarbd-module9-db-subnets]
+module.vpc.aws_route_table_association.public["ap-southeast-2b"]: Refreshing state... [id=rtbassoc-0e1d2b403261bbb17]
+module.vpc.aws_route_table_association.public["ap-southeast-2a"]: Refreshing state... [id=rtbassoc-058435a691445daf4]
+module.security.aws_vpc_security_group_egress_rule.db_no_egress: Refreshing state... [id=sgr-0ea63b5cd5931ed6a]
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-095ecd90128b51a6c]
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-0304b1693f8fbe8a8]
+aws_iam_role_policy.codedeploy_extra[0]: Refreshing state... [id=bazarbd-module9-codedeploy-role:bazarbd-module9-codedeploy-inline]
+aws_iam_role_policy.codebuild[0]: Refreshing state... [id=bazarbd-module9-codebuild-role:bazarbd-module9-codebuild-inline]
+aws_iam_role_policy.pipeline[0]: Refreshing state... [id=bazarbd-module9-codepipeline-role:bazarbd-module9-codepipeline-inline]
+module.vpc.aws_route_table.app["ap-southeast-2a"]: Refreshing state... [id=rtb-028b268c2479473e2]
+module.vpc.aws_route_table.app["ap-southeast-2b"]: Refreshing state... [id=rtb-0548abfe14ec52784]
+module.alb.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:loadbalancer/app/bazarbd-module9/a314797b28f28f4e]
+module.vpc.aws_route_table_association.app["ap-southeast-2a"]: Refreshing state... [id=rtbassoc-086dd3d7f08a0979f]
+module.vpc.aws_route_table_association.app["ap-southeast-2b"]: Refreshing state... [id=rtbassoc-060b6222da60ec051]
+module.alb.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:listener/app/bazarbd-module9/a314797b28f28f4e/84dad663b8c7ece7]
+module.rds.aws_db_instance.this: Refreshing state... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU]
+aws_launch_template.backend[0]: Refreshing state... [id=lt-00e76292769663674]
+aws_autoscaling_group.backend[0]: Refreshing state... [id=bazarbd-module9-backend-asg]
+aws_autoscaling_attachment.backend[0]: Refreshing state... [id=bazarbd-module9-backend-asg-20261212065323549700000001]
+aws_autoscaling_policy.cpu_target_tracking[0]: Refreshing state... [id=bazarbd-module9-cpu-target-tracking]
+aws_codedeploy_deployment_group.backend[0]: Refreshing state... [id=d4452647-1705-4e94-9eef-5ee435a5a700]
+aws_codepipeline.bazarbd[0]: Refreshing state... [id=bazarbd-module9-pipeline]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_autoscaling_attachment.backend[0] will be destroyed
+  - resource "aws_autoscaling_attachment" "backend" {
+      - autoscaling_group_name = "bazarbd-module9-backend-asg" -> null
+      - id                     = "bazarbd-module9-backend-asg-20261212065323549700000001" -> null
+      - lb_target_group_arn    = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b" -> null
+      - region                 = "ap-southeast-2" -> null
+    }
+
+  # aws_autoscaling_group.backend[0] will be destroyed
+  - resource "aws_autoscaling_group" "backend" {
+      - arn                              = "arn:aws:autoscaling:ap-southeast-2:210041263845:autoScalingGroup:60f45d11-46d6-471a-9679-69e137abc2a8:autoScalingGroupName/bazarbd-module9-backend-asg" -> null
+      - availability_zones               = [
+          - "ap-southeast-2a",
+          - "ap-southeast-2b",
+        ] -> null
+      - capacity_rebalance               = false -> null
+      - default_cooldown                 = 60 -> null
+      - default_instance_warmup          = 0 -> null
+      - desired_capacity                 = 2 -> null
+      - enabled_metrics                  = [] -> null
+      - force_delete                     = false -> null
+      - force_delete_warm_pool           = false -> null
+      - health_check_grace_period        = 300 -> null
+      - health_check_type                = "ELB" -> null
+      - id                               = "bazarbd-module9-backend-asg" -> null
+      - ignore_failed_scaling_activities = false -> null
+      - load_balancers                   = [] -> null
+      - max_instance_lifetime            = 0 -> null
+      - max_size                         = 4 -> null
+      - metrics_granularity              = "1Minute" -> null
+      - min_size                         = 2 -> null
+      - name                             = "bazarbd-module9-backend-asg" -> null
+      - predicted_capacity               = 0 -> null
+      - protect_from_scale_in            = false -> null
+      - region                           = "ap-southeast-2" -> null
+      - service_linked_role_arn          = "arn:aws:iam::210041263845:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling" -> null
+      - suspended_processes              = [] -> null
+      - target_group_arns                = [
+          - "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b",
+        ] -> null
+      - termination_policies             = [
+          - "OldestLaunchTemplate",
+          - "Default",
+        ] -> null
+      - vpc_zone_identifier              = [
+          - "subnet-07e27561e61e0ac57",
+          - "subnet-0e1df42e0fd23af50",
+        ] -> null
+      - wait_for_capacity_timeout        = "10m" -> null
+      - warm_pool_size                   = 0 -> null
+        # (5 unchanged attributes hidden)
+
+      - availability_zone_distribution {
+          - capacity_distribution_strategy = "balanced-best-effort" -> null
+        }
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "default" -> null
+        }
+
+      - instance_lifecycle_policy {
+          - retention_triggers {
+              - terminate_hook_abandon = "terminate" -> null
+            }
+        }
+
+      - launch_template {
+          - id      = "lt-00e76292769663674" -> null
+          - name    = "bazarbd-module9-backend-ace38cb45db59d36e070eeaad2" -> null
+          - version = "3" -> null
+        }
+
+      - tag {
+          - key                 = "Assignment" -> null
+          - propagate_at_launch = true -> null
+          - value               = "Ostad-Module-9" -> null
+        }
+      - tag {
+          - key                 = "Environment" -> null
+          - propagate_at_launch = true -> null
+          - value               = "module9" -> null
+        }
+      - tag {
+          - key                 = "ManagedBy" -> null
+          - propagate_at_launch = true -> null
+          - value               = "Terraform" -> null
+        }
+      - tag {
+          - key                 = "Name" -> null
+          - propagate_at_launch = true -> null
+          - value               = "bazarbd-module9-backend" -> null
+        }
+      - tag {
+          - key                 = "Owner" -> null
+          - propagate_at_launch = true -> null
+          - value               = "arifuzzaman-hredoy" -> null
+        }
+      - tag {
+          - key                 = "Project" -> null
+          - propagate_at_launch = true -> null
+          - value               = "bazarbd" -> null
+        }
+      - tag {
+          - key                 = "Repository" -> null
+          - propagate_at_launch = true -> null
+          - value               = "DevOps-Module-9-Assignment" -> null
+        }
+      - tag {
+          - key                 = "Tier" -> null
+          - propagate_at_launch = true -> null
+          - value               = "app" -> null
+        }
+
+      - traffic_source {
+          - identifier = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b" -> null
+          - type       = "elbv2" -> null
+        }
+    }
+
+  # aws_autoscaling_policy.cpu_target_tracking[0] will be destroyed
+  - resource "aws_autoscaling_policy" "cpu_target_tracking" {
+      - arn                       = "arn:aws:autoscaling:ap-southeast-2:210041263845:scalingPolicy:d94bd763-9c4c-4b5d-99b3-c6ebf61cea45:autoScalingGroupName/bazarbd-module9-backend-asg:policyName/bazarbd-module9-cpu-target-tracking" -> null
+      - autoscaling_group_name    = "bazarbd-module9-backend-asg" -> null
+      - cooldown                  = 0 -> null
+      - enabled                   = true -> null
+      - estimated_instance_warmup = 120 -> null
+      - id                        = "bazarbd-module9-cpu-target-tracking" -> null
+      - min_adjustment_magnitude  = 0 -> null
+      - name                      = "bazarbd-module9-cpu-target-tracking" -> null
+      - policy_type               = "TargetTrackingScaling" -> null
+      - region                    = "ap-southeast-2" -> null
+      - scaling_adjustment        = 0 -> null
+        # (2 unchanged attributes hidden)
+
+      - target_tracking_configuration {
+          - disable_scale_in = false -> null
+          - target_value     = 50 -> null
+
+          - predefined_metric_specification {
+              - predefined_metric_type = "ASGAverageCPUUtilization" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_codebuild_project.backend[0] will be destroyed
+  - resource "aws_codebuild_project" "backend" {
+      - arn                    = "arn:aws:codebuild:ap-southeast-2:210041263845:project/bazarbd-module9-build" -> null
+      - auto_retry_limit       = 0 -> null
+      - badge_enabled          = false -> null
+      - build_timeout          = 60 -> null
+      - concurrent_build_limit = 0 -> null
+      - description            = "Builds the Module 4/9 Rust backend (cargo build --release) for CodeDeploy" -> null
+      - encryption_key         = "arn:aws:kms:ap-southeast-2:210041263845:alias/aws/s3" -> null
+      - id                     = "arn:aws:codebuild:ap-southeast-2:210041263845:project/bazarbd-module9-build" -> null
+      - name                   = "bazarbd-module9-build" -> null
+      - project_visibility     = "PRIVATE" -> null
+      - queued_timeout         = 480 -> null
+      - region                 = "ap-southeast-2" -> null
+      - service_role           = "arn:aws:iam::210041263845:role/bazarbd-module9-codebuild-role" -> null
+      - tags                   = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+        # (4 unchanged attributes hidden)
+
+      - artifacts {
+          - encryption_disabled    = false -> null
+          - name                   = "bazarbd-module9-build" -> null
+          - override_artifact_name = false -> null
+          - packaging              = "NONE" -> null
+          - type                   = "CODEPIPELINE" -> null
+            # (5 unchanged attributes hidden)
+        }
+
+      - cache {
+          - modes           = [] -> null
+          - type            = "NO_CACHE" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - environment {
+          - compute_type                = "BUILD_GENERAL1_SMALL" -> null
+          - image                       = "rust:1-slim-bookworm" -> null
+          - image_pull_credentials_type = "SERVICE_ROLE" -> null
+          - privileged_mode             = false -> null
+          - type                        = "LINUX_CONTAINER" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - logs_config {
+          - cloudwatch_logs {
+              - group_name  = "bazarbd-module9-build" -> null
+              - status      = "ENABLED" -> null
+              - stream_name = "build" -> null
+            }
+          - s3_logs {
+              - encryption_disabled = false -> null
+              - status              = "DISABLED" -> null
+                # (2 unchanged attributes hidden)
+            }
+        }
+
+      - source {
+          - buildspec           = "buildspec.yml" -> null
+          - git_clone_depth     = 0 -> null
+          - insecure_ssl        = false -> null
+          - report_build_status = false -> null
+          - type                = "CODEPIPELINE" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_codedeploy_app.backend[0] will be destroyed
+  - resource "aws_codedeploy_app" "backend" {
+      - application_id      = "959d795a-4500-40cb-8cdc-3dbf309b5d6b" -> null
+      - arn                 = "arn:aws:codedeploy:ap-southeast-2:210041263845:application:bazarbd-module9-backend" -> null
+      - compute_platform    = "Server" -> null
+      - id                  = "959d795a-4500-40cb-8cdc-3dbf309b5d6b:bazarbd-module9-backend" -> null
+      - linked_to_github    = false -> null
+      - name                = "bazarbd-module9-backend" -> null
+      - region              = "ap-southeast-2" -> null
+      - tags                = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all            = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_codedeploy_deployment_group.backend[0] will be destroyed
+  - resource "aws_codedeploy_deployment_group" "backend" {
+      - app_name                    = "bazarbd-module9-backend" -> null
+      - arn                         = "arn:aws:codedeploy:ap-southeast-2:210041263845:deploymentgroup:bazarbd-module9-backend/bazarbd-module9-backend-asg-dg" -> null
+      - autoscaling_groups          = [
+          - "bazarbd-module9-backend-asg",
+        ] -> null
+      - compute_platform            = "Server" -> null
+      - deployment_config_name      = "CodeDeployDefault.OneAtATime" -> null
+      - deployment_group_id         = "d4452647-1705-4e94-9eef-5ee435a5a700" -> null
+      - deployment_group_name       = "bazarbd-module9-backend-asg-dg" -> null
+      - id                          = "d4452647-1705-4e94-9eef-5ee435a5a700" -> null
+      - outdated_instances_strategy = "UPDATE" -> null
+      - region                      = "ap-southeast-2" -> null
+      - service_role_arn            = "arn:aws:iam::210041263845:role/bazarbd-module9-codedeploy-role" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - termination_hook_enabled    = false -> null
+
+      - auto_rollback_configuration {
+          - enabled = true -> null
+          - events  = [
+              - "DEPLOYMENT_FAILURE",
+            ] -> null
+        }
+
+      - deployment_style {
+          - deployment_option = "WITHOUT_TRAFFIC_CONTROL" -> null
+          - deployment_type   = "IN_PLACE" -> null
+        }
+    }
+
+  # aws_codepipeline.bazarbd[0] will be destroyed
+  - resource "aws_codepipeline" "bazarbd" {
+      - arn            = "arn:aws:codepipeline:ap-southeast-2:210041263845:bazarbd-module9-pipeline" -> null
+      - execution_mode = "SUPERSEDED" -> null
+      - id             = "bazarbd-module9-pipeline" -> null
+      - name           = "bazarbd-module9-pipeline" -> null
+      - pipeline_type  = "V1" -> null
+      - region         = "ap-southeast-2" -> null
+      - role_arn       = "arn:aws:iam::210041263845:role/bazarbd-module9-codepipeline-role" -> null
+      - tags           = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all       = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - trigger_all    = [] -> null
+
+      - artifact_store {
+          - location = "bazarbd-module9-pipeline-artifacts-fdaf60ff" -> null
+          - type     = "S3" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - stage {
+          - name = "Source" -> null
+
+          - action {
+              - category           = "Source" -> null
+              - commands           = [] -> null
+              - configuration      = {
+                  - "BranchName"           = "main"
+                  - "ConnectionArn"        = "arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327"
+                  - "DetectChanges"        = "true"
+                  - "FullRepositoryId"     = "arifuzzaman-hredoy/DevOps-Module-9-Assignment"
+                  - "OutputArtifactFormat" = "CODE_ZIP"
+                } -> null
+              - input_artifacts    = [] -> null
+              - name               = "GitHub_Source" -> null
+              - output_artifacts   = [
+                  - "SourceOutput",
+                ] -> null
+              - output_variables   = [] -> null
+              - owner              = "AWS" -> null
+              - provider           = "CodeStarSourceConnection" -> null
+              - run_order          = 1 -> null
+              - timeout_in_minutes = 0 -> null
+              - version            = "1" -> null
+                # (3 unchanged attributes hidden)
+            }
+        }
+      - stage {
+          - name = "Build" -> null
+
+          - action {
+              - category           = "Build" -> null
+              - commands           = [] -> null
+              - configuration      = {
+                  - "ProjectName" = "bazarbd-module9-build"
+                } -> null
+              - input_artifacts    = [
+                  - "SourceOutput",
+                ] -> null
+              - name               = "CodeBuild_Backend" -> null
+              - output_artifacts   = [
+                  - "BuildOutput",
+                ] -> null
+              - output_variables   = [] -> null
+              - owner              = "AWS" -> null
+              - provider           = "CodeBuild" -> null
+              - run_order          = 1 -> null
+              - timeout_in_minutes = 0 -> null
+              - version            = "1" -> null
+                # (3 unchanged attributes hidden)
+            }
+        }
+      - stage {
+          - name = "Deploy" -> null
+
+          - action {
+              - category           = "Deploy" -> null
+              - commands           = [] -> null
+              - configuration      = {
+                  - "ApplicationName"     = "bazarbd-module9-backend"
+                  - "DeploymentGroupName" = "bazarbd-module9-backend-asg-dg"
+                } -> null
+              - input_artifacts    = [
+                  - "BuildOutput",
+                ] -> null
+              - name               = "CodeDeploy_ASG" -> null
+              - output_artifacts   = [] -> null
+              - output_variables   = [] -> null
+              - owner              = "AWS" -> null
+              - provider           = "CodeDeploy" -> null
+              - run_order          = 1 -> null
+              - timeout_in_minutes = 0 -> null
+              - version            = "1" -> null
+                # (3 unchanged attributes hidden)
+            }
+        }
+    }
+
+  # aws_codestarconnections_connection.github will be destroyed
+  - resource "aws_codestarconnections_connection" "github" {
+      - arn               = "arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327" -> null
+      - connection_status = "AVAILABLE" -> null
+      - id                = "arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327" -> null
+      - name              = "bazarbd-module9-github" -> null
+      - provider_type     = "GitHub" -> null
+      - region            = "ap-southeast-2" -> null
+      - tags              = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all          = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_instance_profile.instance will be destroyed
+  - resource "aws_iam_instance_profile" "instance" {
+      - arn         = "arn:aws:iam::210041263845:instance-profile/bazarbd-module9-ec2-profile" -> null
+      - create_date = "2026-12-12T05:07:52Z" -> null
+      - id          = "bazarbd-module9-ec2-profile" -> null
+      - name        = "bazarbd-module9-ec2-profile" -> null
+      - path        = "/" -> null
+      - role        = "bazarbd-module9-ec2-role" -> null
+      - tags        = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all    = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - unique_id   = "AIPATBZ3PK3SZFKQJXG6E" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role.codebuild[0] will be destroyed
+  - resource "aws_iam_role" "codebuild" {
+      - arn                   = "arn:aws:iam::210041263845:role/bazarbd-module9-codebuild-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "codebuild.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-12T06:50:33Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "bazarbd-module9-codebuild-role" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "bazarbd-module9-codebuild-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all              = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - unique_id             = "AROATBZ3PK3SQCH72MOAH" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "bazarbd-module9-codebuild-inline" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "s3:PutObject",
+                              - "s3:GetObjectVersion",
+                              - "s3:GetObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff/*",
+                              - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff",
+                            ]
+                          - Sid      = "ArtifactBucket"
+                        },
+                      - {
+                          - Action   = [
+                              - "logs:PutLogEvents",
+                              - "logs:CreateLogStream",
+                              - "logs:CreateLogGroup",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                          - Sid      = "Logs"
+                        },
+                      - {
+                          - Action   = [
+                              - "codebuild:UpdateReport",
+                              - "codebuild:CreateReportGroup",
+                              - "codebuild:CreateReport",
+                              - "codebuild:BatchPutTestCases",
+                              - "codebuild:BatchPutCodeCoverages",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                          - Sid      = "CodeBuildReports"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.codedeploy[0] will be destroyed
+  - resource "aws_iam_role" "codedeploy" {
+      - arn                   = "arn:aws:iam::210041263845:role/bazarbd-module9-codedeploy-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "codedeploy.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-12T06:50:33Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "bazarbd-module9-codedeploy-role" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "bazarbd-module9-codedeploy-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all              = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - unique_id             = "AROATBZ3PK3S7SVR4TSDW" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "bazarbd-module9-codedeploy-inline" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "s3:ListBucket",
+                              - "s3:GetObjectVersion",
+                              - "s3:GetObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff/*",
+                              - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff",
+                            ]
+                          - Sid      = "PipelineArtifacts"
+                        },
+                      - {
+                          - Action   = [
+                              - "tag:TagResources",
+                              - "tag:GetResources",
+                              - "ec2:DescribeInstances",
+                              - "ec2:DescribeInstanceStatus",
+                              - "autoscaling:PutLifecycleHook",
+                              - "autoscaling:DescribeLifecycleHooks",
+                              - "autoscaling:DescribeAutoScalingGroups",
+                              - "autoscaling:DeleteLifecycleHook",
+                              - "autoscaling:CompleteLifecycleAction",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                          - Sid      = "AsgLifecycle"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.instance will be destroyed
+  - resource "aws_iam_role" "instance" {
+      - arn                   = "arn:aws:iam::210041263845:role/bazarbd-module9-ec2-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-12T05:07:50Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "bazarbd-module9-ec2-role" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "bazarbd-module9-ec2-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all              = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - unique_id             = "AROATBZ3PK3SZ2DFMQX5R" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "bazarbd-module9-ec2-inline" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "ssm:GetParameter"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:ssm:ap-southeast-2:210041263845:parameter/bazarbd-module9/db/password"
+                          - Sid      = "ReadDbPassword"
+                        },
+                      - {
+                          - Action    = "kms:Decrypt"
+                          - Condition = {
+                              - StringEquals = {
+                                  - "kms:ViaService" = "ssm.ap-southeast-2.amazonaws.com"
+                                }
+                            }
+                          - Effect    = "Allow"
+                          - Resource  = "*"
+                          - Sid       = "DecryptDbPassword"
+                        },
+                      - {
+                          - Action   = [
+                              - "elbv2:RegisterTargets",
+                              - "elbv2:ListTargetGroups",
+                              - "elbv2:DescribeTargetHealth",
+                              - "elbv2:DescribeTargetGroups",
+                              - "elbv2:DeregisterTargets",
+                              - "autoscaling:DescribeAutoScalingGroups",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                          - Sid      = "AlBTargetDeregisterRegister"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:ListBucket",
+                              - "s3:GetObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-*/*",
+                              - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-*",
+                              - "arn:aws:s3:::aws-codedeploy-ap-southeast-2.amazonaws.com/*",
+                              - "arn:aws:s3:::aws-codedeploy-ap-southeast-2.amazonaws.com",
+                            ]
+                          - Sid      = "ReadCodeDeployBundles"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.pipeline[0] will be destroyed
+  - resource "aws_iam_role" "pipeline" {
+      - arn                   = "arn:aws:iam::210041263845:role/bazarbd-module9-codepipeline-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "codepipeline.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-12T06:50:33Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "bazarbd-module9-codepipeline-role" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "bazarbd-module9-codepipeline-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all              = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - unique_id             = "AROATBZ3PK3SXJ7PDR7KG" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "bazarbd-module9-codepipeline-inline" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "s3:PutObjectAcl",
+                              - "s3:PutObject",
+                              - "s3:GetObjectVersion",
+                              - "s3:GetObject",
+                              - "s3:GetBucketVersioning",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff/*",
+                              - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff",
+                            ]
+                          - Sid      = "ArtifactBucket"
+                        },
+                      - {
+                          - Action   = [
+                              - "codestar-connections:UseConnection",
+                              - "codeconnections:UseConnection",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327"
+                          - Sid      = "GitHubConnection"
+                        },
+                      - {
+                          - Action   = [
+                              - "codedeploy:RegisterApplicationRevision",
+                              - "codedeploy:GetDeploymentGroup",
+                              - "codedeploy:GetDeployment",
+                              - "codedeploy:GetApplication",
+                              - "codedeploy:CreateDeployment",
+                              - "codebuild:StartBuild",
+                              - "codebuild:BatchGetBuilds",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                          - Sid      = "StartBuildAndDeploy"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.codebuild[0] will be destroyed
+  - resource "aws_iam_role_policy" "codebuild" {
+      - id          = "bazarbd-module9-codebuild-role:bazarbd-module9-codebuild-inline" -> null
+      - name        = "bazarbd-module9-codebuild-inline" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "s3:PutObject",
+                          - "s3:GetObjectVersion",
+                          - "s3:GetObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff/*",
+                          - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff",
+                        ]
+                      - Sid      = "ArtifactBucket"
+                    },
+                  - {
+                      - Action   = [
+                          - "logs:PutLogEvents",
+                          - "logs:CreateLogStream",
+                          - "logs:CreateLogGroup",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                      - Sid      = "Logs"
+                    },
+                  - {
+                      - Action   = [
+                          - "codebuild:UpdateReport",
+                          - "codebuild:CreateReportGroup",
+                          - "codebuild:CreateReport",
+                          - "codebuild:BatchPutTestCases",
+                          - "codebuild:BatchPutCodeCoverages",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                      - Sid      = "CodeBuildReports"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "bazarbd-module9-codebuild-role" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.codedeploy_extra[0] will be destroyed
+  - resource "aws_iam_role_policy" "codedeploy_extra" {
+      - id          = "bazarbd-module9-codedeploy-role:bazarbd-module9-codedeploy-inline" -> null
+      - name        = "bazarbd-module9-codedeploy-inline" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "s3:ListBucket",
+                          - "s3:GetObjectVersion",
+                          - "s3:GetObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff/*",
+                          - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff",
+                        ]
+                      - Sid      = "PipelineArtifacts"
+                    },
+                  - {
+                      - Action   = [
+                          - "tag:TagResources",
+                          - "tag:GetResources",
+                          - "ec2:DescribeInstances",
+                          - "ec2:DescribeInstanceStatus",
+                          - "autoscaling:PutLifecycleHook",
+                          - "autoscaling:DescribeLifecycleHooks",
+                          - "autoscaling:DescribeAutoScalingGroups",
+                          - "autoscaling:DeleteLifecycleHook",
+                          - "autoscaling:CompleteLifecycleAction",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                      - Sid      = "AsgLifecycle"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "bazarbd-module9-codedeploy-role" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.instance will be destroyed
+  - resource "aws_iam_role_policy" "instance" {
+      - id          = "bazarbd-module9-ec2-role:bazarbd-module9-ec2-inline" -> null
+      - name        = "bazarbd-module9-ec2-inline" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "ssm:GetParameter"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:ssm:ap-southeast-2:210041263845:parameter/bazarbd-module9/db/password"
+                      - Sid      = "ReadDbPassword"
+                    },
+                  - {
+                      - Action    = "kms:Decrypt"
+                      - Condition = {
+                          - StringEquals = {
+                              - "kms:ViaService" = "ssm.ap-southeast-2.amazonaws.com"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Resource  = "*"
+                      - Sid       = "DecryptDbPassword"
+                    },
+                  - {
+                      - Action   = [
+                          - "elbv2:RegisterTargets",
+                          - "elbv2:ListTargetGroups",
+                          - "elbv2:DescribeTargetHealth",
+                          - "elbv2:DescribeTargetGroups",
+                          - "elbv2:DeregisterTargets",
+                          - "autoscaling:DescribeAutoScalingGroups",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                      - Sid      = "AlBTargetDeregisterRegister"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:ListBucket",
+                          - "s3:GetObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-*/*",
+                          - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-*",
+                          - "arn:aws:s3:::aws-codedeploy-ap-southeast-2.amazonaws.com/*",
+                          - "arn:aws:s3:::aws-codedeploy-ap-southeast-2.amazonaws.com",
+                        ]
+                      - Sid      = "ReadCodeDeployBundles"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "bazarbd-module9-ec2-role" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.pipeline[0] will be destroyed
+  - resource "aws_iam_role_policy" "pipeline" {
+      - id          = "bazarbd-module9-codepipeline-role:bazarbd-module9-codepipeline-inline" -> null
+      - name        = "bazarbd-module9-codepipeline-inline" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "s3:PutObjectAcl",
+                          - "s3:PutObject",
+                          - "s3:GetObjectVersion",
+                          - "s3:GetObject",
+                          - "s3:GetBucketVersioning",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff/*",
+                          - "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff",
+                        ]
+                      - Sid      = "ArtifactBucket"
+                    },
+                  - {
+                      - Action   = [
+                          - "codestar-connections:UseConnection",
+                          - "codeconnections:UseConnection",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327"
+                      - Sid      = "GitHubConnection"
+                    },
+                  - {
+                      - Action   = [
+                          - "codedeploy:RegisterApplicationRevision",
+                          - "codedeploy:GetDeploymentGroup",
+                          - "codedeploy:GetDeployment",
+                          - "codedeploy:GetApplication",
+                          - "codedeploy:CreateDeployment",
+                          - "codebuild:StartBuild",
+                          - "codebuild:BatchGetBuilds",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                      - Sid      = "StartBuildAndDeploy"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "bazarbd-module9-codepipeline-role" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.codedeploy_ec2[0] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "codedeploy_ec2" {
+      - id         = "bazarbd-module9-codedeploy-role/arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole" -> null
+      - role       = "bazarbd-module9-codedeploy-role" -> null
+    }
+
+  # aws_iam_role_policy_attachment.ssm_core will be destroyed
+  - resource "aws_iam_role_policy_attachment" "ssm_core" {
+      - id         = "bazarbd-module9-ec2-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - role       = "bazarbd-module9-ec2-role" -> null
+    }
+
+  # aws_launch_template.backend[0] will be destroyed
+  - resource "aws_launch_template" "backend" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:210041263845:launch-template/lt-00e76292769663674" -> null
+      - default_version                      = 1 -> null
+      - description                          = "BazarBD backend from Golden AMI ami-0f275cb2ec7e0f8fe (Module 9 Task 3)" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - id                                   = "lt-00e76292769663674" -> null
+      - image_id                             = "ami-0f275cb2ec7e0f8fe" -> null
+      - instance_type                        = "t3.small" -> null
+      - latest_version                       = 3 -> null
+      - name                                 = "bazarbd-module9-backend-ace38cb45db59d36e070eeaad2" -> null
+      - name_prefix                          = "bazarbd-module9-backend-" -> null
+      - region                               = "ap-southeast-2" -> null
+      - security_group_names                 = [] -> null
+      - tags                                 = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                             = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - user_data                            = "IyEvYmluL2Jhc2gKIyBBU0cgaW5zdGFuY2UgZmlyc3QtYm9vdCAocnVucyBmcm9tIHRoZSBMYXVuY2ggVGVtcGxhdGUgdXNlcl9kYXRhKS4KIyBUaGUgR29sZGVuIEFNSSBkZWxpYmVyYXRlbHkgY29udGFpbnMgTk8gc2VjcmV0cyAoc2VlCiMgc2NyaXB0cy9wcmVwYXJlLWdvbGRlbi1hbWkuc2gpLCBzbyB0aGlzIHNjcmlwdCByZWJ1aWxkcyB0aGUgcnVudGltZSBlbnYKIyBmaWxlIGZvciBUSElTIGluc3RhbmNlOiBEQiBwYXNzd29yZCBmcm9tIFNTTSArIElNRFMgaWRlbnRpdHksIHRoZW4KIyBlbmFibGVzL3N0YXJ0cyB0aGUgYmFrZWQtaW4gc3lzdGVtZCBzZXJ2aWNlIGFuZCBDb2RlRGVwbG95IGFnZW50LgpzZXQgLWV1eG8gcGlwZWZhaWwKZXhwb3J0IFJFR0lPTj0iYXAtc291dGhlYXN0LTIiCgpUT0tFTj0iIgpmb3IgX3RyeSBpbiAxIDIgMyA0IDUgNiA3IDg7IGRvCiAgVE9LRU49JChjdXJsIC1zIC1YIFBVVCAtSCAiWC1hd3MtZWMyLW1ldGFkYXRhLXRva2VuLXR0bC1zZWNvbmRzOiAyMTYwMCIgaHR0cDovLzE2OS4yNTQuMTY5LjI1NC9sYXRlc3QvYXBpL3Rva2VuIHx8IHRydWUpCiAgWyAtbiAiJFRPS0VOIiBdICYmIGJyZWFrCiAgc2xlZXAgMwpkb25lClsgLW4gIiRUT0tFTiIgXSB8fCB7IGVjaG8gIkZBVEFMOiBJTURTdjIgdG9rZW4gdW5hdmFpbGFibGUiID4mMjsgZXhpdCAxOyB9CklOU1RBTkNFX0lEPSQoY3VybCAtZnMgLUggIlgtYXdzLWVjMi1tZXRhZGF0YS10b2tlbjogJFRPS0VOIiBodHRwOi8vMTY5LjI1NC4xNjkuMjU0L2xhdGVzdC9tZXRhLWRhdGEvaW5zdGFuY2UtaWQpCkFaPSQoY3VybCAtZnMgLUggIlgtYXdzLWVjMi1tZXRhZGF0YS10b2tlbjogJFRPS0VOIiBodHRwOi8vMTY5LjI1NC4xNjkuMjU0L2xhdGVzdC9tZXRhLWRhdGEvcGxhY2VtZW50L2F2YWlsYWJpbGl0eS16b25lKQoKREJfUEFTU1dPUkQ9IiIKZm9yIF90cnkgaW4gJChzZXEgMSAxMik7IGRvCiAgREJfUEFTU1dPUkQ9JChhd3Mgc3NtIGdldC1wYXJhbWV0ZXIgLS1yZWdpb24gIiRSRUdJT04iIC0tbmFtZSAiL2JhemFyYmQtbW9kdWxlOS9kYi9wYXNzd29yZCIgLS13aXRoLWRlY3J5cHRpb24gLS1xdWVyeSAiUGFyYW1ldGVyLlZhbHVlIiAtLW91dHB1dCB0ZXh0IDI+L2Rldi9udWxsIHx8IHRydWUpCiAgWyAtbiAiJERCX1BBU1NXT1JEIiBdICYmIGJyZWFrCiAgc2xlZXAgNQpkb25lClsgLW4gIiREQl9QQVNTV09SRCIgXSB8fCB7IGVjaG8gIkZBVEFMOiBjb3VsZCBub3QgcmVhZCBEQiBwYXNzd29yZCBmcm9tIFNTTSIgPiYyOyBleGl0IDE7IH0KaW5zdGFsbCAtZCAtbSAwNzAwIC9ldGMvYmF6YXJiZAp1bWFzayAwNzcKY2F0ID4gL2V0Yy9iYXphcmJkL2JhY2tlbmQuZW52IDw8RU5WRU9GCkRCX0hPU1Q9YmF6YXJiZC1tb2R1bGU5LXBvc3RncmVzLmM3cXF1c3draWh6Yi5hcC1zb3V0aGVhc3QtMi5yZHMuYW1hem9uYXdzLmNvbQpEQl9QT1JUPTU0MzIKREJfTkFNRT1iYXphcmJkCkRCX1VTRVI9YmF6YXJhcHAKREJfUEFTU1dPUkQ9JERCX1BBU1NXT1JECkRCX1NTTF9NT0RFPXByZWZlcgpBUFBfRU5WPXByb2R1Y3Rpb24KU0VTU0lPTl9DT09LSUVfTkFNRT1uZXhvcmFfc2Vzc2lvbgpTRVNTSU9OX0NPT0tJRV9TRUNVUkU9dHJ1ZQpTRVNTSU9OX1RUTF9IT1VSUz0yNApUUlVTVF9QUk9YWV9IRUFERVJTPXRydWUKSU5TVEFOQ0VfSUQ9JElOU1RBTkNFX0lECkFXU19BWj0kQVoKVEdfQVJOPWFybjphd3M6ZWxhc3RpY2xvYWRiYWxhbmNpbmc6YXAtc291dGhlYXN0LTI6MjEwMDQxMjYzODQ1OnRhcmdldGdyb3VwL2JhemFyYmQtbW9kdWxlOS1hcHAtdGcvY2IxZTNkMTEwOTg1MjY0YgpFTlZFT0YKY2htb2QgNjAwIC9ldGMvYmF6YXJiZC9iYWNrZW5kLmVudgp1bnNldCBEQl9QQVNTV09SRAoKc3lzdGVtY3RsIGRhZW1vbi1yZWxvYWQKc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBjb2RlZGVwbG95LWFnZW50IHx8IHRydWUKc3lzdGVtY3RsIGVuYWJsZSBiYXphcmJkLWJhY2tlbmQKc3lzdGVtY3RsIHJlc3RhcnQgYmF6YXJiZC1iYWNrZW5kCgpmb3IgaSBpbiAkKHNlcSAxIDYwKTsgZG8KICBpZiBjdXJsIC1mcyBodHRwOi8vMTI3LjAuMC4xOjMwMDAvaGVhbHRoID4vZGV2L251bGw7IHRoZW4KICAgIGVjaG8gIkhFQUxUSFkgaW5zdGFuY2U9JElOU1RBTkNFX0lEIGF6PSRBWiB0cnk9JGkiCiAgICBleGl0IDAKICBmaQogIHNsZWVwIDMKZG9uZQplY2hvICJIRUFMVEggQ0hFQ0sgRkFJTEVEIGluc3RhbmNlPSRJTlNUQU5DRV9JRCIgPiYyCmpvdXJuYWxjdGwgLXUgYmF6YXJiZC1iYWNrZW5kIC1uIDEwMCAtLW5vLXBhZ2VyIHx8IHRydWUKZXhpdCAxCg==" -> null
+      - vpc_security_group_ids               = [
+          - "sg-0948afd255c73b965",
+        ] -> null
+        # (5 unchanged attributes hidden)
+
+      - block_device_mappings {
+          - device_name  = "/dev/xvda" -> null
+            # (2 unchanged attributes hidden)
+
+          - ebs {
+              - delete_on_termination      = "true" -> null
+              - encrypted                  = "true" -> null
+              - iops                       = 0 -> null
+              - throughput                 = 0 -> null
+              - volume_initialization_rate = 0 -> null
+              - volume_size                = 30 -> null
+              - volume_type                = "gp3" -> null
+                # (2 unchanged attributes hidden)
+            }
+        }
+
+      - iam_instance_profile {
+          - name = "bazarbd-module9-ec2-profile" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "required" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - tag_specifications {
+          - resource_type = "instance" -> null
+          - tags          = {
+              - "Assignment"  = "Ostad-Module-9"
+              - "Environment" = "module9"
+              - "ManagedBy"   = "Terraform"
+              - "Name"        = "bazarbd-module9-backend"
+              - "Owner"       = "arifuzzaman-hredoy"
+              - "Project"     = "bazarbd"
+              - "Repository"  = "DevOps-Module-9-Assignment"
+              - "Tier"        = "app"
+            } -> null
+        }
+      - tag_specifications {
+          - resource_type = "volume" -> null
+          - tags          = {
+              - "Assignment"  = "Ostad-Module-9"
+              - "Environment" = "module9"
+              - "ManagedBy"   = "Terraform"
+              - "Name"        = "bazarbd-module9-backend"
+              - "Owner"       = "arifuzzaman-hredoy"
+              - "Project"     = "bazarbd"
+              - "Repository"  = "DevOps-Module-9-Assignment"
+              - "Tier"        = "app"
+            } -> null
+        }
+    }
+
+  # aws_s3_bucket.pipeline_artifacts[0] will be destroyed
+  - resource "aws_s3_bucket" "pipeline_artifacts" {
+      - arn                         = "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-fdaf60ff" -> null
+      - bucket                      = "bazarbd-module9-pipeline-artifacts-fdaf60ff" -> null
+      - bucket_domain_name          = "bazarbd-module9-pipeline-artifacts-fdaf60ff.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "ap-southeast-2" -> null
+      - bucket_regional_domain_name = "bazarbd-module9-pipeline-artifacts-fdaf60ff.s3.ap-southeast-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z1WCIGYICN2BYD" -> null
+      - id                          = "bazarbd-module9-pipeline-artifacts-fdaf60ff" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "ap-southeast-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                    = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "c74077b96fc5064a5bf0ff50dd641b386b187d33d2235e36571950dd2bc6c7a9" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = true -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.pipeline_artifacts[0] will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "pipeline_artifacts" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "bazarbd-module9-pipeline-artifacts-fdaf60ff" -> null
+      - id                      = "bazarbd-module9-pipeline-artifacts-fdaf60ff" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "ap-southeast-2" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.pipeline_artifacts[0] will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "pipeline_artifacts" {
+      - bucket                = "bazarbd-module9-pipeline-artifacts-fdaf60ff" -> null
+      - id                    = "bazarbd-module9-pipeline-artifacts-fdaf60ff" -> null
+      - region                = "ap-southeast-2" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - blocked_encryption_types = [
+              - "SSE-C",
+            ] -> null
+          - bucket_key_enabled       = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.pipeline_artifacts[0] will be destroyed
+  - resource "aws_s3_bucket_versioning" "pipeline_artifacts" {
+      - bucket                = "bazarbd-module9-pipeline-artifacts-fdaf60ff" -> null
+      - id                    = "bazarbd-module9-pipeline-artifacts-fdaf60ff" -> null
+      - region                = "ap-southeast-2" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - mfa_delete = "Disabled" -> null
+          - status     = "Enabled" -> null
+        }
+    }
+
+  # random_id.pipeline_bucket[0] will be destroyed
+  - resource "random_id" "pipeline_bucket" {
+      - b64_std     = "/a9g/w==" -> null
+      - b64_url     = "_a9g_w" -> null
+      - byte_length = 4 -> null
+      - dec         = "4256129279" -> null
+      - hex         = "fdaf60ff" -> null
+      - id          = "_a9g_w" -> null
+    }
+
+  # module.alb.aws_lb.this will be destroyed
+  - resource "aws_lb" "this" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:loadbalancer/app/bazarbd-module9/a314797b28f28f4e" -> null
+      - arn_suffix                                                   = "app/bazarbd-module9/a314797b28f28f4e" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = false -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_prefix_for_ipv6_source_nat                            = "off" -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:loadbalancer/app/bazarbd-module9/a314797b28f28f4e" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "bazarbd-module9" -> null
+      - preserve_host_header                                         = false -> null
+      - region                                                       = "ap-southeast-2" -> null
+      - security_groups                                              = [
+          - "sg-03135f4ea6b1e5c97",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-054ab4388d93c9607",
+          - "subnet-07406b839f165a209",
+        ] -> null
+      - tags                                                         = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "alb"
+          - "Name"        = "bazarbd-module9-alb"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                                                     = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "alb"
+          - "Name"        = "bazarbd-module9-alb"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - vpc_id                                                       = "vpc-09f1cdd942ba14f3f" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z1GM3OXH4ZPM65" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - health_check_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-054ab4388d93c9607" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-07406b839f165a209" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # module.alb.aws_lb_listener.http will be destroyed
+  - resource "aws_lb_listener" "http" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:listener/app/bazarbd-module9/a314797b28f28f4e/84dad663b8c7ece7" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:listener/app/bazarbd-module9/a314797b28f28f4e/84dad663b8c7ece7" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:loadbalancer/app/bazarbd-module9/a314797b28f28f4e" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - region                                                              = "ap-southeast-2" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "alb"
+          - "Name"        = "bazarbd-module9-http-listener"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                                                            = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "alb"
+          - "Name"        = "bazarbd-module9-http-listener"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # module.alb.aws_lb_target_group.app will be destroyed
+  - resource "aws_lb_target_group" "app" {
+      - arn                                = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b" -> null
+      - arn_suffix                         = "targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b" -> null
+      - deregistration_delay               = "30" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:loadbalancer/app/bazarbd-module9/a314797b28f28f4e",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "bazarbd-module9-app-tg" -> null
+      - port                               = 3000 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "ap-southeast-2" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "alb"
+          - "Name"        = "bazarbd-module9-app-tg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                           = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "alb"
+          - "Name"        = "bazarbd-module9-app-tg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "instance" -> null
+      - vpc_id                             = "vpc-09f1cdd942ba14f3f" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 10 -> null
+          - matcher             = "200" -> null
+          - path                = "/health" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 2 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # module.rds.aws_db_instance.this will be destroyed
+  - resource "aws_db_instance" "this" {
+      - address                               = "bazarbd-module9-postgres.c7qquswkihzb.ap-southeast-2.rds.amazonaws.com" -> null
+      - allocated_storage                     = 20 -> null
+      - allow_major_version_upgrade           = false -> null
+      - apply_immediately                     = true -> null
+      - arn                                   = "arn:aws:rds:ap-southeast-2:210041263845:db:bazarbd-module9-postgres" -> null
+      - auto_minor_version_upgrade            = true -> null
+      - availability_zone                     = "ap-southeast-2a" -> null
+      - backup_retention_period               = 1 -> null
+      - backup_target                         = "region" -> null
+      - backup_window                         = "18:00-19:00" -> null
+      - ca_cert_identifier                    = "rds-ca-rsa2048-g1" -> null
+      - copy_tags_to_snapshot                 = false -> null
+      - customer_owned_ip_enabled             = false -> null
+      - database_insights_mode                = "standard" -> null
+      - db_name                               = "bazarbd" -> null
+      - db_subnet_group_name                  = "bazarbd-module9-db-subnets" -> null
+      - dedicated_log_volume                  = false -> null
+      - delete_automated_backups              = true -> null
+      - deletion_protection                   = false -> null
+      - domain_dns_ips                        = [] -> null
+      - enabled_cloudwatch_logs_exports       = [] -> null
+      - endpoint                              = "bazarbd-module9-postgres.c7qquswkihzb.ap-southeast-2.rds.amazonaws.com:5432" -> null
+      - engine                                = "postgres" -> null
+      - engine_lifecycle_support              = "open-source-rds-extended-support" -> null
+      - engine_version                        = "16" -> null
+      - engine_version_actual                 = "16.13" -> null
+      - hosted_zone_id                        = "Z32T0VRHXEXS0V" -> null
+      - iam_database_authentication_enabled   = false -> null
+      - id                                    = "db-BWUPQMCSMHJON4XSPRSV7KXKNU" -> null
+      - identifier                            = "bazarbd-module9-postgres" -> null
+      - instance_class                        = "db.t3.micro" -> null
+      - iops                                  = 3000 -> null
+      - kms_key_id                            = "arn:aws:kms:ap-southeast-2:210041263845:key/132a04d8-c873-403c-b2b3-355f5891874f" -> null
+      - latest_restorable_time                = "2026-12-12T09:50:24Z" -> null
+      - license_model                         = "postgresql-license" -> null
+      - listener_endpoint                     = [] -> null
+      - maintenance_window                    = "sun:19:00-sun:20:00" -> null
+      - master_user_secret                    = [] -> null
+      - max_allocated_storage                 = 100 -> null
+      - monitoring_interval                   = 0 -> null
+      - multi_az                              = false -> null
+      - multi_tenant                          = false -> null
+      - network_type                          = "IPV4" -> null
+      - option_group_name                     = "default:postgres-16" -> null
+      - parameter_group_name                  = "default.postgres16" -> null
+      - password                              = (sensitive value) -> null
+      - password_wo                           = (write-only attribute) -> null
+      - performance_insights_enabled          = false -> null
+      - performance_insights_retention_period = 0 -> null
+      - port                                  = 5432 -> null
+      - publicly_accessible                   = false -> null
+      - region                                = "ap-southeast-2" -> null
+      - replicas                              = [] -> null
+      - resource_id                           = "db-BWUPQMCSMHJON4XSPRSV7KXKNU" -> null
+      - skip_final_snapshot                   = true -> null
+      - status                                = "available" -> null
+      - storage_encrypted                     = true -> null
+      - storage_throughput                    = 125 -> null
+      - storage_type                          = "gp3" -> null
+      - tags                                  = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "rds"
+          - "Name"        = "bazarbd-module9-postgres"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "db"
+        } -> null
+      - tags_all                              = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "rds"
+          - "Name"        = "bazarbd-module9-postgres"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "db"
+        } -> null
+      - upgrade_rollout_order                 = "second" -> null
+      - username                              = "bazarapp" -> null
+      - vpc_security_group_ids                = [
+          - "sg-032129dd722d6624f",
+        ] -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # module.rds.aws_db_subnet_group.this will be destroyed
+  - resource "aws_db_subnet_group" "this" {
+      - arn                     = "arn:aws:rds:ap-southeast-2:210041263845:subgrp:bazarbd-module9-db-subnets" -> null
+      - description             = "Private database subnets for bazarbd-module9" -> null
+      - id                      = "bazarbd-module9-db-subnets" -> null
+      - name                    = "bazarbd-module9-db-subnets" -> null
+      - region                  = "ap-southeast-2" -> null
+      - subnet_ids              = [
+          - "subnet-01613ab369191d894",
+          - "subnet-03b4ea28aaedbb836",
+        ] -> null
+      - supported_network_types = [
+          - "IPV4",
+        ] -> null
+      - tags                    = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "rds"
+          - "Name"        = "bazarbd-module9-db-subnet-group"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "rds"
+          - "Name"        = "bazarbd-module9-db-subnet-group"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - vpc_id                  = "vpc-09f1cdd942ba14f3f" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.rds.aws_ssm_parameter.db_password will be destroyed
+  - resource "aws_ssm_parameter" "db_password" {
+      - arn             = "arn:aws:ssm:ap-southeast-2:210041263845:parameter/bazarbd-module9/db/password" -> null
+      - data_type       = "text" -> null
+      - description     = "Master password for the bazarbd-module9 PostgreSQL instance" -> null
+      - has_value_wo    = false -> null
+      - id              = "/bazarbd-module9/db/password" -> null
+      - key_id          = "alias/aws/ssm" -> null
+      - name            = "/bazarbd-module9/db/password" -> null
+      - region          = "ap-southeast-2" -> null
+      - tags            = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "rds"
+          - "Name"        = "bazarbd-module9-db-password"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all        = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "rds"
+          - "Name"        = "bazarbd-module9-db-password"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "SecureString" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.rds.random_password.db will be destroyed
+  - resource "random_password" "db" {
+      - bcrypt_hash      = (sensitive value) -> null
+      - id               = "none" -> null
+      - length           = 24 -> null
+      - lower            = true -> null
+      - min_lower        = 2 -> null
+      - min_numeric      = 2 -> null
+      - min_special      = 0 -> null
+      - min_upper        = 2 -> null
+      - number           = true -> null
+      - numeric          = true -> null
+      - result           = (sensitive value) -> null
+      - special          = false -> null
+      - upper            = true -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group/sg-03135f4ea6b1e5c97" -> null
+      - description            = "Public ALB: HTTP/HTTPS in, application port out to the app tier only." -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Forward traffic to the application instances only"
+              - from_port        = 3000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0948afd255c73b965",
+                ]
+              - self             = false
+              - to_port          = 3000
+            },
+        ] -> null
+      - id                     = "sg-03135f4ea6b1e5c97" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Public HTTP from the internet"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Public HTTPS from the internet"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+        ] -> null
+      - name                   = "bazarbd-module9-alb-sg" -> null
+      - owner_id               = "210041263845" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "security"
+          - "Name"        = "bazarbd-module9-alb-sg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "public"
+        } -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "security"
+          - "Name"        = "bazarbd-module9-alb-sg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                 = "vpc-09f1cdd942ba14f3f" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.app will be destroyed
+  - resource "aws_security_group" "app" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group/sg-0948afd255c73b965" -> null
+      - description            = "Application tier: web traffic from the ALB, SSH from the bastion, PostgreSQL out to the database." -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Package downloads through NAT"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "SSM, S3 and package downloads through NAT"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.90.0.0/16",
+                ]
+              - description      = "DNS to the VPC resolver"
+              - from_port        = 53
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 53
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.90.0.0/16",
+                ]
+              - description      = "DNS to the VPC resolver"
+              - from_port        = 53
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "udp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 53
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "PostgreSQL to the database tier only"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-032129dd722d6624f",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - id                     = "sg-0948afd255c73b965" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "HTTP from the load balancer only"
+              - from_port        = 3000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-03135f4ea6b1e5c97",
+                ]
+              - self             = false
+              - to_port          = 3000
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "SSH from the bastion only"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-03a876b548c14fab7",
+                ]
+              - self             = false
+              - to_port          = 22
+            },
+        ] -> null
+      - name                   = "bazarbd-module9-app-sg" -> null
+      - owner_id               = "210041263845" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "security"
+          - "Name"        = "bazarbd-module9-app-sg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "app"
+        } -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "security"
+          - "Name"        = "bazarbd-module9-app-sg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                 = "vpc-09f1cdd942ba14f3f" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.bastion will be destroyed
+  - resource "aws_security_group" "bastion" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group/sg-03a876b548c14fab7" -> null
+      - description            = "Bastion: SSH from the operator IP only, SSH out to the app tier." -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Package and SSM traffic over HTTP"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Package, SSM and API traffic over HTTPS"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.90.0.0/16",
+                ]
+              - description      = "DNS to the VPC resolver"
+              - from_port        = 53
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 53
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.90.0.0/16",
+                ]
+              - description      = "DNS to the VPC resolver"
+              - from_port        = 53
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "udp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 53
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "SSH to the private application tier"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0948afd255c73b965",
+                ]
+              - self             = false
+              - to_port          = 22
+            },
+        ] -> null
+      - id                     = "sg-03a876b548c14fab7" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "223.25.252.144/28",
+                ]
+              - description      = "SSH from the operator public IP only"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+        ] -> null
+      - name                   = "bazarbd-module9-bastion-sg" -> null
+      - owner_id               = "210041263845" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "security"
+          - "Name"        = "bazarbd-module9-bastion-sg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "public"
+        } -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "security"
+          - "Name"        = "bazarbd-module9-bastion-sg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                 = "vpc-09f1cdd942ba14f3f" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.db will be destroyed
+  - resource "aws_security_group" "db" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group/sg-032129dd722d6624f" -> null
+      - description            = "Database tier: PostgreSQL from the application tier only, no egress." -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "127.0.0.1/32",
+                ]
+              - description      = "No outbound traffic is required by the database"
+              - from_port        = 1
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 1
+            },
+        ] -> null
+      - id                     = "sg-032129dd722d6624f" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "PostgreSQL from the application tier only"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0948afd255c73b965",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - name                   = "bazarbd-module9-db-sg" -> null
+      - owner_id               = "210041263845" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "security"
+          - "Name"        = "bazarbd-module9-db-sg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "db"
+        } -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "security"
+          - "Name"        = "bazarbd-module9-db-sg"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id                 = "vpc-09f1cdd942ba14f3f" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.alb_to_app will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0f4be2bf19864f800" -> null
+      - description                  = "Forward traffic to the application instances only" -> null
+      - from_port                    = 3000 -> null
+      - id                           = "sgr-0f4be2bf19864f800" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0948afd255c73b965" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-03135f4ea6b1e5c97" -> null
+      - security_group_rule_id       = "sgr-0f4be2bf19864f800" -> null
+      - tags_all                     = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                      = 3000 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_dns_tcp will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_dns_tcp" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0d833a6f266544cdb" -> null
+      - cidr_ipv4              = "10.90.0.0/16" -> null
+      - description            = "DNS to the VPC resolver" -> null
+      - from_port              = 53 -> null
+      - id                     = "sgr-0d833a6f266544cdb" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-0948afd255c73b965" -> null
+      - security_group_rule_id = "sgr-0d833a6f266544cdb" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 53 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_dns_udp will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_dns_udp" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-04bbc7c27b64ad5bc" -> null
+      - cidr_ipv4              = "10.90.0.0/16" -> null
+      - description            = "DNS to the VPC resolver" -> null
+      - from_port              = 53 -> null
+      - id                     = "sgr-04bbc7c27b64ad5bc" -> null
+      - ip_protocol            = "udp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-0948afd255c73b965" -> null
+      - security_group_rule_id = "sgr-04bbc7c27b64ad5bc" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 53 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_http will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_http" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-009e88cc0c489ebdc" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Package downloads through NAT" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-009e88cc0c489ebdc" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-0948afd255c73b965" -> null
+      - security_group_rule_id = "sgr-009e88cc0c489ebdc" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_https will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_https" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-04c394bbd5de6c0ed" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "SSM, S3 and package downloads through NAT" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-04c394bbd5de6c0ed" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-0948afd255c73b965" -> null
+      - security_group_rule_id = "sgr-04c394bbd5de6c0ed" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_to_db will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_to_db" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0304b1693f8fbe8a8" -> null
+      - description                  = "PostgreSQL to the database tier only" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-0304b1693f8fbe8a8" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-032129dd722d6624f" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-0948afd255c73b965" -> null
+      - security_group_rule_id       = "sgr-0304b1693f8fbe8a8" -> null
+      - tags_all                     = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_dns_tcp will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "bastion_dns_tcp" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0d38c99943bca7635" -> null
+      - cidr_ipv4              = "10.90.0.0/16" -> null
+      - description            = "DNS to the VPC resolver" -> null
+      - from_port              = 53 -> null
+      - id                     = "sgr-0d38c99943bca7635" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-03a876b548c14fab7" -> null
+      - security_group_rule_id = "sgr-0d38c99943bca7635" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 53 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_dns_udp will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "bastion_dns_udp" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-04698240a7b9b73b8" -> null
+      - cidr_ipv4              = "10.90.0.0/16" -> null
+      - description            = "DNS to the VPC resolver" -> null
+      - from_port              = 53 -> null
+      - id                     = "sgr-04698240a7b9b73b8" -> null
+      - ip_protocol            = "udp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-03a876b548c14fab7" -> null
+      - security_group_rule_id = "sgr-04698240a7b9b73b8" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 53 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_http will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "bastion_http" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0ed82118345cc8f9b" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Package and SSM traffic over HTTP" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0ed82118345cc8f9b" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-03a876b548c14fab7" -> null
+      - security_group_rule_id = "sgr-0ed82118345cc8f9b" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_https will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "bastion_https" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0c8ccde34660b1423" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Package, SSM and API traffic over HTTPS" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-0c8ccde34660b1423" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-03a876b548c14fab7" -> null
+      - security_group_rule_id = "sgr-0c8ccde34660b1423" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_ssh_to_app will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "bastion_ssh_to_app" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-07f0d0243dcfca28a" -> null
+      - description                  = "SSH to the private application tier" -> null
+      - from_port                    = 22 -> null
+      - id                           = "sgr-07f0d0243dcfca28a" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0948afd255c73b965" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-03a876b548c14fab7" -> null
+      - security_group_rule_id       = "sgr-07f0d0243dcfca28a" -> null
+      - tags_all                     = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                      = 22 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.db_no_egress will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "db_no_egress" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0ea63b5cd5931ed6a" -> null
+      - cidr_ipv4              = "127.0.0.1/32" -> null
+      - description            = "No outbound traffic is required by the database" -> null
+      - from_port              = 1 -> null
+      - id                     = "sgr-0ea63b5cd5931ed6a" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-032129dd722d6624f" -> null
+      - security_group_rule_id = "sgr-0ea63b5cd5931ed6a" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 1 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.alb_http will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0a2e76877e3b78723" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Public HTTP from the internet" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0a2e76877e3b78723" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-03135f4ea6b1e5c97" -> null
+      - security_group_rule_id = "sgr-0a2e76877e3b78723" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.alb_https will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_https" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0aceaebe9c3a030eb" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Public HTTPS from the internet" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-0aceaebe9c3a030eb" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-03135f4ea6b1e5c97" -> null
+      - security_group_rule_id = "sgr-0aceaebe9c3a030eb" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.app_from_alb will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0545601e239048031" -> null
+      - description                  = "HTTP from the load balancer only" -> null
+      - from_port                    = 3000 -> null
+      - id                           = "sgr-0545601e239048031" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-03135f4ea6b1e5c97" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-0948afd255c73b965" -> null
+      - security_group_rule_id       = "sgr-0545601e239048031" -> null
+      - tags_all                     = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                      = 3000 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.app_ssh_from_bastion will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app_ssh_from_bastion" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0e2eff97aa5b0f420" -> null
+      - description                  = "SSH from the bastion only" -> null
+      - from_port                    = 22 -> null
+      - id                           = "sgr-0e2eff97aa5b0f420" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-03a876b548c14fab7" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-0948afd255c73b965" -> null
+      - security_group_rule_id       = "sgr-0e2eff97aa5b0f420" -> null
+      - tags_all                     = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                      = 22 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.bastion_ssh will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_ssh" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-0668e1a7784672034" -> null
+      - cidr_ipv4              = "223.25.252.144/28" -> null
+      - description            = "SSH from the operator public IP only" -> null
+      - from_port              = 22 -> null
+      - id                     = "sgr-0668e1a7784672034" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-03a876b548c14fab7" -> null
+      - security_group_rule_id = "sgr-0668e1a7784672034" -> null
+      - tags_all               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                = 22 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.db_from_app will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:210041263845:security-group-rule/sgr-095ecd90128b51a6c" -> null
+      - description                  = "PostgreSQL from the application tier only" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-095ecd90128b51a6c" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0948afd255c73b965" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-032129dd722d6624f" -> null
+      - security_group_rule_id       = "sgr-095ecd90128b51a6c" -> null
+      - tags_all                     = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # module.vpc.aws_eip.nat["ap-southeast-2a"] will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-02c6e97ab2d2ef05d" -> null
+      - arn                      = "arn:aws:ec2:ap-southeast-2:210041263845:elastic-ip/eipalloc-02c6e97ab2d2ef05d" -> null
+      - association_id           = "eipassoc-0bef022a6fd127a04" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-02c6e97ab2d2ef05d" -> null
+      - network_border_group     = "ap-southeast-2" -> null
+      - network_interface        = "eni-07b388a164a83cb26" -> null
+      - private_dns              = "ip-10-90-0-223.ap-southeast-2.compute.internal" -> null
+      - private_ip               = "10.90.0.223" -> null
+      - public_dns               = "ec2-16-178-247-30.ap-southeast-2.compute.amazonaws.com" -> null
+      - public_ip                = "16.178.247.30" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "ap-southeast-2" -> null
+      - tags                     = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-nat-eip-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                 = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-nat-eip-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_eip.nat["ap-southeast-2b"] will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-04c92c74914f62666" -> null
+      - arn                      = "arn:aws:ec2:ap-southeast-2:210041263845:elastic-ip/eipalloc-04c92c74914f62666" -> null
+      - association_id           = "eipassoc-080ac6234722f70c7" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-04c92c74914f62666" -> null
+      - network_border_group     = "ap-southeast-2" -> null
+      - network_interface        = "eni-0010c4638088ab5da" -> null
+      - private_dns              = "ip-10-90-1-221.ap-southeast-2.compute.internal" -> null
+      - private_ip               = "10.90.1.221" -> null
+      - public_dns               = "ec2-16-179-249-135.ap-southeast-2.compute.amazonaws.com" -> null
+      - public_ip                = "16.179.249.135" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "ap-southeast-2" -> null
+      - tags                     = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-nat-eip-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                 = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-nat-eip-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:ap-southeast-2:210041263845:internet-gateway/igw-07e50f7f024811aab" -> null
+      - id       = "igw-07e50f7f024811aab" -> null
+      - owner_id = "210041263845" -> null
+      - region   = "ap-southeast-2" -> null
+      - tags     = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-igw"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-igw"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - vpc_id   = "vpc-09f1cdd942ba14f3f" -> null
+    }
+
+  # module.vpc.aws_nat_gateway.this["ap-southeast-2a"] will be destroyed
+  - resource "aws_nat_gateway" "this" {
+      - allocation_id                      = "eipalloc-02c6e97ab2d2ef05d" -> null
+      - association_id                     = "eipassoc-0bef022a6fd127a04" -> null
+      - availability_mode                  = "zonal" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-07f4ee52efbb78f44" -> null
+      - network_interface_id               = "eni-07b388a164a83cb26" -> null
+      - private_ip                         = "10.90.0.223" -> null
+      - public_ip                          = "16.178.247.30" -> null
+      - region                             = "ap-southeast-2" -> null
+      - regional_nat_gateway_address       = [] -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-054ab4388d93c9607" -> null
+      - tags                               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-nat-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                           = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-nat-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - vpc_id                             = "vpc-09f1cdd942ba14f3f" -> null
+    }
+
+  # module.vpc.aws_nat_gateway.this["ap-southeast-2b"] will be destroyed
+  - resource "aws_nat_gateway" "this" {
+      - allocation_id                      = "eipalloc-04c92c74914f62666" -> null
+      - association_id                     = "eipassoc-080ac6234722f70c7" -> null
+      - availability_mode                  = "zonal" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-04ea7ae513c2ffb07" -> null
+      - network_interface_id               = "eni-0010c4638088ab5da" -> null
+      - private_ip                         = "10.90.1.221" -> null
+      - public_ip                          = "16.179.249.135" -> null
+      - region                             = "ap-southeast-2" -> null
+      - regional_nat_gateway_address       = [] -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-07406b839f165a209" -> null
+      - tags                               = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-nat-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                           = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-nat-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - vpc_id                             = "vpc-09f1cdd942ba14f3f" -> null
+    }
+
+  # module.vpc.aws_route_table.app["ap-southeast-2a"] will be destroyed
+  - resource "aws_route_table" "app" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:210041263845:route-table/rtb-028b268c2479473e2" -> null
+      - id               = "rtb-028b268c2479473e2" -> null
+      - owner_id         = "210041263845" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-07f4ee52efbb78f44"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-app-rt-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "app"
+        } -> null
+      - tags_all         = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-app-rt-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id           = "vpc-09f1cdd942ba14f3f" -> null
+    }
+
+  # module.vpc.aws_route_table.app["ap-southeast-2b"] will be destroyed
+  - resource "aws_route_table" "app" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:210041263845:route-table/rtb-0548abfe14ec52784" -> null
+      - id               = "rtb-0548abfe14ec52784" -> null
+      - owner_id         = "210041263845" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-04ea7ae513c2ffb07"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-app-rt-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "app"
+        } -> null
+      - tags_all         = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-app-rt-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id           = "vpc-09f1cdd942ba14f3f" -> null
+    }
+
+  # module.vpc.aws_route_table.db will be destroyed
+  - resource "aws_route_table" "db" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:210041263845:route-table/rtb-08c02baa52df4880d" -> null
+      - id               = "rtb-08c02baa52df4880d" -> null
+      - owner_id         = "210041263845" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [] -> null
+      - tags             = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-db-rt"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "db"
+        } -> null
+      - tags_all         = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-db-rt"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id           = "vpc-09f1cdd942ba14f3f" -> null
+    }
+
+  # module.vpc.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:210041263845:route-table/rtb-05d58d7e041a0200c" -> null
+      - id               = "rtb-05d58d7e041a0200c" -> null
+      - owner_id         = "210041263845" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-07e50f7f024811aab"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-public-rt"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "public"
+        } -> null
+      - tags_all         = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-public-rt"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id           = "vpc-09f1cdd942ba14f3f" -> null
+    }
+
+  # module.vpc.aws_route_table_association.app["ap-southeast-2a"] will be destroyed
+  - resource "aws_route_table_association" "app" {
+      - id             = "rtbassoc-086dd3d7f08a0979f" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-028b268c2479473e2" -> null
+      - subnet_id      = "subnet-07e27561e61e0ac57" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.app["ap-southeast-2b"] will be destroyed
+  - resource "aws_route_table_association" "app" {
+      - id             = "rtbassoc-060b6222da60ec051" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0548abfe14ec52784" -> null
+      - subnet_id      = "subnet-0e1df42e0fd23af50" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.db["ap-southeast-2a"] will be destroyed
+  - resource "aws_route_table_association" "db" {
+      - id             = "rtbassoc-01d7975bd3ce8c3eb" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-08c02baa52df4880d" -> null
+      - subnet_id      = "subnet-03b4ea28aaedbb836" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.db["ap-southeast-2b"] will be destroyed
+  - resource "aws_route_table_association" "db" {
+      - id             = "rtbassoc-01ea8e14e07777f48" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-08c02baa52df4880d" -> null
+      - subnet_id      = "subnet-01613ab369191d894" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public["ap-southeast-2a"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-058435a691445daf4" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-05d58d7e041a0200c" -> null
+      - subnet_id      = "subnet-054ab4388d93c9607" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public["ap-southeast-2b"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0e1d2b403261bbb17" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-05d58d7e041a0200c" -> null
+      - subnet_id      = "subnet-07406b839f165a209" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_subnet.app["ap-southeast-2a"] will be destroyed
+  - resource "aws_subnet" "app" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:210041263845:subnet/subnet-07e27561e61e0ac57" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.90.10.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-07e27561e61e0ac57" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "210041263845" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-app-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-app-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                                         = "vpc-09f1cdd942ba14f3f" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.app["ap-southeast-2b"] will be destroyed
+  - resource "aws_subnet" "app" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:210041263845:subnet/subnet-0e1df42e0fd23af50" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.90.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0e1df42e0fd23af50" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "210041263845" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-app-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-app-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                                         = "vpc-09f1cdd942ba14f3f" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.db["ap-southeast-2a"] will be destroyed
+  - resource "aws_subnet" "db" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:210041263845:subnet/subnet-03b4ea28aaedbb836" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.90.20.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-03b4ea28aaedbb836" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "210041263845" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-db-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "db"
+        } -> null
+      - tags_all                                       = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-db-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id                                         = "vpc-09f1cdd942ba14f3f" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.db["ap-southeast-2b"] will be destroyed
+  - resource "aws_subnet" "db" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:210041263845:subnet/subnet-01613ab369191d894" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.90.21.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-01613ab369191d894" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "210041263845" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-db-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "db"
+        } -> null
+      - tags_all                                       = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-db-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id                                         = "vpc-09f1cdd942ba14f3f" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public["ap-southeast-2a"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:210041263845:subnet/subnet-054ab4388d93c9607" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.90.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-054ab4388d93c9607" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "210041263845" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-public-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-public-ap-southeast-2a"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-09f1cdd942ba14f3f" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public["ap-southeast-2b"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:210041263845:subnet/subnet-07406b839f165a209" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.90.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-07406b839f165a209" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "210041263845" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-public-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-public-ap-southeast-2b"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-09f1cdd942ba14f3f" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:210041263845:vpc/vpc-09f1cdd942ba14f3f" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.90.0.0/16" -> null
+      - default_network_acl_id               = "acl-0c7cc82fb94a3b12d" -> null
+      - default_route_table_id               = "rtb-05e16d389e3dcfb32" -> null
+      - default_security_group_id            = "sg-0dd76f697a38daca9" -> null
+      - dhcp_options_id                      = "dopt-0dbb4611721e364dd" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-09f1cdd942ba14f3f" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-05e16d389e3dcfb32" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "210041263845" -> null
+      - region                               = "ap-southeast-2" -> null
+      - tags                                 = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-vpc"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+      - tags_all                             = {
+          - "Assignment"  = "Ostad-Module-9"
+          - "Environment" = "module9"
+          - "ManagedBy"   = "Terraform"
+          - "Module"      = "vpc"
+          - "Name"        = "bazarbd-module9-vpc"
+          - "Owner"       = "arifuzzaman-hredoy"
+          - "Project"     = "bazarbd"
+          - "Repository"  = "DevOps-Module-9-Assignment"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 76 to destroy.
+
+Changes to Outputs:
+  - alb_dns_name             = "bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com" -> null
+  - alb_url                  = "http://bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com" -> null
+  - api_version_url          = "http://bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com/api/version" -> null
+  - asg_name                 = "bazarbd-module9-backend-asg" -> null
+  - db_address               = "bazarbd-module9-postgres.c7qquswkihzb.ap-southeast-2.rds.amazonaws.com" -> null
+  - db_secret_parameter_name = "/bazarbd-module9/db/password" -> null
+  - github_connection_arn    = "arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327" -> null
+  - github_connection_status = "see aws codestar-connections list-connections (PENDING until authorised in console)" -> null
+  - golden_ami_id_in_use     = "ami-0f275cb2ec7e0f8fe" -> null
+  - health_url               = "http://bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com/health" -> null
+  - pipeline_name            = "bazarbd-module9-pipeline" -> null
+  - target_group_arn         = "arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b" -> null
+  - vpc_id                   = "vpc-09f1cdd942ba14f3f" -> null
+aws_s3_bucket_versioning.pipeline_artifacts[0]: Destroying... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+aws_iam_role_policy_attachment.ssm_core: Destroying... [id=bazarbd-module9-ec2-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.vpc.aws_route_table_association.app["ap-southeast-2b"]: Destroying... [id=rtbassoc-060b6222da60ec051]
+aws_iam_role_policy_attachment.codedeploy_ec2[0]: Destroying... [id=bazarbd-module9-codedeploy-role/arn:aws:iam::aws:policy/service-role/AWSCodeDeployRole]
+module.vpc.aws_route_table_association.db["ap-southeast-2b"]: Destroying... [id=rtbassoc-01ea8e14e07777f48]
+module.security.aws_vpc_security_group_egress_rule.app_https: Destroying... [id=sgr-04c394bbd5de6c0ed]
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Destroying... [id=sgr-0f4be2bf19864f800]
+module.security.aws_vpc_security_group_ingress_rule.alb_https: Destroying... [id=sgr-0aceaebe9c3a030eb]
+aws_autoscaling_policy.cpu_target_tracking[0]: Destroying... [id=bazarbd-module9-cpu-target-tracking]
+module.alb.aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:listener/app/bazarbd-module9/a314797b28f28f4e/84dad663b8c7ece7]
+module.alb.aws_lb_listener.http: Destruction complete after 0s
+module.security.aws_vpc_security_group_egress_rule.app_dns_tcp: Destroying... [id=sgr-0d833a6f266544cdb]
+module.security.aws_vpc_security_group_egress_rule.app_https: Destruction complete after 0s
+aws_s3_bucket_versioning.pipeline_artifacts[0]: Destruction complete after 0s
+module.security.aws_vpc_security_group_ingress_rule.alb_https: Destruction complete after 0s
+aws_iam_role_policy.codedeploy_extra[0]: Destroying... [id=bazarbd-module9-codedeploy-role:bazarbd-module9-codedeploy-inline]
+aws_iam_role_policy.codebuild[0]: Destroying... [id=bazarbd-module9-codebuild-role:bazarbd-module9-codebuild-inline]
+module.security.aws_vpc_security_group_egress_rule.app_http: Destroying... [id=sgr-009e88cc0c489ebdc]
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Destruction complete after 1s
+aws_codepipeline.bazarbd[0]: Destroying... [id=bazarbd-module9-pipeline]
+module.vpc.aws_route_table_association.app["ap-southeast-2b"]: Destruction complete after 1s
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Destroying... [id=sgr-0545601e239048031]
+aws_autoscaling_policy.cpu_target_tracking[0]: Destruction complete after 1s
+aws_s3_bucket_public_access_block.pipeline_artifacts[0]: Destroying... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+module.vpc.aws_route_table_association.db["ap-southeast-2b"]: Destruction complete after 1s
+module.vpc.aws_route_table_association.app["ap-southeast-2a"]: Destroying... [id=rtbassoc-086dd3d7f08a0979f]
+aws_iam_role_policy_attachment.codedeploy_ec2[0]: Destruction complete after 1s
+module.vpc.aws_route_table_association.public["ap-southeast-2a"]: Destroying... [id=rtbassoc-058435a691445daf4]
+aws_iam_role_policy_attachment.ssm_core: Destruction complete after 1s
+aws_codestarconnections_connection.github: Destroying... [id=arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327]
+module.security.aws_vpc_security_group_egress_rule.app_dns_tcp: Destruction complete after 1s
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Destroying... [id=sgr-095ecd90128b51a6c]
+module.security.aws_vpc_security_group_egress_rule.app_http: Destruction complete after 0s
+module.security.aws_vpc_security_group_ingress_rule.bastion_ssh: Destroying... [id=sgr-0668e1a7784672034]
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Destruction complete after 0s
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Destroying... [id=sgr-0a2e76877e3b78723]
+aws_iam_role_policy.codedeploy_extra[0]: Destruction complete after 1s
+module.security.aws_vpc_security_group_egress_rule.app_dns_udp: Destroying... [id=sgr-04bbc7c27b64ad5bc]
+aws_iam_role_policy.codebuild[0]: Destruction complete after 0s
+module.security.aws_vpc_security_group_egress_rule.bastion_http: Destroying... [id=sgr-0ed82118345cc8f9b]
+module.vpc.aws_route_table_association.app["ap-southeast-2a"]: Destruction complete after 0s
+module.security.aws_vpc_security_group_egress_rule.bastion_dns_tcp: Destroying... [id=sgr-0d38c99943bca7635]
+aws_s3_bucket_public_access_block.pipeline_artifacts[0]: Destruction complete after 0s
+module.vpc.aws_route_table_association.db["ap-southeast-2a"]: Destroying... [id=rtbassoc-01d7975bd3ce8c3eb]
+aws_codepipeline.bazarbd[0]: Destruction complete after 0s
+aws_s3_bucket_server_side_encryption_configuration.pipeline_artifacts[0]: Destroying... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Destruction complete after 0s
+module.security.aws_vpc_security_group_ingress_rule.bastion_ssh: Destruction complete after 0s
+aws_codestarconnections_connection.github: Destruction complete after 0s
+aws_iam_role_policy.instance: Destroying... [id=bazarbd-module9-ec2-role:bazarbd-module9-ec2-inline]
+aws_iam_role_policy.pipeline[0]: Destroying... [id=bazarbd-module9-codepipeline-role:bazarbd-module9-codepipeline-inline]
+module.security.aws_vpc_security_group_egress_rule.bastion_https: Destroying... [id=sgr-0c8ccde34660b1423]
+module.vpc.aws_route_table_association.public["ap-southeast-2a"]: Destruction complete after 0s
+module.security.aws_vpc_security_group_egress_rule.db_no_egress: Destroying... [id=sgr-0ea63b5cd5931ed6a]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Destruction complete after 0s
+module.vpc.aws_route_table_association.public["ap-southeast-2b"]: Destroying... [id=rtbassoc-0e1d2b403261bbb17]
+module.security.aws_vpc_security_group_egress_rule.app_dns_udp: Destruction complete after 0s
+module.security.aws_vpc_security_group_egress_rule.bastion_ssh_to_app: Destroying... [id=sgr-07f0d0243dcfca28a]
+aws_iam_role_policy.instance: Destruction complete after 1s
+module.security.aws_vpc_security_group_ingress_rule.app_ssh_from_bastion: Destroying... [id=sgr-0e2eff97aa5b0f420]
+aws_iam_role_policy.pipeline[0]: Destruction complete after 1s
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Destroying... [id=sgr-0304b1693f8fbe8a8]
+module.security.aws_vpc_security_group_egress_rule.bastion_dns_tcp: Destruction complete after 1s
+module.security.aws_vpc_security_group_egress_rule.bastion_dns_udp: Destroying... [id=sgr-04698240a7b9b73b8]
+module.security.aws_vpc_security_group_egress_rule.bastion_http: Destruction complete after 1s
+module.alb.aws_lb.this: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:loadbalancer/app/bazarbd-module9/a314797b28f28f4e]
+module.security.aws_vpc_security_group_egress_rule.bastion_https: Destruction complete after 1s
+module.vpc.aws_route_table.app["ap-southeast-2a"]: Destroying... [id=rtb-028b268c2479473e2]
+aws_s3_bucket_server_side_encryption_configuration.pipeline_artifacts[0]: Destruction complete after 1s
+module.security.aws_vpc_security_group_egress_rule.db_no_egress: Destruction complete after 1s
+module.vpc.aws_route_table.app["ap-southeast-2b"]: Destroying... [id=rtb-0548abfe14ec52784]
+aws_codedeploy_deployment_group.backend[0]: Destroying... [id=d4452647-1705-4e94-9eef-5ee435a5a700]
+module.security.aws_vpc_security_group_egress_rule.bastion_ssh_to_app: Destruction complete after 1s
+aws_codebuild_project.backend[0]: Destroying... [id=arn:aws:codebuild:ap-southeast-2:210041263845:project/bazarbd-module9-build]
+module.vpc.aws_route_table_association.db["ap-southeast-2a"]: Destruction complete after 1s
+aws_iam_role.pipeline[0]: Destroying... [id=bazarbd-module9-codepipeline-role]
+module.vpc.aws_route_table_association.public["ap-southeast-2b"]: Destruction complete after 1s
+aws_s3_bucket.pipeline_artifacts[0]: Destroying... [id=bazarbd-module9-pipeline-artifacts-fdaf60ff]
+module.security.aws_vpc_security_group_ingress_rule.app_ssh_from_bastion: Destruction complete after 0s
+module.vpc.aws_route_table.db: Destroying... [id=rtb-08c02baa52df4880d]
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Destruction complete after 0s
+module.security.aws_vpc_security_group_egress_rule.bastion_dns_udp: Destruction complete after 0s
+module.vpc.aws_route_table.public: Destroying... [id=rtb-05d58d7e041a0200c]
+module.security.aws_security_group.bastion: Destroying... [id=sg-03a876b548c14fab7]
+aws_codebuild_project.backend[0]: Destruction complete after 1s
+aws_iam_role.codebuild[0]: Destroying... [id=bazarbd-module9-codebuild-role]
+module.vpc.aws_route_table.app["ap-southeast-2a"]: Destruction complete after 1s
+aws_codedeploy_deployment_group.backend[0]: Destruction complete after 1s
+aws_autoscaling_attachment.backend[0]: Destroying... [id=bazarbd-module9-backend-asg-20261212065323549700000001]
+aws_iam_role.codedeploy[0]: Destroying... [id=bazarbd-module9-codedeploy-role]
+module.vpc.aws_route_table.app["ap-southeast-2b"]: Destruction complete after 1s
+aws_codedeploy_app.backend[0]: Destroying... [id=959d795a-4500-40cb-8cdc-3dbf309b5d6b:bazarbd-module9-backend]
+aws_iam_role.pipeline[0]: Destruction complete after 1s
+module.vpc.aws_nat_gateway.this["ap-southeast-2b"]: Destroying... [id=nat-04ea7ae513c2ffb07]
+aws_codedeploy_app.backend[0]: Destruction complete after 0s
+module.vpc.aws_route_table.db: Destruction complete after 1s
+aws_autoscaling_attachment.backend[0]: Destruction complete after 0s
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Destroying... [id=nat-07f4ee52efbb78f44]
+module.vpc.aws_route_table.public: Destruction complete after 1s
+aws_autoscaling_group.backend[0]: Destroying... [id=bazarbd-module9-backend-asg]
+module.security.aws_security_group.bastion: Destruction complete after 1s
+aws_iam_role.codebuild[0]: Destruction complete after 1s
+aws_s3_bucket.pipeline_artifacts[0]: Destruction complete after 2s
+random_id.pipeline_bucket[0]: Destroying... [id=_a9g_w]
+random_id.pipeline_bucket[0]: Destruction complete after 0s
+aws_iam_role.codedeploy[0]: Destruction complete after 1s
+module.alb.aws_lb.this: Still destroying... [id=arn:aws:elasticloadbalancing:ap-southea...r/app/bazarbd-module9/a314797b28f28f4e, 00m10s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2b"]: Still destroying... [id=nat-04ea7ae513c2ffb07, 00m10s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Still destroying... [id=nat-07f4ee52efbb78f44, 00m10s elapsed]
+aws_autoscaling_group.backend[0]: Still destroying... [id=bazarbd-module9-backend-asg, 00m10s elapsed]
+module.alb.aws_lb.this: Destruction complete after 17s
+module.security.aws_security_group.alb: Destroying... [id=sg-03135f4ea6b1e5c97]
+module.security.aws_security_group.alb: Destruction complete after 1s
+module.vpc.aws_nat_gateway.this["ap-southeast-2b"]: Still destroying... [id=nat-04ea7ae513c2ffb07, 00m20s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Still destroying... [id=nat-07f4ee52efbb78f44, 00m20s elapsed]
+aws_autoscaling_group.backend[0]: Still destroying... [id=bazarbd-module9-backend-asg, 00m20s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2b"]: Still destroying... [id=nat-04ea7ae513c2ffb07, 00m30s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Still destroying... [id=nat-07f4ee52efbb78f44, 00m30s elapsed]
+aws_autoscaling_group.backend[0]: Still destroying... [id=bazarbd-module9-backend-asg, 00m30s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2b"]: Still destroying... [id=nat-04ea7ae513c2ffb07, 00m40s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Still destroying... [id=nat-07f4ee52efbb78f44, 00m40s elapsed]
+aws_autoscaling_group.backend[0]: Still destroying... [id=bazarbd-module9-backend-asg, 00m40s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2b"]: Still destroying... [id=nat-04ea7ae513c2ffb07, 00m50s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Still destroying... [id=nat-07f4ee52efbb78f44, 00m50s elapsed]
+aws_autoscaling_group.backend[0]: Still destroying... [id=bazarbd-module9-backend-asg, 00m50s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2b"]: Still destroying... [id=nat-04ea7ae513c2ffb07, 01m00s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Still destroying... [id=nat-07f4ee52efbb78f44, 01m00s elapsed]
+aws_autoscaling_group.backend[0]: Still destroying... [id=bazarbd-module9-backend-asg, 01m00s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2b"]: Destruction complete after 1m1s
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Still destroying... [id=nat-07f4ee52efbb78f44, 01m10s elapsed]
+aws_autoscaling_group.backend[0]: Still destroying... [id=bazarbd-module9-backend-asg, 01m10s elapsed]
+module.vpc.aws_nat_gateway.this["ap-southeast-2a"]: Destruction complete after 1m12s
+module.vpc.aws_internet_gateway.this: Destroying... [id=igw-07e50f7f024811aab]
+module.vpc.aws_eip.nat["ap-southeast-2b"]: Destroying... [id=eipalloc-04c92c74914f62666]
+module.vpc.aws_eip.nat["ap-southeast-2a"]: Destroying... [id=eipalloc-02c6e97ab2d2ef05d]
+module.vpc.aws_subnet.public["ap-southeast-2b"]: Destroying... [id=subnet-07406b839f165a209]
+module.vpc.aws_subnet.public["ap-southeast-2a"]: Destroying... [id=subnet-054ab4388d93c9607]
+module.vpc.aws_subnet.public["ap-southeast-2a"]: Destruction complete after 1s
+module.vpc.aws_subnet.public["ap-southeast-2b"]: Destruction complete after 1s
+module.vpc.aws_internet_gateway.this: Destruction complete after 1s
+module.vpc.aws_eip.nat["ap-southeast-2a"]: Destruction complete after 1s
+module.vpc.aws_eip.nat["ap-southeast-2b"]: Destruction complete after 1s
+aws_autoscaling_group.backend[0]: Still destroying... [id=bazarbd-module9-backend-asg, 01m20s elapsed]
+aws_autoscaling_group.backend[0]: Still destroying... [id=bazarbd-module9-backend-asg, 01m30s elapsed]
+aws_autoscaling_group.backend[0]: Still destroying... [id=bazarbd-module9-backend-asg, 01m40s elapsed]
+aws_autoscaling_group.backend[0]: Destruction complete after 1m42s
+module.vpc.aws_subnet.app["ap-southeast-2b"]: Destroying... [id=subnet-0e1df42e0fd23af50]
+module.vpc.aws_subnet.app["ap-southeast-2a"]: Destroying... [id=subnet-07e27561e61e0ac57]
+aws_launch_template.backend[0]: Destroying... [id=lt-00e76292769663674]
+aws_launch_template.backend[0]: Destruction complete after 0s
+module.rds.aws_ssm_parameter.db_password: Destroying... [id=/bazarbd-module9/db/password]
+aws_iam_instance_profile.instance: Destroying... [id=bazarbd-module9-ec2-profile]
+module.alb.aws_lb_target_group.app: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b]
+module.rds.aws_db_instance.this: Destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU]
+module.security.aws_security_group.app: Destroying... [id=sg-0948afd255c73b965]
+module.vpc.aws_subnet.app["ap-southeast-2b"]: Destruction complete after 0s
+module.vpc.aws_subnet.app["ap-southeast-2a"]: Destruction complete after 0s
+module.alb.aws_lb_target_group.app: Destruction complete after 1s
+module.rds.aws_ssm_parameter.db_password: Destruction complete after 1s
+module.security.aws_security_group.app: Destruction complete after 1s
+aws_iam_instance_profile.instance: Destruction complete after 1s
+aws_iam_role.instance: Destroying... [id=bazarbd-module9-ec2-role]
+aws_iam_role.instance: Destruction complete after 2s
+module.rds.aws_db_instance.this: Still destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU, 00m10s elapsed]
+module.rds.aws_db_instance.this: Still destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU, 00m20s elapsed]
+module.rds.aws_db_instance.this: Still destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU, 00m30s elapsed]
+module.rds.aws_db_instance.this: Still destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU, 00m40s elapsed]
+module.rds.aws_db_instance.this: Still destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU, 00m50s elapsed]
+module.rds.aws_db_instance.this: Still destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU, 01m00s elapsed]
+module.rds.aws_db_instance.this: Still destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU, 01m10s elapsed]
+module.rds.aws_db_instance.this: Still destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU, 01m20s elapsed]
+module.rds.aws_db_instance.this: Still destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU, 01m30s elapsed]
+module.rds.aws_db_instance.this: Still destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU, 01m40s elapsed]
+module.rds.aws_db_instance.this: Still destroying... [id=db-BWUPQMCSMHJON4XSPRSV7KXKNU, 01m50s elapsed]
+module.rds.aws_db_instance.this: Destruction complete after 1m54s
+module.rds.aws_db_subnet_group.this: Destroying... [id=bazarbd-module9-db-subnets]
+module.security.aws_security_group.db: Destroying... [id=sg-032129dd722d6624f]
+module.rds.random_password.db: Destroying... [id=none]
+module.rds.random_password.db: Destruction complete after 0s
+module.rds.aws_db_subnet_group.this: Destruction complete after 0s
+module.vpc.aws_subnet.db["ap-southeast-2a"]: Destroying... [id=subnet-03b4ea28aaedbb836]
+module.vpc.aws_subnet.db["ap-southeast-2b"]: Destroying... [id=subnet-01613ab369191d894]
+module.vpc.aws_subnet.db["ap-southeast-2a"]: Destruction complete after 1s
+module.vpc.aws_subnet.db["ap-southeast-2b"]: Destruction complete after 1s
+module.security.aws_security_group.db: Destruction complete after 1s
+module.vpc.aws_vpc.this: Destroying... [id=vpc-09f1cdd942ba14f3f]
+module.vpc.aws_vpc.this: Destruction complete after 1s
+
+Destroy complete! Resources: 76 destroyed.

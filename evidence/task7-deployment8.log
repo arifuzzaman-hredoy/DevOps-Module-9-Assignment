@@ -1,0 +1,24 @@
+{
+    "deploymentId": "d-6I30PDVAM"
+}
+15:29:42 deployment=d-6I30PDVAM status=InProgress
+15:30:10 deployment=d-6I30PDVAM status=InProgress
+15:30:36 deployment=d-6I30PDVAM status=InProgress
+15:31:03 deployment=d-6I30PDVAM status=InProgress
+15:31:30 deployment=d-6I30PDVAM status=InProgress
+15:31:57 deployment=d-6I30PDVAM status=InProgress
+15:32:23 deployment=d-6I30PDVAM status=InProgress
+15:32:50 deployment=d-6I30PDVAM status=InProgress
+15:33:18 deployment=d-6I30PDVAM status=Succeeded
+{
+    "Status": "Succeeded",
+    "Overview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 2,
+        "Failed": 0,
+        "Skipped": 0,
+        "Ready": 0
+    },
+    "Error": null
+}

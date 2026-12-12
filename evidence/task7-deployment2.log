@@ -1,0 +1,20 @@
+{
+    "deploymentId": "d-4RSJTZTAM"
+}
+14:26:03 deployment=d-4RSJTZTAM status=InProgress
+14:26:25 deployment=d-4RSJTZTAM status=Failed
+{
+    "Status": "Failed",
+    "Overview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 0,
+        "Failed": 1,
+        "Skipped": 1,
+        "Ready": 0
+    },
+    "Error": {
+        "code": "HEALTH_CONSTRAINTS",
+        "message": "The overall deployment failed because too many individual instances failed deployment, too few healthy instances are available for deployment, or some instances in your deployment group are experiencing problems."
+    }
+}

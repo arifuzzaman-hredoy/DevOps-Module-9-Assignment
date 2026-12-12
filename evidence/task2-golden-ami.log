@@ -1,0 +1,51 @@
+Task 2 - Golden AMI builder verification
+builder=i-0c3b91a0428485977 public_ip=3.27.193.93
+GET /health -> {"status":"healthy","service":"bazarbd-backend"}
+GET /api/version -> {"az":"ap-southeast-2a","instance_id":"i-0c3b91a0428485977","service":"bazarbd-backend","status":"ok","version":"v1"}
+GET /ready -> {"status":"ready","service":"bazarbd-backend"}
++ systemctl stop bazarbd-backend
++ systemctl disable bazarbd-backend
+Removed "/etc/systemd/system/multi-user.target.wants/bazarbd-backend.service".
++ rm -f /etc/bazarbd/backend.env
++ rm -rf /opt/bazarbd/src
++ rm -rf /root/.cargo /root/.rustup /home/ec2-user/.cargo /home/ec2-user/.rustup
++ rm -rf /tmp/bazarbd-builder-ready /tmp/codedeploy-agent.update.log /tmp/codedeploy-install /tmp/prepare-golden-ami.sh /tmp/systemd-private-c5913de405aa4168826b6bd8a5d846b6-chronyd.service-delgo2 /tmp/systemd-private-c5913de405aa4168826b6bd8a5d846b6-dbus-broker.service-nVcFMH /tmp/systemd-private-c5913de405aa4168826b6bd8a5d846b6-policy-routes@ens5.service-EZhOl8 /tmp/systemd-private-c5913de405aa4168826b6bd8a5d846b6-systemd-logind.service-wDj6WA /tmp/systemd-private-c5913de405aa4168826b6bd8a5d846b6-systemd-resolved.service-CRwmF4 /var/tmp/cloud-init /var/tmp/systemd-private-c5913de405aa4168826b6bd8a5d846b6-chronyd.service-MBA1QH /var/tmp/systemd-private-c5913de405aa4168826b6bd8a5d846b6-dbus-broker.service-9eot6Y /var/tmp/systemd-private-c5913de405aa4168826b6bd8a5d846b6-policy-routes@ens5.service-1AFVsk /var/tmp/systemd-private-c5913de405aa4168826b6bd8a5d846b6-systemd-logind.service-7NnBiG /var/tmp/systemd-private-c5913de405aa4168826b6bd8a5d846b6-systemd-resolved.service-5LbLgx
++ history -c
++ rm -f /root/.bash_history /home/ec2-user/.bash_history
++ journalctl --vacuum-time=1s
+Vacuuming done, freed 0B of archived journals from /var/log/journal.
+Vacuuming done, freed 0B of archived journals from /run/log/journal.
+Vacuuming done, freed 0B of archived journals from /var/log/journal/ec2c93e73bce3b8ce622aed490dabdfd.
++ find /var/log -type f -name '*.log' -exec truncate -s 0 '{}' ';'
++ rm -f /var/log/bazarbd-builder.log
++ rm -f /etc/ssh/ssh_host_ecdsa_key /etc/ssh/ssh_host_ecdsa_key.pub /etc/ssh/ssh_host_ed25519_key /etc/ssh/ssh_host_ed25519_key.pub
++ rm -f /tmp/bazarbd-builder-ready
++ cloud-init clean --logs
+=== Golden AMI contents check ===
++ echo '=== Golden AMI contents check ==='
++ ls -lh /opt/bazarbd/bazarbd-backend
++ systemctl is-enabled codedeploy-agent
+-rwxr-xr-x. 1 bazarbd bazarbd 8.9M Dec 12 06:24 /opt/bazarbd/bazarbd-backend
++ systemctl is-enabled bazarbd-backend
+enabled
+disabled
+bazarbd-backend disabled (expected: user_data enables it)
+backend.env absent (expected: no secrets baked in)
++ echo 'bazarbd-backend disabled (expected: user_data enables it)'
++ test '!' -f /etc/bazarbd/backend.env
++ echo 'backend.env absent (expected: no secrets baked in)'
++ df -h /
++ echo PREPARED_FOR_AMI
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   30G  6.3G   24G  21% /
+PREPARED_FOR_AMI
+{
+    "ImageId": "ami-0f275cb2ec7e0f8fe"
+}
+{
+    "Id": "ami-0f275cb2ec7e0f8fe",
+    "Name": "bazarbd-golden-v1",
+    "State": "available",
+    "Created": "2026-12-12T06:43:37.000Z",
+    "Snapshot": "snap-04eac3eb46100b0b0"
+}

@@ -1,0 +1,13 @@
+{
+    "deploymentId": "d-GXZ2SHUAM"
+}
+14:08:22 deployment=d-GXZ2SHUAM status=InProgress
+14:08:44 deployment=d-GXZ2SHUAM status=Failed
+{
+    "Status": "Failed",
+    "Group": "bazarbd-module9-backend-asg-dg",
+    "Config": "CodeDeployDefault.OneAtATime",
+    "Instances": null,
+    "Error": "The overall deployment failed because too many individual instances failed deployment, too few healthy instances are available for deployment, or some instances in your deployment group are experiencing problems."
+}
+null

@@ -1,0 +1,66 @@
+TASK curl-loop start=2026-12-12T15:29:21.1592867+06:00 url=http://bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com/api/version interval=1s max=1500s
+15:29:21 #1 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:23 #2 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:24 #3 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:25 #4 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:27 #5 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:28 #6 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:29 #7 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:31 #8 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:32 #9 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:34 #10 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:35 #11 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:36 #12 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:38 #13 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:39 #14 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:40 #15 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:42 #16 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:43 #17 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:44 #18 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:46 #19 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:47 #20 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:49 #21 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:50 #22 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:51 #23 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:53 #24 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:54 #25 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:29:55 #26 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:57 #27 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:29:58 #28 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:30:00 #29 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:30:01 #30 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:30:02 #31 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:30:04 #32 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:30:05 #33 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:30:06 #34 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:30:08 #35 HTTP 200 version=v1 instance=i-018fccae17ae156a3
+15:30:09 #36 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:30:11 #37 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:30:12 #38 FAILED HTTP 502 version=- instance=-
+15:30:13 #39 FAILED HTTP 502 version=- instance=-
+15:30:15 #40 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:30:16 #41 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:30:18 #42 HTTP 200 version=v2 instance=i-018fccae17ae156a3
+... (second instance stop instant below) ...
+15:31:54 #113 HTTP 200 version=v2 instance=i-018fccae17ae156a3
+15:31:56 #114 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:31:57 #115 HTTP 200 version=v2 instance=i-018fccae17ae156a3
+15:31:58 #116 HTTP 200 version=v1 instance=i-017a8eb4c18afc128
+15:32:00 #117 HTTP 200 version=v2 instance=i-018fccae17ae156a3
+15:32:01 #118 FAILED HTTP 502 version=- instance=-
+15:32:02 #119 HTTP 200 version=v2 instance=i-018fccae17ae156a3
+15:32:04 #120 HTTP 200 version=v2 instance=i-017a8eb4c18afc128
+15:32:05 #121 HTTP 200 version=v2 instance=i-017a8eb4c18afc128
+15:32:06 #122 HTTP 200 version=v2 instance=i-018fccae17ae156a3
+15:32:08 #123 HTTP 200 version=v2 instance=i-017a8eb4c18afc128
+15:32:09 #124 HTTP 200 version=v2 instance=i-018fccae17ae156a3
+15:32:10 #125 HTTP 200 version=v2 instance=i-018fccae17ae156a3
+... (post-deployment + Task 8 scale-out: all-200 v2) ...
+15:54:11 #1084 HTTP 200 version=v2 instance=i-018fccae17ae156a3
+15:54:13 #1085 HTTP 200 version=v2 instance=i-017a8eb4c18afc128
+15:54:14 #1086 HTTP 200 version=v2 instance=i-018fccae17ae156a3
+15:54:15 #1087 HTTP 200 version=v2 instance=i-017a8eb4c18afc128
+15:54:17 #1088 HTTP 200 version=v2 instance=i-018fccae17ae156a3
+15:54:18 #1089 HTTP 200 version=v2 instance=i-017a8eb4c18afc128
+15:54:20 #1090 HTTP 200 version=v2 instance=i-017a8eb4c18afc128
+SUMMARY total=1090 failed=3 succeeded=1087 versions=v1=76,v2=1011 start=2026-12-12T15:29:21.1592867+06:00 end=2026-12-12T15:54:21.5101923+06:00

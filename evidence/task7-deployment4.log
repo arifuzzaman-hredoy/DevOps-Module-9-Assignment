@@ -1,0 +1,25 @@
+{
+    "deploymentId": "d-XO9YL7UAM"
+}
+14:51:07 deployment=d-XO9YL7UAM status=InProgress
+14:51:28 deployment=d-XO9YL7UAM status=InProgress
+14:51:50 deployment=d-XO9YL7UAM status=InProgress
+14:52:11 deployment=d-XO9YL7UAM status=InProgress
+14:52:33 deployment=d-XO9YL7UAM status=InProgress
+14:52:54 deployment=d-XO9YL7UAM status=InProgress
+14:53:16 deployment=d-XO9YL7UAM status=Failed
+{
+    "Status": "Failed",
+    "Overview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 0,
+        "Failed": 1,
+        "Skipped": 1,
+        "Ready": 0
+    },
+    "Error": {
+        "code": "HEALTH_CONSTRAINTS",
+        "message": "The overall deployment failed because too many individual instances failed deployment, too few healthy instances are available for deployment, or some instances in your deployment group are experiencing problems."
+    }
+}

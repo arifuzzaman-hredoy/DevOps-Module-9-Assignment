@@ -1,0 +1,185 @@
+12:54:55 Source/GitHub_Source=Succeeded {"ProviderType":"GitHub","CommitMessage":"Fix IMDSv2 headers + HOME for cloud-init, builder SG CGNAT range, Task 2 evidence (Golden AMI ami-0f275cb2ec7e0f8fe)"} | Build/CodeBuild_Backend=Failed  | Deploy/CodeDeploy_ASG= 
+EXECUTION_Failed
+BUILD=None
+
+aws: [ERROR]: An error occurred (ParamValidation): Bad value for --query builds[0].{Status:buildStatus,Phases:phases[].{Type:phaseType,Status:phaseStatus,Context:context,Duration:(endTime-startTime)},Log:logs.cloudWatchLogsLogStream,SourceVersion:sourceVersion}: Bad jmespath expression: Unknown token '-':
+builds[0].{Status:buildStatus,Phases:phases[].{Type:phaseType,Status:phaseStatus,Context:context,Duration:(endTime-startTime)},Log:logs.cloudWatchLogsLogStream,SourceVersion:sourceVersion}
+                                                                                                                  ^
+{
+    "pipelineName": "bazarbd-module9-pipeline",
+    "pipelineVersion": 1,
+    "stageStates": [
+        {
+            "stageName": "Source",
+            "inboundExecutions": [],
+            "inboundTransitionState": {
+                "enabled": true
+            },
+            "actionStates": [
+                {
+                    "actionName": "GitHub_Source",
+                    "currentRevision": {
+                        "revisionId": "beb15efd399c4751aa4f77b4549988b9b45afdae"
+                    },
+                    "latestExecution": {
+                        "actionExecutionId": "46a1836e-99df-4d2d-a525-776a09c6f1cb",
+                        "status": "Succeeded",
+                        "summary": "{\"ProviderType\":\"GitHub\",\"CommitMessage\":\"Fix IMDSv2 headers + HOME for cloud-init, builder SG CGNAT range, Task 2 evidence (Golden AMI ami-0f275cb2ec7e0f8fe)\"}",
+                        "lastStatusChange": "2026-12-12T12:54:33.104000+06:00",
+                        "externalExecutionId": "beb15efd399c4751aa4f77b4549988b9b45afdae"
+                    },
+                    "entityUrl": "https://ap-southeast-2.console.aws.amazon.com/codesuite/settings/connections/redirect?connectionArn=arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327&referenceType=BRANCH&FullRepositoryId=arifuzzaman-hredoy/DevOps-Module-9-Assignment&Branch=main",
+                    "revisionUrl": "https://ap-southeast-2.console.aws.amazon.com/codesuite/settings/connections/redirect?connectionArn=arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327&referenceType=COMMIT&FullRepositoryId=arifuzzaman-hredoy/DevOps-Module-9-Assignment&Commit=beb15efd399c4751aa4f77b4549988b9b45afdae"
+                }
+            ],
+            "latestExecution": {
+                "pipelineExecutionId": "15f1f37e-7851-4e94-8b12-590bdc16c102",
+                "status": "Succeeded"
+            }
+        },
+        {
+            "stageName": "Build",
+            "inboundExecutions": [],
+            "inboundTransitionState": {
+                "enabled": true
+            },
+            "actionStates": [
+                {
+                    "actionName": "CodeBuild_Backend",
+                    "latestExecution": {
+                        "actionExecutionId": "4ff67a46-06fd-4989-a889-50a01cd8e6b3",
+                        "status": "Failed",
+                        "lastStatusChange": "2026-12-12T12:54:34.470000+06:00",
+                        "errorDetails": {
+                            "code": "JobFailed",
+                            "message": "Error calling startBuild: Cannot have more than 0 builds in queue for the account. The account's limit of concurrently running builds is 0 for this build's environment type and compute type. To raise it, request a quota increase in Service Quotas or contact AWS Support. (Service: AWSCodeBuild; Status Code: 400; Error Code: AccountLimitExceededException; Request ID: de3ca18a-2203-4d45-991d-35b966f50ed7; Proxy: null)"
+                        }
+                    },
+                    "entityUrl": "https://console.aws.amazon.com/codebuild/home?region=ap-southeast-2#/projects/bazarbd-module9-build/view"
+                }
+            ],
+            "latestExecution": {
+                "pipelineExecutionId": "15f1f37e-7851-4e94-8b12-590bdc16c102",
+                "status": "Failed"
+            }
+        },
+        {
+            "stageName": "Deploy",
+            "inboundExecutions": [],
+            "inboundTransitionState": {
+                "enabled": true
+            },
+            "actionStates": [
+                {
+                    "actionName": "CodeDeploy_ASG",
+                    "entityUrl": "https://console.aws.amazon.com/codedeploy/home?region=ap-southeast-2#/applications/bazarbd-module9-backend"
+                }
+            ]
+        }
+    ],
+    "created": "2026-12-12T12:53:27.863000+06:00",
+    "updated": "2026-12-12T12:53:27.863000+06:00"
+}
+{
+    "RequestedQuota": {
+        "Id": "e08ebed36ba9456aa48ffdfb080eb369wXCRgqDR",
+        "ServiceCode": "codebuild",
+        "ServiceName": "AWS CodeBuild",
+        "QuotaCode": "L-9D07B6EF",
+        "QuotaName": "Concurrently running builds for Linux/Small environment",
+        "DesiredValue": 5.0,
+        "Status": "PENDING",
+        "Created": "2026-12-12T12:55:36.464000+06:00",
+        "Requester": "{\"accountId\":\"210041263845\",\"callerArn\":\"arn:aws:iam::210041263845:user/Hredoy\"}",
+        "QuotaArn": "arn:aws:servicequotas:ap-southeast-2:210041263845:codebuild/L-9D07B6EF",
+        "GlobalQuota": false,
+        "Unit": "None",
+        "QuotaRequestedAtLevel": "ACCOUNT"
+    }
+}
+13:06:38 quota=CASE_OPENED
+13:07:41 quota=CASE_OPENED
+13:08:43 quota=CASE_OPENED
+13:09:44 quota=CASE_OPENED
+13:10:46 quota=CASE_OPENED
+13:12:12 quota=
+13:13:39 quota=
+13:14:42 quota=
+13:15:45 quota=CASE_OPENED
+13:17:23 quota=CASE_OPENED
+13:18:25 quota=CASE_OPENED
+13:19:27 quota=CASE_OPENED
+13:20:29 quota=CASE_OPENED
+13:21:31 quota=CASE_OPENED
+13:22:34 quota=CASE_OPENED
+13:23:36 quota=CASE_OPENED
+13:24:38 quota=CASE_OPENED
+13:25:40 quota=CASE_OPENED
+13:26:42 quota=CASE_OPENED
+13:27:43 quota=CASE_OPENED
+13:28:46 quota=CASE_OPENED
+13:29:51 quota=CASE_OPENED
+13:30:54 quota=CASE_OPENED
+13:31:57 quota=CASE_OPENED
+13:32:59 quota=CASE_OPENED
+13:34:00 quota=CASE_OPENED
+13:35:02 quota=CASE_OPENED
+13:36:04 quota=CASE_OPENED
+13:37:06 quota=CASE_OPENED
+13:38:07 quota=CASE_OPENED
+13:39:09 quota=CASE_OPENED
+13:40:11 quota=CASE_OPENED
+13:41:13 quota=CASE_OPENED
+13:42:14 quota=CASE_OPENED
+13:43:16 quota=CASE_OPENED
+13:44:18 quota=CASE_OPENED
+13:45:20 quota=CASE_OPENED
+13:46:22 quota=CASE_OPENED
+13:47:24 quota=CASE_OPENED
+13:48:26 quota=CASE_OPENED
+13:49:28 quota=CASE_OPENED
+13:50:29 quota=CASE_OPENED
+13:51:31 quota=CASE_OPENED
+13:52:33 quota=CASE_OPENED
+13:53:34 quota=CASE_OPENED
+13:54:36 quota=CASE_OPENED
+13:55:37 quota=CASE_OPENED
+13:56:39 quota=CASE_OPENED
+13:57:40 quota=CASE_OPENED
+13:58:42 quota=CASE_OPENED
+13:59:44 quota=CASE_OPENED
+14:00:45 quota=CASE_OPENED
+14:01:47 quota=CASE_OPENED
+14:02:50 quota=CASE_OPENED
+14:03:52 quota=CASE_OPENED
+14:04:55 quota=CASE_OPENED
+14:06:00 quota=CASE_OPENED
+14:07:03 quota=CASE_OPENED
+14:08:05 quota=CASE_OPENED
+14:09:07 quota=CASE_OPENED
+14:10:09 quota=CASE_OPENED
+14:11:11 quota=CASE_OPENED
+14:12:13 quota=CASE_OPENED
+14:13:15 quota=CASE_OPENED
+14:14:17 quota=CASE_OPENED
+14:15:19 quota=CASE_OPENED
+14:16:21 quota=CASE_OPENED
+14:17:23 quota=CASE_OPENED
+14:18:24 quota=CASE_OPENED
+14:19:26 quota=CASE_OPENED
+14:20:28 quota=CASE_OPENED
+14:21:30 quota=CASE_OPENED
+14:22:32 quota=CASE_OPENED
+14:23:34 quota=CASE_OPENED
+14:24:35 quota=CASE_OPENED
+14:25:37 quota=CASE_OPENED
+14:26:40 quota=CASE_OPENED
+14:27:41 quota=CASE_OPENED
+14:28:44 quota=CASE_OPENED
+14:29:46 quota=CASE_OPENED
+14:30:47 quota=CASE_OPENED
+14:31:49 quota=CASE_OPENED
+14:32:50 quota=CASE_OPENED
+14:33:52 quota=CASE_OPENED
+14:34:53 quota=CASE_OPENED
+14:35:55 quota=CASE_OPENED

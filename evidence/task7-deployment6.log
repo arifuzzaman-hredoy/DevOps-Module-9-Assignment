@@ -1,0 +1,20 @@
+{
+    "deploymentId": "d-17HBEEVAM"
+}
+15:06:26 deployment=d-17HBEEVAM status=InProgress
+15:06:52 deployment=d-17HBEEVAM status=InProgress
+15:07:19 deployment=d-17HBEEVAM status=InProgress
+15:07:46 deployment=d-17HBEEVAM status=InProgress
+15:08:12 deployment=d-17HBEEVAM status=Succeeded
+{
+    "Status": "Succeeded",
+    "Overview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 2,
+        "Failed": 0,
+        "Skipped": 0,
+        "Ready": 0
+    },
+    "Error": null
+}

@@ -1,0 +1,112 @@
+Task 8 scale-out start=2026-12-12T15:33:48.1826902+06:00
+15:33:52 desired=3 count=2 new= newHealth=
+15:34:24 desired=3 count=3 new=i-0d2e2af8b43d609bc newHealth=Healthy
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+15:35:48 auto-deployment=InProgress
+15:36:10 auto-deployment=Succeeded
+{
+    "Status": "Succeeded",
+    "Events": [
+        {
+            "Hook": "ApplicationStop",
+            "Status": "Succeeded"
+        },
+        {
+            "Hook": "DownloadBundle",
+            "Status": "Succeeded"
+        },
+        {
+            "Hook": "BeforeInstall",
+            "Status": "Succeeded"
+        },
+        {
+            "Hook": "Install",
+            "Status": "Succeeded"
+        },
+        {
+            "Hook": "AfterInstall",
+            "Status": "Succeeded"
+        },
+        {
+            "Hook": "ApplicationStart",
+            "Status": "Succeeded"
+        },
+        {
+            "Hook": "ValidateService",
+            "Status": "Succeeded"
+        }
+    ]
+}
+[
+    {
+        "Id": "i-0d2e2af8b43d609bc",
+        "State": "healthy"
+    },
+    {
+        "Id": "i-018fccae17ae156a3",
+        "State": "healthy"
+    },
+    {
+        "Id": "i-017a8eb4c18afc128",
+        "State": "healthy"
+    }
+]
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-0d2e2af8b43d609bc","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-0d2e2af8b43d609bc","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-0d2e2af8b43d609bc","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-0d2e2af8b43d609bc","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-0d2e2af8b43d609bc","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2b","instance_id":"i-018fccae17ae156a3","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-0d2e2af8b43d609bc","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-0d2e2af8b43d609bc","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-017a8eb4c18afc128","service":"bazarbd-backend","status":"ok","version":"v2"}
+{"az":"ap-southeast-2a","instance_id":"i-0d2e2af8b43d609bc","service":"bazarbd-backend","status":"ok","version":"v2"}

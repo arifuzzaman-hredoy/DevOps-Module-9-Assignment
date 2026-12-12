@@ -38,6 +38,8 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+# ...but labelled assignment evidence logs are deliverables, keep them.
+!evidence/*.log
 .vscode/
 .idea/
 

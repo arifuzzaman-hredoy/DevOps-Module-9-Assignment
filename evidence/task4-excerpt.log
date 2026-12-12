@@ -1,0 +1,97 @@
+Task 4 excerpt: terminate at 13:06:56 local (see task4-terminate.txt)
+TASK curl-loop start=2026-12-12T13:06:38.1305161+06:00 url=http://bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com/api/version interval=1s max=480s
+13:06:38 #1 HTTP 200 version=v1 instance=i-07cb9bfd7d12cab85
+13:06:39 #2 HTTP 200 version=v1 instance=i-07cb9bfd7d12cab85
+13:06:41 #3 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:06:42 #4 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:06:44 #5 HTTP 200 version=v1 instance=i-07cb9bfd7d12cab85
+13:06:45 #6 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:06:47 #7 HTTP 200 version=v1 instance=i-07cb9bfd7d12cab85
+13:06:48 #8 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:06:49 #9 HTTP 200 version=v1 instance=i-07cb9bfd7d12cab85
+13:06:51 #10 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:06:52 #11 HTTP 200 version=v1 instance=i-07cb9bfd7d12cab85
+13:06:54 #12 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:06:55 #13 HTTP 200 version=v1 instance=i-07cb9bfd7d12cab85
+13:06:56 #14 HTTP 200 version=v1 instance=i-07cb9bfd7d12cab85
+13:06:58 #15 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:06:59 #16 FAILED HTTP 502 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:01 #17 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:02 #18 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:04 #19 FAILED HTTP 502 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:05 #20 FAILED HTTP 502 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:07 #21 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:08 #22 FAILED HTTP 000 version=- instance=-
+13:07:19 #23 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:20 #24 FAILED HTTP 000 version=- instance=-
+13:07:32 #25 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:33 #26 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:34 #27 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:36 #28 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:37 #29 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:38 #30 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:40 #31 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:41 #32 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:43 #33 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:44 #34 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:45 #35 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:47 #36 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:48 #37 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:50 #38 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:51 #39 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:52 #40 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:54 #41 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:55 #42 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:56 #43 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:58 #44 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:07:59 #45 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:00 #46 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:02 #47 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:03 #48 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:05 #49 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:06 #50 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:08 #51 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:09 #52 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:10 #53 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:12 #54 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:13 #55 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:14 #56 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:16 #57 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:17 #58 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:18 #59 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:20 #60 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:21 #61 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:23 #62 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:24 #63 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:26 #64 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:27 #65 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:28 #66 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:30 #67 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:31 #68 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:32 #69 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:34 #70 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:35 #71 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:36 #72 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:38 #73 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:39 #74 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:41 #75 HTTP 200 version=v1 instance=i-05d236d02a639f730
+13:08:42 #76 HTTP 200 version=v1 instance=i-05d236d02a639f730
+13:08:44 #77 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:45 #78 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:46 #79 HTTP 200 version=v1 instance=i-05d236d02a639f730
+13:08:48 #80 HTTP 200 version=v1 instance=i-05d236d02a639f730
+13:08:49 #81 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:50 #82 HTTP 200 version=v1 instance=i-05d236d02a639f730
+13:08:52 #83 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:53 #84 HTTP 200 version=v1 instance=i-05d236d02a639f730
+13:08:55 #85 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:56 #86 HTTP 200 version=v1 instance=i-05d236d02a639f730
+13:08:58 #87 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:08:59 #88 HTTP 200 version=v1 instance=i-05d236d02a639f730
+13:09:00 #89 HTTP 200 version=v1 instance=i-0917a61e4d3a19a5e
+13:09:02 #90 HTTP 200 version=v1 instance=i-05d236d02a639f730
+
+13:08:41 #75 replacement i-05d236d02a639f730 joins rotation (both AZs serving from here)
+NOTE: after 13:10:59 the local ISP connection dropped (all HTTP 000 from client side);
+ALB target health stayed healthy/Healthy for both instances throughout (see task4-asg-activities.json).
+ASG activity 07:07:29Z: instance taken out of service (terminated) -> launched replacement i-05d236d02a639f730

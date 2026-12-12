@@ -45,9 +45,10 @@ if [ -n "${TG_ARN:-}" ] && [ "$TG_ARN" != "None" ]; then
     --targets Id="$INSTANCE_ID" >/dev/null || true
   # Let the deregistration propagate to all ALB nodes and in-flight
   # connections drain (TG deregistration_delay=30s) while this instance
-  # is still serving - stops the routing race seen in attempts 4-5
-  # (attempt 5 with 5s still produced 2x 502 probes at the stop instant).
-  sleep 10
+  # is still serving. Attempts with 5s/10s settles still produced 1-2
+  # 502 probes at the stop instant (LB propagation race), so wait out
+  # the full deregistration delay before stopping the service.
+  sleep 30
   for _try in $(seq 1 12); do
     STATE=$(aws elbv2 describe-target-health --region "$REGION" --target-group-arn "$TG_ARN" \
       --targets Id="$INSTANCE_ID" --query 'TargetHealthDescriptions[0].TargetHealth.State' \

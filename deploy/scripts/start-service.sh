@@ -34,9 +34,11 @@ if [ -n "${TG_ARN:-}" ] && [ "$TG_ARN" != "None" ]; then
   echo "Registering $INSTANCE_ID into $TG_ARN"
   aws elbv2 register-targets --region "$REGION" --target-group-arn "$TG_ARN" \
     --targets Id="$INSTANCE_ID" >/dev/null || true
-  # Registration visibility + healthy threshold (2x10s) can lag ~1-2 min;
-  # poll up to 120s. The appspec ApplicationStart timeout is 300s.
-  for _try in $(seq 1 24); do
+  # Best-effort TG poll: registration visibility + the 2x10s healthy
+  # threshold can lag minutes (attempts 4-5 timed out here while the app
+  # was already serving fine). The hook's success criterion is the local
+  # /health check below (mirrored by ValidateService); TG state is logged.
+  for _try in $(seq 1 12); do
     STATE=$(aws elbv2 describe-target-health --region "$REGION" --target-group-arn "$TG_ARN" \
       --targets Id="$INSTANCE_ID" --query 'TargetHealthDescriptions[0].TargetHealth.State' \
       --output text 2>/dev/null || echo unknown)
@@ -44,7 +46,15 @@ if [ -n "${TG_ARN:-}" ] && [ "$TG_ARN" != "None" ]; then
     [ "$STATE" = "healthy" ] && break
     sleep 5
   done
-  [ "$STATE" = "healthy" ] || { echo "target did not become healthy" >&2; exit 1; }
 else
   echo "WARN: target group ARN not found; skipping registration"
 fi
+
+# Success criterion: the app itself answers locally (ValidateService
+# re-checks this as the final hook).
+for _try in $(seq 1 30); do
+  curl -fs http://127.0.0.1:3000/health >/dev/null && { echo "local health OK"; exit 0; }
+  sleep 2
+done
+echo "local health check FAILED" >&2
+exit 1

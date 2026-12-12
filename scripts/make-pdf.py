@@ -21,11 +21,21 @@ dst = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "Report.pdf"
 
 
 def inline(text: str) -> str:
-    t = html.escape(text)
+    # Stash code spans first so characters like "*" or "_" inside them
+    # (e.g. glob "bazarbd-golden-*") are never seen by italic/bold rules.
+    codes: list[str] = []
+
+    def stash(m: re.Match) -> str:
+        codes.append(m.group(1))
+        return f"\x00{len(codes) - 1}\x00"
+
+    t = re.sub(r"`([^`]+)`", stash, text)
+    t = html.escape(t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<i>\1</i>", t)
-    t = re.sub(r"`([^`]+)`", r'<font face="Courier">\1</font>', t)
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", t)
+    for idx, code in enumerate(codes):
+        t = t.replace(f"\x00{idx}\x00", f'<font face="Courier">{html.escape(code)}</font>')
     return t
 
 

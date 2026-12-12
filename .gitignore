@@ -44,3 +44,6 @@ Thumbs.db
 # --- Local evidence scratch (final labelled evidence is kept in evidence/) ---
 *.tmp
 hey.exe
+
+bundle.zip
+build-local/

@@ -125,6 +125,15 @@ State is **local** (`terraform.tfstate`, git-ignored) by design for this short-l
 - ASG instances are in private subnets with no SSH ingress (SSM Session Manager via instance role). Only the short-lived builder accepts SSH, and only from the operator's current `/32`.
 - Pipeline/CodeBuild/CodeDeploy roles are scoped (artifact bucket, connection ARN, ASG lifecycle actions) rather than wildcard-admin.
 
+## Execution notes (account limits encountered live)
+
+Two AWS account limits shaped the live run; both are documented with evidence in `Report.md`/`evidence/`:
+
+1. **CodeBuild concurrency quota = 0** in `ap-southeast-2` on this (Free Tier) account. The pipeline's Source stage succeeds (GitHub via the authorised CodeStar connection), but Build cannot start (`AccountLimitExceededException`). A quota increase was requested (`L-9D07B6EF`, Linux/Small → 5, request `e08ebed36ba9456aa48ffdfb080eb369wXCRgqDR`, still `CASE_OPENED` at execution time). Until it is approved, the Deploy leg was executed with the *identical bundle* `buildspec.yml` produces (same `cargo build --release` in a Rust container → same S3 layout → same CodeDeploy app/group). No code change is needed when the quota lands: `aws codepipeline start-pipeline-execution --name bazarbd-module9-pipeline`.
+2. **EC2 vCPU limit = 8** for the instance bucket. With the pre-existing `taskflow-production-server` (t3.small) running, the ASG could scale 2 → 3 but the 4th instance repeatedly failed to launch (`requested more vCPU capacity than your current vCPU limit of 8`). The pre-existing instance was never touched; `terraform destroy` removes only this stack (`bazarbd-module9-*`).
+
+Also note the operator ISP uses CGNAT with a rotating public-IP pool, so `ssh_ingress_cidr` is a temporary `/28` covering the observed pool rather than a single `/32` (builder SG only, destroyed with the builder).
+
 ## Repository layout
 
 ```

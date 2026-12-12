@@ -12,7 +12,7 @@ ssh_ingress_cidr   = "223.25.252.152/32" # your public IP/32: curl -s https://ap
 
 github_repository = "arifuzzaman-hredoy/DevOps-Module-9-Assignment"
 github_branch     = "main"
-instance_type     = "t3.small"
+instance_type     = "t3.small" # Free Tier eligible on this account (verified); c6i.large/t3.large are rejected
 asg_min_size      = 2
 asg_desired_capacity = 2
 asg_max_size      = 4

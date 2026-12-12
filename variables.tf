@@ -62,15 +62,15 @@ variable "db_port" {
 }
 
 variable "instance_type" {
-  description = "Backend ASG instance type."
+  description = "Backend ASG instance type. Must be Free Tier eligible on this account (t3.small verified eligible via describe-instance-types; c6i.large is rejected)."
   type        = string
   default     = "t3.small"
 }
 
 variable "builder_instance_type" {
-  description = "Golden-AMI builder instance type (fixed-performance vCPU for the one-time cargo build)."
+  description = "Golden-AMI builder instance type (Free Tier eligible t3.small; builder also adds a 4GiB swapfile before cargo build)."
   type        = string
-  default     = "c6i.large"
+  default     = "t3.small"
 }
 
 variable "golden_ami_id" {

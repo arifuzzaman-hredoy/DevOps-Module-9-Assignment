@@ -1,0 +1,2107 @@
+data.aws_iam_policy_document.pipeline_assume: Reading...
+data.aws_iam_policy_document.instance_assume: Reading...
+data.aws_ssm_parameter.al2023: Reading...
+data.aws_iam_policy_document.codebuild_assume: Reading...
+data.aws_region.current: Reading...
+data.aws_iam_policy_document.pipeline_assume: Read complete after 0s [id=2245101310]
+data.aws_iam_policy_document.codebuild_assume: Read complete after 0s [id=1229436035]
+data.aws_iam_policy_document.instance_assume: Read complete after 0s [id=2851119427]
+data.aws_region.current: Read complete after 0s [id=ap-southeast-2]
+data.aws_caller_identity.current: Reading...
+data.aws_iam_policy_document.codedeploy_assume: Reading...
+data.aws_iam_policy_document.codedeploy_assume: Read complete after 0s [id=4250039221]
+data.aws_caller_identity.current: Read complete after 0s [id=210041263845]
+data.aws_ssm_parameter.al2023: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-x86_64]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.aws_iam_policy_document.instance will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "instance" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "ssm:GetParameter",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "ReadDbPassword"
+        }
+      + statement {
+          + actions   = [
+              + "kms:Decrypt",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "DecryptDbPassword"
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "ssm.ap-southeast-2.amazonaws.com",
+                ]
+              + variable = "kms:ViaService"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "s3:GetObject",
+              + "s3:ListBucket",
+            ]
+          + resources = [
+              + "arn:aws:s3:::aws-codedeploy-ap-southeast-2.amazonaws.com",
+              + "arn:aws:s3:::aws-codedeploy-ap-southeast-2.amazonaws.com/*",
+              + "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-*",
+              + "arn:aws:s3:::bazarbd-module9-pipeline-artifacts-*/*",
+            ]
+          + sid       = "ReadCodeDeployBundles"
+        }
+    }
+
+  # aws_codestarconnections_connection.github will be created
+  + resource "aws_codestarconnections_connection" "github" {
+      + arn               = (known after apply)
+      + connection_status = (known after apply)
+      + id                = (known after apply)
+      + name              = "bazarbd-module9-github"
+      + provider_type     = "GitHub"
+      + region            = "ap-southeast-2"
+      + tags              = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all          = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+    }
+
+  # aws_iam_instance_profile.instance will be created
+  + resource "aws_iam_instance_profile" "instance" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = "bazarbd-module9-ec2-profile"
+      + name_prefix = (known after apply)
+      + path        = "/"
+      + role        = "bazarbd-module9-ec2-role"
+      + tags        = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all    = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # aws_iam_role.instance will be created
+  + resource "aws_iam_role" "instance" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "bazarbd-module9-ec2-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all              = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role_policy.instance will be created
+  + resource "aws_iam_role_policy" "instance" {
+      + id          = (known after apply)
+      + name        = "bazarbd-module9-ec2-inline"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_iam_role_policy_attachment.ssm_core will be created
+  + resource "aws_iam_role_policy_attachment" "ssm_core" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      + role       = "bazarbd-module9-ec2-role"
+    }
+
+  # aws_instance.builder[0] will be created
+  + resource "aws_instance" "builder" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "bazarbd-module9-ec2-profile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "c6i.large"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = "bazarbd-module9-builder-key"
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "ap-southeast-2"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "bazarbd-module9-golden-builder"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Purpose"     = "golden-ami-builder"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all                             = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "bazarbd-module9-golden-builder"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Purpose"     = "golden-ami-builder"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 30
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # aws_key_pair.builder[0] will be created
+  + resource "aws_key_pair" "builder" {
+      + arn             = (known after apply)
+      + fingerprint     = (known after apply)
+      + id              = (known after apply)
+      + key_name        = "bazarbd-module9-builder-key"
+      + key_name_prefix = (known after apply)
+      + key_pair_id     = (known after apply)
+      + key_type        = (known after apply)
+      + public_key      = (known after apply)
+      + region          = "ap-southeast-2"
+      + tags            = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all        = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+    }
+
+  # aws_security_group.builder[0] will be created
+  + resource "aws_security_group" "builder" {
+      + arn                    = (known after apply)
+      + description            = "Golden-AMI builder: SSH + app port from operator IP only"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "bazarbd-module9-builder-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "bazarbd-module9-builder-sg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "bazarbd-module9-builder-sg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_vpc_security_group_egress_rule.builder_all[0] will be created
+  + resource "aws_vpc_security_group_egress_rule" "builder_all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Package/source downloads and AWS APIs"
+      + from_port              = -1
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = -1
+    }
+
+  # aws_vpc_security_group_ingress_rule.builder_app[0] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "builder_app" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "223.25.252.152/32"
+      + description            = "Direct API verification from operator public IP only"
+      + from_port              = 3000
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 3000
+    }
+
+  # aws_vpc_security_group_ingress_rule.builder_ssh[0] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "builder_ssh" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "223.25.252.152/32"
+      + description            = "SSH from operator public IP only"
+      + from_port              = 22
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 22
+    }
+
+  # aws_vpc_security_group_ingress_rule.db_from_builder[0] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "db_from_builder" {
+      + arn                          = (known after apply)
+      + description                  = "PostgreSQL from the Golden-AMI builder (builder mode only)"
+      + from_port                    = 5432
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                      = 5432
+    }
+
+  # local_file.builder_key[0] will be created
+  + resource "local_file" "builder_key" {
+      + content              = (sensitive value)
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0600"
+      + filename             = "./keys/bazarbd-builder.pem"
+      + id                   = (known after apply)
+    }
+
+  # tls_private_key.builder[0] will be created
+  + resource "tls_private_key" "builder" {
+      + algorithm                     = "RSA"
+      + ecdsa_curve                   = "P224"
+      + id                            = (known after apply)
+      + private_key_openssh           = (sensitive value)
+      + private_key_pem               = (sensitive value)
+      + private_key_pem_pkcs8         = (sensitive value)
+      + public_key_fingerprint_md5    = (known after apply)
+      + public_key_fingerprint_sha256 = (known after apply)
+      + public_key_openssh            = (known after apply)
+      + public_key_pem                = (known after apply)
+      + rsa_bits                      = 4096
+    }
+
+  # module.alb.aws_lb.this will be created
+  + resource "aws_lb" "this" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = false
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_prefix_for_ipv6_source_nat                            = (known after apply)
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = false
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "bazarbd-module9"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + region                                                       = "ap-southeast-2"
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags                                                         = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "alb"
+          + "Name"        = "bazarbd-module9-alb"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all                                                     = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "alb"
+          + "Name"        = "bazarbd-module9-alb"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # module.alb.aws_lb_listener.http will be created
+  + resource "aws_lb_listener" "http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + region                                                                = "ap-southeast-2"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags                                                                  = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "alb"
+          + "Name"        = "bazarbd-module9-http-listener"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all                                                              = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "alb"
+          + "Name"        = "bazarbd-module9-http-listener"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # module.alb.aws_lb_target_group.app will be created
+  + resource "aws_lb_target_group" "app" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "30"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "bazarbd-module9-app-tg"
+      + name_prefix                        = (known after apply)
+      + port                               = 3000
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + region                             = "ap-southeast-2"
+      + slow_start                         = 0
+      + tags                               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "alb"
+          + "Name"        = "bazarbd-module9-app-tg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all                           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "alb"
+          + "Name"        = "bazarbd-module9-app-tg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + target_type                        = "instance"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 10
+          + matcher             = "200"
+          + path                = "/health"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 2
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # module.rds.aws_db_instance.this will be created
+  + resource "aws_db_instance" "this" {
+      + address                               = (known after apply)
+      + allocated_storage                     = 20
+      + allow_major_version_upgrade           = false
+      + apply_immediately                     = true
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + backup_retention_period               = 1
+      + backup_target                         = (known after apply)
+      + backup_window                         = "18:00-19:00"
+      + ca_cert_identifier                    = (known after apply)
+      + character_set_name                    = (known after apply)
+      + copy_tags_to_snapshot                 = false
+      + database_insights_mode                = (known after apply)
+      + db_name                               = "bazarbd"
+      + db_subnet_group_name                  = "bazarbd-module9-db-subnets"
+      + dedicated_log_volume                  = false
+      + delete_automated_backups              = true
+      + deletion_protection                   = false
+      + domain_fqdn                           = (known after apply)
+      + endpoint                              = (known after apply)
+      + engine                                = "postgres"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_version                        = "16"
+      + engine_version_actual                 = (known after apply)
+      + hosted_zone_id                        = (known after apply)
+      + id                                    = (known after apply)
+      + identifier                            = "bazarbd-module9-postgres"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t3.micro"
+      + iops                                  = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + latest_restorable_time                = (known after apply)
+      + license_model                         = (known after apply)
+      + listener_endpoint                     = (known after apply)
+      + maintenance_window                    = "sun:19:00-sun:20:00"
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + max_allocated_storage                 = 100
+      + monitoring_interval                   = 0
+      + monitoring_role_arn                   = (known after apply)
+      + multi_az                              = false
+      + multi_tenant                          = (known after apply)
+      + nchar_character_set_name              = (known after apply)
+      + network_type                          = (known after apply)
+      + option_group_name                     = (known after apply)
+      + parameter_group_name                  = (known after apply)
+      + password                              = (sensitive value)
+      + password_wo                           = (write-only attribute)
+      + performance_insights_enabled          = false
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = (known after apply)
+      + publicly_accessible                   = false
+      + region                                = "ap-southeast-2"
+      + replica_mode                          = (known after apply)
+      + replicas                              = (known after apply)
+      + resource_id                           = (known after apply)
+      + skip_final_snapshot                   = true
+      + snapshot_identifier                   = (known after apply)
+      + status                                = (known after apply)
+      + storage_encrypted                     = true
+      + storage_throughput                    = (known after apply)
+      + storage_type                          = "gp3"
+      + tags                                  = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "rds"
+          + "Name"        = "bazarbd-module9-postgres"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "db"
+        }
+      + tags_all                              = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "rds"
+          + "Name"        = "bazarbd-module9-postgres"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "db"
+        }
+      + timezone                              = (known after apply)
+      + upgrade_rollout_order                 = (known after apply)
+      + username                              = "bazarapp"
+      + vpc_security_group_ids                = (known after apply)
+    }
+
+  # module.rds.aws_db_subnet_group.this will be created
+  + resource "aws_db_subnet_group" "this" {
+      + arn                     = (known after apply)
+      + description             = "Private database subnets for bazarbd-module9"
+      + id                      = (known after apply)
+      + name                    = "bazarbd-module9-db-subnets"
+      + name_prefix             = (known after apply)
+      + region                  = "ap-southeast-2"
+      + subnet_ids              = (known after apply)
+      + supported_network_types = (known after apply)
+      + tags                    = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "rds"
+          + "Name"        = "bazarbd-module9-db-subnet-group"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all                = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "rds"
+          + "Name"        = "bazarbd-module9-db-subnet-group"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + vpc_id                  = (known after apply)
+    }
+
+  # module.rds.aws_ssm_parameter.db_password will be created
+  + resource "aws_ssm_parameter" "db_password" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Master password for the bazarbd-module9 PostgreSQL instance"
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/bazarbd-module9/db/password"
+      + region         = "ap-southeast-2"
+      + tags           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "rds"
+          + "Name"        = "bazarbd-module9-db-password"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all       = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "rds"
+          + "Name"        = "bazarbd-module9-db-password"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tier           = (known after apply)
+      + type           = "SecureString"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.rds.random_password.db will be created
+  + resource "random_password" "db" {
+      + bcrypt_hash      = (sensitive value)
+      + id               = (known after apply)
+      + length           = 24
+      + lower            = true
+      + min_lower        = 2
+      + min_numeric      = 2
+      + min_special      = 0
+      + min_upper        = 2
+      + number           = true
+      + numeric          = true
+      + result           = (sensitive value)
+      + special          = false
+      + upper            = true
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.alb will be created
+  + resource "aws_security_group" "alb" {
+      + arn                    = (known after apply)
+      + description            = "Public ALB: HTTP/HTTPS in, application port out to the app tier only."
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "bazarbd-module9-alb-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "security"
+          + "Name"        = "bazarbd-module9-alb-sg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "public"
+        }
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "security"
+          + "Name"        = "bazarbd-module9-alb-sg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "public"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.app will be created
+  + resource "aws_security_group" "app" {
+      + arn                    = (known after apply)
+      + description            = "Application tier: web traffic from the ALB, SSH from the bastion, PostgreSQL out to the database."
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "bazarbd-module9-app-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "security"
+          + "Name"        = "bazarbd-module9-app-sg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "app"
+        }
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "security"
+          + "Name"        = "bazarbd-module9-app-sg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "app"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.bastion will be created
+  + resource "aws_security_group" "bastion" {
+      + arn                    = (known after apply)
+      + description            = "Bastion: SSH from the operator IP only, SSH out to the app tier."
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "bazarbd-module9-bastion-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "security"
+          + "Name"        = "bazarbd-module9-bastion-sg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "public"
+        }
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "security"
+          + "Name"        = "bazarbd-module9-bastion-sg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "public"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.db will be created
+  + resource "aws_security_group" "db" {
+      + arn                    = (known after apply)
+      + description            = "Database tier: PostgreSQL from the application tier only, no egress."
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "bazarbd-module9-db-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "security"
+          + "Name"        = "bazarbd-module9-db-sg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "db"
+        }
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "security"
+          + "Name"        = "bazarbd-module9-db-sg"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "db"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.alb_to_app will be created
+  + resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
+      + arn                          = (known after apply)
+      + description                  = "Forward traffic to the application instances only"
+      + from_port                    = 3000
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                      = 3000
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_dns_tcp will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_dns_tcp" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.90.0.0/16"
+      + description            = "DNS to the VPC resolver"
+      + from_port              = 53
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 53
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_dns_udp will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_dns_udp" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.90.0.0/16"
+      + description            = "DNS to the VPC resolver"
+      + from_port              = 53
+      + id                     = (known after apply)
+      + ip_protocol            = "udp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 53
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_http will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_http" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Package downloads through NAT"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 80
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_https will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_https" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "SSM, S3 and package downloads through NAT"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 443
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_to_db will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_to_db" {
+      + arn                          = (known after apply)
+      + description                  = "PostgreSQL to the database tier only"
+      + from_port                    = 5432
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                      = 5432
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_dns_tcp will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_dns_tcp" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.90.0.0/16"
+      + description            = "DNS to the VPC resolver"
+      + from_port              = 53
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 53
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_dns_udp will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_dns_udp" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.90.0.0/16"
+      + description            = "DNS to the VPC resolver"
+      + from_port              = 53
+      + id                     = (known after apply)
+      + ip_protocol            = "udp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 53
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_http will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_http" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Package and SSM traffic over HTTP"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 80
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_https will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_https" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Package, SSM and API traffic over HTTPS"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 443
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_ssh_to_app will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_ssh_to_app" {
+      + arn                          = (known after apply)
+      + description                  = "SSH to the private application tier"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                      = 22
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.db_no_egress will be created
+  + resource "aws_vpc_security_group_egress_rule" "db_no_egress" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "127.0.0.1/32"
+      + description            = "No outbound traffic is required by the database"
+      + from_port              = 1
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 1
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.alb_http will be created
+  + resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Public HTTP from the internet"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 80
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.alb_https will be created
+  + resource "aws_vpc_security_group_ingress_rule" "alb_https" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Public HTTPS from the internet"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 443
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.app_from_alb will be created
+  + resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
+      + arn                          = (known after apply)
+      + description                  = "HTTP from the load balancer only"
+      + from_port                    = 3000
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                      = 3000
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.app_ssh_from_bastion will be created
+  + resource "aws_vpc_security_group_ingress_rule" "app_ssh_from_bastion" {
+      + arn                          = (known after apply)
+      + description                  = "SSH from the bastion only"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                      = 22
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.bastion_ssh will be created
+  + resource "aws_vpc_security_group_ingress_rule" "bastion_ssh" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "223.25.252.152/32"
+      + description            = "SSH from the operator public IP only"
+      + from_port              = 22
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                = 22
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.db_from_app will be created
+  + resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
+      + arn                          = (known after apply)
+      + description                  = "PostgreSQL from the application tier only"
+      + from_port                    = 5432
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + to_port                      = 5432
+    }
+
+  # module.vpc.aws_eip.nat["ap-southeast-2a"] will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "ap-southeast-2"
+      + tags                 = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-nat-eip-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all             = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-nat-eip-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+    }
+
+  # module.vpc.aws_eip.nat["ap-southeast-2b"] will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "ap-southeast-2"
+      + tags                 = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-nat-eip-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all             = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-nat-eip-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+    }
+
+  # module.vpc.aws_internet_gateway.this will be created
+  + resource "aws_internet_gateway" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "ap-southeast-2"
+      + tags     = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-igw"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-igw"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # module.vpc.aws_nat_gateway.this["ap-southeast-2a"] will be created
+  + resource "aws_nat_gateway" "this" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + auto_provision_zones               = (known after apply)
+      + auto_scaling_ips                   = (known after apply)
+      + availability_mode                  = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "ap-southeast-2"
+      + regional_nat_gateway_address       = (known after apply)
+      + regional_nat_gateway_auto_mode     = (known after apply)
+      + route_table_id                     = (known after apply)
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-nat-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all                           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-nat-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + vpc_id                             = (known after apply)
+    }
+
+  # module.vpc.aws_nat_gateway.this["ap-southeast-2b"] will be created
+  + resource "aws_nat_gateway" "this" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + auto_provision_zones               = (known after apply)
+      + auto_scaling_ips                   = (known after apply)
+      + availability_mode                  = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "ap-southeast-2"
+      + regional_nat_gateway_address       = (known after apply)
+      + regional_nat_gateway_auto_mode     = (known after apply)
+      + route_table_id                     = (known after apply)
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-nat-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all                           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-nat-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + vpc_id                             = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.app["ap-southeast-2a"] will be created
+  + resource "aws_route_table" "app" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "ap-southeast-2"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + nat_gateway_id             = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-app-rt-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "app"
+        }
+      + tags_all         = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-app-rt-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "app"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.app["ap-southeast-2b"] will be created
+  + resource "aws_route_table" "app" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "ap-southeast-2"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + nat_gateway_id             = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-app-rt-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "app"
+        }
+      + tags_all         = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-app-rt-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "app"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.db will be created
+  + resource "aws_route_table" "db" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "ap-southeast-2"
+      + route            = (known after apply)
+      + tags             = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-db-rt"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "db"
+        }
+      + tags_all         = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-db-rt"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "db"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "ap-southeast-2"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + gateway_id                 = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-public-rt"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "public"
+        }
+      + tags_all         = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-public-rt"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "public"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.app["ap-southeast-2a"] will be created
+  + resource "aws_route_table_association" "app" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.app["ap-southeast-2b"] will be created
+  + resource "aws_route_table_association" "app" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.db["ap-southeast-2a"] will be created
+  + resource "aws_route_table_association" "db" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.db["ap-southeast-2b"] will be created
+  + resource "aws_route_table_association" "db" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public["ap-southeast-2a"] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public["ap-southeast-2b"] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.app["ap-southeast-2a"] will be created
+  + resource "aws_subnet" "app" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.90.10.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-app-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "app"
+        }
+      + tags_all                                       = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-app-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "app"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.app["ap-southeast-2b"] will be created
+  + resource "aws_subnet" "app" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.90.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-app-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "app"
+        }
+      + tags_all                                       = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-app-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "app"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.db["ap-southeast-2a"] will be created
+  + resource "aws_subnet" "db" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.90.20.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-db-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "db"
+        }
+      + tags_all                                       = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-db-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "db"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.db["ap-southeast-2b"] will be created
+  + resource "aws_subnet" "db" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.90.21.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-db-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "db"
+        }
+      + tags_all                                       = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-db-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "db"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public["ap-southeast-2a"] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.90.0.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-public-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "public"
+        }
+      + tags_all                                       = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-public-ap-southeast-2a"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public["ap-southeast-2b"] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.90.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-public-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "public"
+        }
+      + tags_all                                       = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-public-ap-southeast-2b"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_vpc.this will be created
+  + resource "aws_vpc" "this" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.90.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + network_firewall_association         = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "ap-southeast-2"
+      + tags                                 = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-vpc"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+      + tags_all                             = {
+          + "Assignment"  = "Ostad-Module-9"
+          + "Environment" = "module9"
+          + "ManagedBy"   = "Terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "bazarbd-module9-vpc"
+          + "Owner"       = "arifuzzaman-hredoy"
+          + "Project"     = "bazarbd"
+          + "Repository"  = "DevOps-Module-9-Assignment"
+        }
+    }
+
+Plan: 65 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + alb_dns_name             = (known after apply)
+  + alb_url                  = (known after apply)
+  + api_version_url          = (known after apply)
+  + builder_instance_id      = (known after apply)
+  + builder_public_ip        = (known after apply)
+  + builder_ssh_command      = (known after apply)
+  + db_address               = (known after apply)
+  + db_secret_parameter_name = "/bazarbd-module9/db/password"
+  + github_connection_arn    = (known after apply)
+  + github_connection_status = "see aws codestar-connections list-connections (PENDING until authorised in console)"
+  + health_url               = (known after apply)
+  + target_group_arn         = (known after apply)
+  + vpc_id                   = (known after apply)
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

@@ -62,6 +62,18 @@ if ! command -v cargo >/dev/null 2>&1; then
 fi
 export PATH="$HOME/.cargo/bin:$PATH"
 
+# --- Swap (builder is free-tier t3.micro/1GiB: release build needs headroom) ---
+if [ ! -f /swapfile ]; then
+  fallocate -l 4G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=4096
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo "/swapfile none swap sw 0 0" >> /etc/fstab
+fi
+free -h || true
+# Limit parallel rustc jobs so the 1GiB RAM (+swap) is not OOM-killed.
+export CARGO_BUILD_JOBS=2
+
 # --- Source (public repo) + release build ---
 rm -rf /opt/bazarbd/src
 git clone --depth 1 --branch "${github_branch}" "https://github.com/${github_repository}.git" /opt/bazarbd/src

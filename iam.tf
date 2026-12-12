@@ -47,6 +47,21 @@ data "aws_iam_policy_document" "instance" {
   }
 
   statement {
+    # Zero-downtime deployment hooks (deploy/scripts/stop-service.sh /
+    # start-service.sh): drain this instance from the target group BEFORE
+    # stopping the app, and register it back only after it is healthy.
+    sid = "AlBTargetDeregisterRegister"
+    actions = [
+      "elbv2:DeregisterTargets",
+      "elbv2:RegisterTargets",
+      "elbv2:DescribeTargetHealth",
+      "elbv2:DescribeTargetGroups",
+      "elbv2:ListTargetGroups",
+    ]
+    resources = ["*"]
+  }
+
+  statement {
     sid = "ReadCodeDeployBundles"
     actions = [
       "s3:GetObject",

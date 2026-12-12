@@ -40,6 +40,7 @@ SESSION_TTL_HOURS=24
 TRUST_PROXY_HEADERS=true
 INSTANCE_ID=$INSTANCE_ID
 AWS_AZ=$AZ
+TG_ARN=${target_group_arn}
 ENVEOF
 chmod 600 /etc/bazarbd/backend.env
 unset DB_PASSWORD

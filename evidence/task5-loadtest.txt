@@ -1,0 +1,243 @@
+Task 5 load test start=2026-12-12T13:16:03.7465394+06:00 tool=hey -c 20 -z 120s url=http://bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com/api/stress?seconds=2
+
+Summary:
+  Total:	-1722.4749 secs
+  Slowest:	9.4392 secs
+  Fastest:	-1842.5262 secs
+  Average:	-51.7985 secs
+  Requests/sec:	-0.4186
+  
+  Total data:	104468 bytes
+  Size/request:	153 bytes
+
+Response time histogram:
+  -1842.526 [1]	|
+  -1657.330 [19]	|Γûá
+  -1472.133 [0]	|
+  -1286.937 [0]	|
+  -1101.740 [0]	|
+  -916.543 [0]	|
+  -731.347 [0]	|
+  -546.150 [0]	|
+  -360.954 [0]	|
+  -175.757 [0]	|
+  9.439 [661]	|ΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûá
+
+
+Latency distribution:
+  10%% in 2.1477 secs
+  25%% in 2.1511 secs
+  50%% in 2.1641 secs
+  75%% in 2.1946 secs
+  90%% in 2.2338 secs
+  95%% in 2.3704 secs
+  99%% in 9.3671 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.1526 secs, 0.0000 secs, 7.2169 secs
+  DNS-lookup:	0.0009 secs, 0.0000 secs, 0.0293 secs
+  req write:	0.0001 secs, 0.0000 secs, 0.0040 secs
+  resp wait:	-52.0010 secs, -1842.5264 secs, 2.5274 secs
+  resp read:	0.0001 secs, 0.0000 secs, 0.0005 secs
+
+Status code distribution:
+  [200]	681 responses
+
+Error distribution:
+  [40]	Get "http://bazarbd-module9-758619767.ap-southeast-2.elb.amazonaws.com/api/stress?seconds=2": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+
+Task 5 load test end=2026-12-12T13:18:06.0333438+06:00
+13:18:11 desired=2 instances=Healthy,Healthy
+13:18:43 desired=2 instances=Healthy,Healthy
+13:19:14 desired=2 instances=Healthy,Healthy
+13:19:46 desired=2 instances=Healthy,Healthy
+13:20:18 desired=2 instances=Healthy,Healthy
+13:20:50 desired=2 instances=Healthy,Healthy
+13:21:21 desired=2 instances=Healthy,Healthy
+13:21:53 desired=2 instances=Healthy,Healthy
+13:22:25 desired=2 instances=Healthy,Healthy
+13:22:59 desired=2 instances=Healthy,Healthy
+13:23:31 desired=2 instances=Healthy,Healthy
+13:24:03 desired=2 instances=Healthy,Healthy
+13:24:35 desired=2 instances=Healthy,Healthy
+13:25:07 desired=2 instances=Healthy,Healthy
+13:25:39 desired=2 instances=Healthy,Healthy
+13:26:10 desired=2 instances=Healthy,Healthy
+13:26:42 desired=2 instances=Healthy,Healthy
+13:27:14 desired=2 instances=Healthy,Healthy
+13:27:46 desired=2 instances=Healthy,Healthy
+13:28:17 desired=2 instances=Healthy,Healthy
+13:28:50 desired=2 instances=Healthy,Healthy
+13:29:23 desired=2 instances=Healthy,Healthy
+13:29:56 desired=2 instances=Healthy,Healthy
+[
+    {
+        "Time": "2026-12-12T07:07:31.019000+00:00",
+        "Status": null,
+        "Desc": "Launching a new EC2 instance: i-05d236d02a639f730",
+        "Cause": "At 2026-12-12T07:07:29Z an instance was launched in response to an unhealthy instance needing to be replaced."
+    },
+    {
+        "Time": "2026-12-12T07:07:29.364000+00:00",
+        "Status": null,
+        "Desc": "Terminating EC2 instance: i-07cb9bfd7d12cab85",
+        "Cause": "At 2026-12-12T07:07:29Z an instance was taken out of service in response to an EC2 health check indicating it has been terminated or stopped."
+    },
+    {
+        "Time": "2026-12-12T06:53:34.394000+00:00",
+        "Status": null,
+        "Desc": "Updating load balancers/target groups: Successful.  Status Reason: Added: arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b (Target Group).",
+        "Cause": ""
+    },
+    {
+        "Time": "2026-12-12T06:53:12.918000+00:00",
+        "Status": null,
+        "Desc": "Launching a new EC2 instance: i-0917a61e4d3a19a5e",
+        "Cause": "At 2026-12-12T06:53:06Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-12T06:53:11Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+    },
+    {
+        "Time": "2026-12-12T06:53:12.789000+00:00",
+        "Status": null,
+        "Desc": "Launching a new EC2 instance: i-07cb9bfd7d12cab85",
+        "Cause": "At 2026-12-12T06:53:06Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-12T06:53:11Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+    }
+]
+Task 5 load test RUN2 start=2026-12-12T13:30:52.9209925+06:00 hey -c 20 -z 360s (6min to fill a full 5-min ASG CPU bucket above 50pct target)
+
+Summary:
+  Total:	361.4638 secs
+  Slowest:	2.5059 secs
+  Fastest:	2.1437 secs
+  Average:	2.1717 secs
+  Requests/sec:	9.1821
+  
+  Total data:	509068 bytes
+  Size/request:	153 bytes
+
+Response time histogram:
+  2.144 [1]	|
+  2.180 [2596]	|ΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûá
+  2.216 [500]	|ΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûá
+  2.252 [150]	|ΓûáΓûá
+  2.289 [32]	|
+  2.325 [3]	|
+  2.361 [0]	|
+  2.397 [14]	|
+  2.433 [5]	|
+  2.470 [8]	|
+  2.506 [10]	|
+
+
+Latency distribution:
+  10%% in 2.1483 secs
+  25%% in 2.1529 secs
+  50%% in 2.1629 secs
+  75%% in 2.1768 secs
+  90%% in 2.2000 secs
+  95%% in 2.2247 secs
+  99%% in 2.3800 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0012 secs, 0.0000 secs, 0.2403 secs
+  DNS-lookup:	0.0002 secs, 0.0000 secs, 0.0396 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0057 secs
+  resp wait:	2.1703 secs, 2.1436 secs, 2.5058 secs
+  resp read:	0.0001 secs, 0.0000 secs, 0.0187 secs
+
+Status code distribution:
+  [200]	3319 responses
+
+
+
+RUN2 end=2026-12-12T13:36:54.5602256+06:00
+13:37:04 desired=4 instances=Healthy,Healthy,Healthy
+[
+    {
+        "Time": "2026-12-12T07:34:59.968000+00:00",
+        "Status": null,
+        "Desc": "Launching a new EC2 instance: i-0fb0a2f924367bfc6",
+        "Cause": "At 2026-12-12T07:34:57Z a monitor alarm TargetTracking-bazarbd-module9-backend-asg-AlarmHigh-7d352129-7056-47c2-8b79-0f544140e530 in state ALARM triggered policy bazarbd-module9-cpu-target-tracking changing the desired capacity from 2 to 3.  At 2026-12-12T07:34:58Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 2 to 3."
+    },
+    {
+        "Time": "2026-12-12T07:07:31.019000+00:00",
+        "Status": null,
+        "Desc": "Launching a new EC2 instance: i-05d236d02a639f730",
+        "Cause": "At 2026-12-12T07:07:29Z an instance was launched in response to an unhealthy instance needing to be replaced."
+    },
+    {
+        "Time": "2026-12-12T07:07:29.364000+00:00",
+        "Status": null,
+        "Desc": "Terminating EC2 instance: i-07cb9bfd7d12cab85",
+        "Cause": "At 2026-12-12T07:07:29Z an instance was taken out of service in response to an EC2 health check indicating it has been terminated or stopped."
+    },
+    {
+        "Time": "2026-12-12T06:53:34.394000+00:00",
+        "Status": null,
+        "Desc": "Updating load balancers/target groups: Successful.  Status Reason: Added: arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b (Target Group).",
+        "Cause": ""
+    },
+    {
+        "Time": "2026-12-12T06:53:12.918000+00:00",
+        "Status": null,
+        "Desc": "Launching a new EC2 instance: i-0917a61e4d3a19a5e",
+        "Cause": "At 2026-12-12T06:53:06Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-12T06:53:11Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+    },
+    {
+        "Time": "2026-12-12T06:53:12.789000+00:00",
+        "Status": null,
+        "Desc": "Launching a new EC2 instance: i-07cb9bfd7d12cab85",
+        "Cause": "At 2026-12-12T06:53:06Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-12T06:53:11Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+    }
+]
+13:37:15 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:38:02 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:38:49 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:39:36 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:40:23 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:41:10 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:41:57 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:42:44 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:43:31 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:44:18 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:45:05 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:45:52 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:46:39 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:47:26 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:48:13 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:49:00 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:49:47 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:50:34 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:51:21 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:52:07 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:52:54 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:53:41 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:54:27 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:55:14 desired=4 count=3 instances=Healthy,Healthy,Healthy
+13:56:46 desired=2 count=3
+13:57:33 desired=2 count=3
+13:58:20 desired=2 count=3
+13:59:06 desired=2 count=3
+13:59:53 desired=2 count=2
+SCALE-IN_COMPLETE
+[
+    {
+        "Time": "2026-12-12T07:56:59.093000+00:00",
+        "Desc": "Terminating EC2 instance: i-0fb0a2f924367bfc6"
+    },
+    {
+        "Time": "2026-12-12T07:52:25.035000+00:00",
+        "Desc": "Launching a new EC2 instance.  Status Reason: You have requested more vCPU capacity than your current vCPU limit of 8 allows for the instance bucket that the specified instance type belongs to. Please visit http://aws.amazon.com/contact-us/ec2-request to request an adjustment to this limit. Launching EC2 instance failed."
+    },
+    {
+        "Time": "2026-12-12T07:44:21.457000+00:00",
+        "Desc": "Launching a new EC2 instance.  Status Reason: You have requested more vCPU capacity than your current vCPU limit of 8 allows for the instance bucket that the specified instance type belongs to. Please visit http://aws.amazon.com/contact-us/ec2-request to request an adjustment to this limit. Launching EC2 instance failed."
+    },
+    {
+        "Time": "2026-12-12T07:40:19.605000+00:00",
+        "Desc": "Launching a new EC2 instance.  Status Reason: You have requested more vCPU capacity than your current vCPU limit of 8 allows for the instance bucket that the specified instance type belongs to. Please visit http://aws.amazon.com/contact-us/ec2-request to request an adjustment to this limit. Launching EC2 instance failed."
+    },
+    {
+        "Time": "2026-12-12T07:38:18.490000+00:00",
+        "Desc": "Launching a new EC2 instance.  Status Reason: You have requested more vCPU capacity than your current vCPU limit of 8 allows for the instance bucket that the specified instance type belongs to. Please visit http://aws.amazon.com/contact-us/ec2-request to request an adjustment to this limit. Launching EC2 instance failed."
+    }
+]

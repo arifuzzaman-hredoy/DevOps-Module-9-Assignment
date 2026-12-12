@@ -42,6 +42,7 @@ resource "aws_launch_template" "backend" {
     db_name                    = module.rds.db_name
     db_username                = module.rds.db_username
     db_password_parameter_name = module.rds.db_secret_parameter_name
+    target_group_arn           = module.alb.target_group_arn
   }))
 
   tag_specifications {

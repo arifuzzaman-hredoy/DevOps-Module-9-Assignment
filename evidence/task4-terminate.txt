@@ -1,0 +1,16 @@
+2026-12-12T13:06:56.7410381+06:00 TERMINATING i-07cb9bfd7d12cab85 (AZ-a) for Task 4
+{
+    "TerminatingInstances": [
+        {
+            "InstanceId": "i-07cb9bfd7d12cab85",
+            "CurrentState": {
+                "Code": 32,
+                "Name": "shutting-down"
+            },
+            "PreviousState": {
+                "Code": 16,
+                "Name": "running"
+            }
+        }
+    ]
+}

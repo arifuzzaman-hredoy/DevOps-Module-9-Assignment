@@ -1,0 +1,32 @@
+[
+    {
+        "Time": "2026-12-12T07:07:31.019000+00:00",
+        "Status": null,
+        "Cause": "At 2026-12-12T07:07:29Z an instance was launched in response to an unhealthy instance needing to be replaced.",
+        "Desc": "Launching a new EC2 instance: i-05d236d02a639f730"
+    },
+    {
+        "Time": "2026-12-12T07:07:29.364000+00:00",
+        "Status": null,
+        "Cause": "At 2026-12-12T07:07:29Z an instance was taken out of service in response to an EC2 health check indicating it has been terminated or stopped.",
+        "Desc": "Terminating EC2 instance: i-07cb9bfd7d12cab85"
+    },
+    {
+        "Time": "2026-12-12T06:53:34.394000+00:00",
+        "Status": null,
+        "Cause": "",
+        "Desc": "Updating load balancers/target groups: Successful.  Status Reason: Added: arn:aws:elasticloadbalancing:ap-southeast-2:210041263845:targetgroup/bazarbd-module9-app-tg/cb1e3d110985264b (Target Group)."
+    },
+    {
+        "Time": "2026-12-12T06:53:12.918000+00:00",
+        "Status": null,
+        "Cause": "At 2026-12-12T06:53:06Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-12T06:53:11Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2.",
+        "Desc": "Launching a new EC2 instance: i-0917a61e4d3a19a5e"
+    },
+    {
+        "Time": "2026-12-12T06:53:12.789000+00:00",
+        "Status": null,
+        "Cause": "At 2026-12-12T06:53:06Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-12T06:53:11Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2.",
+        "Desc": "Launching a new EC2 instance: i-07cb9bfd7d12cab85"
+    }
+]

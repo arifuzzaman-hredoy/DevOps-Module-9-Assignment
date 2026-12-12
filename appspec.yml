@@ -4,8 +4,11 @@ os: linux
 # The CodeBuild artifact root contains: bazarbd-backend (binary),
 # appspec.yml and scripts/*.sh (assembled in buildspec.yml post_build).
 files:
+  # CodeDeploy treats destination as a DIRECTORY and copies the source
+  # file into it (appending the basename) - pointing it at the existing
+  # binary file fails with "Not a directory .../bazarbd-backend/bazarbd-backend".
   - source: /bazarbd-backend
-    destination: /opt/bazarbd/bazarbd-backend
+    destination: /opt/bazarbd/
     mode: "0755"
 
 hooks:

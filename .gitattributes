@@ -1,0 +1,8 @@
+# Shell scripts and Terraform must stay LF or they break on Linux EC2/CodeBuild.
+*.sh text eol=lf
+*.tpl text eol=lf
+*.tf text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.md text eol=lf

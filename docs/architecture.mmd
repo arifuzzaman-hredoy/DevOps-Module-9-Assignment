@@ -1,0 +1,11 @@
+flowchart LR
+  U[Users] -->|HTTP :80 via IGW| ALB[ALB<br/>public subnets AZ-a/b]
+  ALB --> TG[Target Group :3000<br/>GET /health every 10s]
+  GS[GitHub arifuzzaman-hredoy/DevOps-Module-9-Assignment] -->|CodeStar connection| CP[CodePipeline]
+  CP --> CB[CodeBuild<br/>cargo build --release]
+  CB --> CD[CodeDeploy<br/>ASG · OneAtATime]
+  CD --> ASG
+  TG --> ASG[Backend ASG<br/>Launch Template from Golden AMI<br/>min 2 · desired 2 · max 4 · CPU 50%]
+  ASG -->|PostgreSQL :5432| RDS[(RDS PostgreSQL<br/>private DB subnets)]
+  ASG -.->|NAT egress per AZ| NAT[NAT Gateway per AZ]
+  ALB --- IGW[Internet Gateway]

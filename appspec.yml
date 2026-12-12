@@ -1,0 +1,27 @@
+version: 0.0
+os: linux
+# CodeDeploy revision layout for the Backend ASG (Module 9 Task 6).
+# The CodeBuild artifact root contains: bazarbd-backend (binary),
+# appspec.yml and scripts/*.sh (assembled in buildspec.yml post_build).
+files:
+  - source: /bazarbd-backend
+    destination: /opt/bazarbd/bazarbd-backend
+    mode: "0755"
+
+hooks:
+  BeforeInstall:
+    - location: scripts/stop-service.sh
+      timeout: 120
+      runas: root
+  AfterInstall:
+    - location: scripts/install-service.sh
+      timeout: 120
+      runas: root
+  ApplicationStart:
+    - location: scripts/start-service.sh
+      timeout: 120
+      runas: root
+  ValidateService:
+    - location: scripts/validate-service.sh
+      timeout: 180
+      runas: root

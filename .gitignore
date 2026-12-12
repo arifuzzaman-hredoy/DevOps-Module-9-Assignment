@@ -1,0 +1,46 @@
+# --- Secrets & credentials (CRITICAL: never commit) ---
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.pem
+*.key
+keys/
+aws_credentials*
+credentials
+
+# --- Terraform state & local artifacts ---
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfplan
+terraform.tfvars
+terraform.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# NOTE: .terraform.lock.hcl is intentionally committed (reproducible provider versions).
+
+# --- Backend build output ---
+app/backend/target/
+target/
+
+# --- Frontend build/deps ---
+app/frontend/node_modules/
+app/frontend/dist/
+node_modules/
+dist/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# --- Local evidence scratch (final labelled evidence is kept in evidence/) ---
+*.tmp
+hey.exe

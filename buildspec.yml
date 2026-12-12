@@ -1,0 +1,34 @@
+version: 0.2
+# CodeBuild stage (Module 9 Task 6). The project image is a Rust image
+# (see var.codebuild_image in cicd.tf) because the backend is the Module 4
+# Rust/Axum app and needs Rust >= 1.85 for edition 2024.
+env:
+  variables:
+    CARGO_TERM_COLOR: "never"
+
+phases:
+  pre_build:
+    commands:
+      - echo "Build started $(date -u +%FT%TZ)"
+      - rustc --version && cargo --version
+      # ring (via sqlx rustls) needs a C compiler/linker in the slim image.
+      - if command -v apt-get >/dev/null 2>&1; then apt-get update -qq && apt-get install -y -qq gcc pkg-config; fi
+  build:
+    commands:
+      - cargo build --release --manifest-path app/backend/Cargo.toml
+      - echo "Build completed $(date -u +%FT%TZ)"
+  post_build:
+    commands:
+      - |
+        mkdir -p artifact/scripts
+        cp app/backend/target/release/backend artifact/bazarbd-backend
+        cp appspec.yml artifact/appspec.yml
+        cp deploy/scripts/*.sh artifact/scripts/
+        chmod +x artifact/bazarbd-backend artifact/scripts/*.sh
+        ls -lh artifact artifact/scripts
+
+artifacts:
+  files:
+    - "**/*"
+  base-directory: artifact
+  discard-paths: no

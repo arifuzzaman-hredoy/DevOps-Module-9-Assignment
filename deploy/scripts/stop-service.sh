@@ -10,6 +10,10 @@
 # The surviving instance(s) keep serving throughout (OneAtATime).
 set -euxo pipefail
 export HOME="${HOME:-/root}"
+# CodeDeploy agent hooks run with a minimal PATH; the AWS CLI lives in
+# /usr/local/bin on this image - without this the elbv2 calls silently
+# fail (discovery falls through) and the instance stops without draining.
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
 
 # --- Instance identity + target group (IMDSv2) ---
 TOKEN=""

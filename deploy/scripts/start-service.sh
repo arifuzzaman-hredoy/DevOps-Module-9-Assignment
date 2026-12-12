@@ -6,8 +6,12 @@
 # to the next instance. ValidateService then re-checks /health locally.
 set -euxo pipefail
 export HOME="${HOME:-/root}"
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
 
 systemctl restart bazarbd-backend
+for _try in $(seq 1 15); do
+  systemctl is-active bazarbd-backend && break || sleep 2
+done
 systemctl is-active bazarbd-backend
 
 TOKEN=""

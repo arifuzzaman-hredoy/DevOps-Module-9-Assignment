@@ -8,6 +8,10 @@ set -euxo pipefail
 id bazarbd >/dev/null 2>&1 || useradd --system --home-dir /opt/bazarbd --shell /sbin/nologin bazarbd
 install -d -m 0755 /opt/bazarbd /etc/bazarbd
 chown -R bazarbd:bazarbd /opt/bazarbd || true
+# The copied binary can arrive mode 0644 (zip created on Windows loses the
+# Unix exec bit, and appspec file mode is not honoured on OVERWRITE), which
+# makes systemd fail with 203/EXEC Permission denied. Force exec here.
+chmod 0755 /opt/bazarbd/bazarbd-backend
 
 cat > /etc/systemd/system/bazarbd-backend.service <<'UNITEOF'
 [Unit]

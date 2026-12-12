@@ -34,9 +34,9 @@ if [ -n "${TG_ARN:-}" ] && [ "$TG_ARN" != "None" ]; then
   echo "Registering $INSTANCE_ID into $TG_ARN"
   aws elbv2 register-targets --region "$REGION" --target-group-arn "$TG_ARN" \
     --targets Id="$INSTANCE_ID" >/dev/null || true
-  # Healthy threshold is 2x10s; 12 tries (60s) is ample and keeps the
-  # hook well inside its timeout (attempt 4 timed out at 120s polling).
-  for _try in $(seq 1 12); do
+  # Registration visibility + healthy threshold (2x10s) can lag ~1-2 min;
+  # poll up to 120s. The appspec ApplicationStart timeout is 300s.
+  for _try in $(seq 1 24); do
     STATE=$(aws elbv2 describe-target-health --region "$REGION" --target-group-arn "$TG_ARN" \
       --targets Id="$INSTANCE_ID" --query 'TargetHealthDescriptions[0].TargetHealth.State' \
       --output text 2>/dev/null || echo unknown)

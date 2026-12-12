@@ -31,6 +31,13 @@ if [ -z "${TG_ARN:-}" ]; then
   TG_ARN=$(aws elbv2 describe-target-groups --region "$REGION" --names bazarbd-module9-app-tg \
     --query 'TargetGroups[0].TargetGroupArn' --output text 2>/dev/null || true)
 fi
+if [ -z "${TG_ARN:-}" ] || [ "$TG_ARN" = "None" ]; then
+  # Fallback: the ASG attachment knows its target group.
+  TG_ARN=$(aws autoscaling describe-auto-scaling-groups --region "$REGION" \
+    --auto-scaling-group-names bazarbd-module9-backend-asg \
+    --query 'AutoScalingGroups[0].TargetGroupARNs[0]' --output text 2>/dev/null || true)
+fi
+echo "TG_ARN=${TG_ARN:-}"
 
 if [ -n "${TG_ARN:-}" ] && [ "$TG_ARN" != "None" ]; then
   echo "Deregistering $INSTANCE_ID from $TG_ARN"

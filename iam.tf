@@ -57,6 +57,7 @@ data "aws_iam_policy_document" "instance" {
       "elbv2:DescribeTargetHealth",
       "elbv2:DescribeTargetGroups",
       "elbv2:ListTargetGroups",
+      "autoscaling:DescribeAutoScalingGroups",
     ]
     resources = ["*"]
   }

@@ -37,7 +37,9 @@ if [ -n "${TG_ARN:-}" ] && [ "$TG_ARN" != "None" ]; then
       --targets Id="$INSTANCE_ID" --query 'TargetHealthDescriptions[0].TargetHealth.State' \
       --output text 2>/dev/null || echo unknown)
     echo "target state: $STATE"
-    case "$STATE" in drained|unused) break ;; esac
+    # unknown = target no longer listed by describe-target-health, i.e.
+    # fully deregistered - ALB has already stopped routing to it.
+    case "$STATE" in drained|unused|unknown) break ;; esac
     sleep 5
   done
 else

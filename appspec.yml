@@ -1,5 +1,9 @@
 version: 0.0
 os: linux
+# The Install step replaces the existing binary in place on every
+# deployment; without OVERWRITE CodeDeploy fails the install with
+# "a specified file already exists at this location".
+file_exists_behavior: OVERWRITE
 # CodeDeploy revision layout for the Backend ASG (Module 9 Task 6).
 # The CodeBuild artifact root contains: bazarbd-backend (binary),
 # appspec.yml and scripts/*.sh (assembled in buildspec.yml post_build).

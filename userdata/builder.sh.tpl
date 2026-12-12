@@ -5,6 +5,8 @@
 # fetched from SSM at boot and are REMOVED again by
 # scripts/prepare-golden-ami.sh before the AMI snapshot is taken.
 set -euxo pipefail
+# cloud-init scripts-user runs without HOME set; rustup/cargo need it.
+export HOME="$${HOME:-/root}"
 export REGION="${aws_region}"
 
 log() { echo "[bazarbd-builder] $*"; }
@@ -23,13 +25,25 @@ fi
 id bazarbd >/dev/null 2>&1 || useradd --system --home-dir /opt/bazarbd --shell /sbin/nologin bazarbd
 install -d -m 0755 /opt/bazarbd /etc/bazarbd
 
-# --- Instance identity (IMDSv2) ---
-TOKEN=$(curl -fsX PUT -H "X-aws-ec2-metadata-document-version-tokens-ttl-seconds: 21600" http://169.254.169.254/latest/api/token)
-INSTANCE_ID=$(curl -fs -H "X-aws-ec2-metadata-document-version-tokens: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)
-AZ=$(curl -fs -H "X-aws-ec2-metadata-document-version-tokens: $TOKEN" http://169.254.169.254/latest/meta-data/placement/availability-zone)
+# --- Instance identity (IMDSv2, retried: metadata can lag very early boot) ---
+TOKEN=""
+for _try in 1 2 3 4 5 6 7 8; do
+  TOKEN=$(curl -s -X PUT -H "X-aws-ec2-metadata-token-ttl-seconds: 21600" http://169.254.169.254/latest/api/token || true)
+  [ -n "$TOKEN" ] && break
+  sleep 3
+done
+[ -n "$TOKEN" ] || { log "FATAL: IMDSv2 token unavailable"; exit 1; }
+INSTANCE_ID=$(curl -fs -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)
+AZ=$(curl -fs -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/placement/availability-zone)
 
 # --- Runtime env file (SECRET: DB password from SSM SecureString) ---
-DB_PASSWORD=$(aws ssm get-parameter --region "$REGION" --name "${db_password_parameter_name}" --with-decryption --query "Parameter.Value" --output text)
+DB_PASSWORD=""
+for _try in $(seq 1 12); do
+  DB_PASSWORD=$(aws ssm get-parameter --region "$REGION" --name "${db_password_parameter_name}" --with-decryption --query "Parameter.Value" --output text 2>/dev/null || true)
+  [ -n "$DB_PASSWORD" ] && break
+  sleep 5
+done
+[ -n "$DB_PASSWORD" ] || { log "FATAL: could not read DB password from SSM"; exit 1; }
 umask 077
 cat > /etc/bazarbd/backend.env <<ENVEOF
 DB_HOST=${db_host}

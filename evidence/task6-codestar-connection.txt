@@ -1,0 +1,11 @@
+{
+    "Connections": [
+        {
+            "ConnectionName": "bazarbd-module9-github",
+            "ConnectionArn": "arn:aws:codestar-connections:ap-southeast-2:210041263845:connection/aa010a7d-7f1e-422b-83c3-c265be09f327",
+            "ProviderType": "GitHub",
+            "OwnerAccountId": "210041263845",
+            "ConnectionStatus": "AVAILABLE"
+        }
+    ]
+}

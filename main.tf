@@ -23,7 +23,9 @@ locals {
 
   builder_mode = var.golden_ami_id == ""
   asg_mode     = var.golden_ami_id != ""
-  cicd_mode    = var.codestar_connection_arn != ""
+  # Pipeline also needs the ASG to exist, so supplying the connection ARN
+  # early (Stage A) only takes effect once Stage B sets golden_ami_id.
+  cicd_mode = var.codestar_connection_arn != "" && var.golden_ami_id != ""
 
   db_secret_name = "/${local.name}/db/password"
 }

@@ -7,11 +7,23 @@
 set -euxo pipefail
 export REGION="${aws_region}"
 
-TOKEN=$(curl -fsX PUT -H "X-aws-ec2-metadata-document-version-tokens-ttl-seconds: 21600" http://169.254.169.254/latest/api/token)
-INSTANCE_ID=$(curl -fs -H "X-aws-ec2-metadata-document-version-tokens: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)
-AZ=$(curl -fs -H "X-aws-ec2-metadata-document-version-tokens: $TOKEN" http://169.254.169.254/latest/meta-data/placement/availability-zone)
+TOKEN=""
+for _try in 1 2 3 4 5 6 7 8; do
+  TOKEN=$(curl -s -X PUT -H "X-aws-ec2-metadata-token-ttl-seconds: 21600" http://169.254.169.254/latest/api/token || true)
+  [ -n "$TOKEN" ] && break
+  sleep 3
+done
+[ -n "$TOKEN" ] || { echo "FATAL: IMDSv2 token unavailable" >&2; exit 1; }
+INSTANCE_ID=$(curl -fs -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)
+AZ=$(curl -fs -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/placement/availability-zone)
 
-DB_PASSWORD=$(aws ssm get-parameter --region "$REGION" --name "${db_password_parameter_name}" --with-decryption --query "Parameter.Value" --output text)
+DB_PASSWORD=""
+for _try in $(seq 1 12); do
+  DB_PASSWORD=$(aws ssm get-parameter --region "$REGION" --name "${db_password_parameter_name}" --with-decryption --query "Parameter.Value" --output text 2>/dev/null || true)
+  [ -n "$DB_PASSWORD" ] && break
+  sleep 5
+done
+[ -n "$DB_PASSWORD" ] || { echo "FATAL: could not read DB password from SSM" >&2; exit 1; }
 install -d -m 0700 /etc/bazarbd
 umask 077
 cat > /etc/bazarbd/backend.env <<ENVEOF

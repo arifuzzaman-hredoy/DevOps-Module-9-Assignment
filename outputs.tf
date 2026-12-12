@@ -64,5 +64,5 @@ output "github_connection_status" {
 }
 
 output "pipeline_name" {
-  value = var.codestar_connection_arn != "" ? aws_codepipeline.bazarbd[0].name : null
+  value = local.cicd_mode ? aws_codepipeline.bazarbd[0].name : null
 }
